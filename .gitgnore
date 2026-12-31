@@ -6,7 +6,7 @@ reference/
 chars/*
 /chars/*
 
-# Excecoes: Kyo, Benimaru e Iori (ajuste o nome exato da pasta se diferir)
+# Excecoes: Kyo, Benimaru e Iori
 !chars/Kyo/
 !chars/Kyo/**
 !chars/kyo/
