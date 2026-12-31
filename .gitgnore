@@ -1,26 +1,15 @@
-# Pasta de referencia
-reference/
+cat << 'EOF' > .gitignore
+# Ignorar pasta de referencia
 /reference/
 
-# Ignora todos os personagens em chars/, exceto Kyo, Benimaru e Iori
-chars/*
+# Ignorar tudo dentro de chars/, exceto Kyo, Benimaru e Iori
 /chars/*
-
-# Excecoes: Kyo, Benimaru e Iori
-!chars/Kyo/
-!chars/Kyo/**
-!chars/kyo/
-!chars/kyo/**
-
-!chars/Benimaru/
-!chars/Benimaru/**
-!chars/benimaru/
-!chars/benimaru/**
-
-!chars/Iori/
-!chars/Iori/**
-!chars/iori/
-!chars/iori/**
+!/chars/Kyo/
+!/chars/Kyo/**
+!/chars/Benimaru/
+!/chars/Benimaru/**
+!/chars/Iori/
+!/chars/Iori/**
 
 # Temporarios e logs
 *.log
@@ -29,7 +18,8 @@ chars/*
 Thumbs.db
 desktop.ini
 
-# Arquivos compactados locais (usar GitHub Releases para o .zip jogavel)
+# Pacotes compactados (usar Releases)
 *.zip
 *.7z
 *.rar
+EOF
