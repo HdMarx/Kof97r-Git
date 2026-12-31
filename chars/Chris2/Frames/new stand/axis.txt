@@ -1,2 +1,0 @@
-X axis: 41
-Y axis: 98

@@ -1,2 +1,0 @@
-X axis: 28
-Y axis: 132
