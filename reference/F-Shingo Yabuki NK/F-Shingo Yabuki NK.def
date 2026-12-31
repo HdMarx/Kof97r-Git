@@ -1,0 +1,30 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name = "Shingo Yabuki NK"
+displayname = "Shingo Yabuki"
+versiondate = 03,15,2007
+mugenversion = 1.0
+author = "DJ Kusanagi"
+pal.defaults = 1,2,4,5,6,7,8,9,10,11,12
+
+[Files]
+sprite = Kyo-KOFM.sff
+anim = Kyo-KOFM.air
+sound = Kyo-KOFM.snd
+cmd = Kyo-KOFM.cmd
+cns = Kyo-KOFM.cns
+stcommon = common1.cns
+st = Kyo-KOFM.cns
+st1 = Kyo-KOFM-N.cns
+st2 = Kyo-KOFM-S.cns
+st3 = Kyo-KOFM-H.cns
+st4 = Kyo-KOFM-2-3.cns
+pal1 = paletas\Shingo01.act
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard = 

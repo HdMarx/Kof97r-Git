@@ -1,0 +1,254 @@
+; HIT_LIEDOWN FOR SLIDE HIT SPECIAL
+[Statedef 5111]
+type    = L
+movetype= H
+physics = N
+;sprpriority = -1;-agregado para evitar un bug.
+
+
+[State 5110, EnvShake]
+type = FallEnvShake
+trigger1 = Time = 0
+
+[State 5110, 1] ;For hit up/up-diag type (from state 5081)
+type = ChangeAnim
+persistent = 0
+trigger1 = SelfAnimExist(5110 + (anim % 10))
+trigger1 = anim = [5081,5089]
+value = 5110 + (anim % 10)
+
+[State 5110, 2] ;Hit ground anim (normal)
+type = ChangeAnim
+triggerall = time = 0
+triggerall = anim != [5110,5119] ;Not already changed anim
+trigger1 = anim != [5161,5169]
+trigger2 = !SelfAnimExist(5170 + (anim % 10))
+value = 5170
+
+[State 5110, 3] ;Hit ground anim (for hit up)
+type = ChangeAnim
+triggerall = time = 0
+triggerall = anim != [5110,5119] ;Not already changed anim
+trigger1 = anim = [5161,5169]
+trigger1 = SelfAnimExist(5170 + (anim % 10))
+value = 5170 + (anim % 10)
+
+[State 5110, 4]
+type = HitFallDamage
+trigger1 = Time = 0
+
+[State 5110, 5]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 5110, Var] ;Get fall velocity
+type = VarSet
+trigger1 = Time = 0
+trigger1 = GetHitVar(fall.yvel) != 0
+sysvar(1) = floor(vel y)
+
+
+
+
+
+[State 5110, 8]
+type = VelSet
+trigger1 = Time = 0
+y = 0
+
+[State 5110, 9] ;For hit up type
+type = ChangeAnim
+persistent = 0
+triggerall = anim = [5171,5179]
+triggerall = SelfAnimExist(5110 + (anim % 10))
+trigger1 = AnimTime = 0
+trigger2 = SysVar(0) ;SysVar(0) = 1 avoids hit ground anim
+value = 5110 + (anim % 10)
+
+[State 5110, 10] ;For normal
+type = ChangeAnim
+persistent = 0
+triggerall = Anim != [5111,5119]
+trigger1 = AnimTime = 0
+trigger2 = SysVar(0) ;SysVar(0) = 1 avoids hit ground frame
+value = 5110
+
+[State 5110, 11] ;If just died
+type = ChangeState
+triggerall = !alive
+trigger1 = AnimTime = 0
+trigger2 = SysVar(0) ;SysVar(0) = 1 avoids hit ground frame
+trigger3 = Anim = [5110,5119]
+value = 5150
+
+
+[State 5110, 12]
+type = VarSet
+trigger1 = SysVar(0)
+trigger1 = Time = 0
+sysvar(0) = 0
+
+
+[State 5110, 13] ;Friction
+type = VelMul
+trigger1 = 1
+x = 0.85
+
+[State 5110, 14]
+type = ForceFeedback
+trigger1 = alive
+trigger1 = Time = 0
+time = 8
+ampl = 240
+waveform = sine
+
+[State 5110, 15]
+type = ForceFeedback
+trigger1 = !alive
+trigger1 = Time = 0
+ampl = 200, 7, -.467
+time = 30
+waveform = sine
+
+;====================================================
+;==============================queda por hdk pé forte
+[Statedef 6025]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+
+
+
+;HITA_UP (transition)
+[State 0, ChangeAnim] ;Anim for HIT_LIGHT to HIT_HARD
+type = Null
+trigger1 = Time = 0
+trigger1 = GetHitVar(animtype) != [3,5]
+value = ifelse((GetHitVar(airtype) = 1),5000,5010) + GetHitVar(animtype)
+
+[State 0, ChangeAnim] ;Anim for HIT_BACK
+type = Null
+trigger1 = Time = 0
+trigger1 = GetHitVar(animtype) = [3,5]
+value = 5012
+
+[State 0, ChangeAnim] ;Anim for HIT_UP/HIT_DIAGUP (only if it exists)
+type = ChangeAnim2
+trigger1 = Time = 0
+;trigger1 = (GetHitVar(animtype) = [4,5]) && (SelfAnimExist(5047 + GetHitVar(animtype)))
+value = 5030 ;+ GetHitVar(animtype) ;5051 - 4 + type
+
+[State 0, ChangeAnim] ;Freeze anim
+type = ChangeAnim2
+trigger1 = Time > 0
+value = anim
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = HitShakeOver
+value = 6026
+
+
+
+;[State 0, ChangeState]
+;type = ChangeState
+;trigger1 = Vel Y > 0
+;trigger1 = Pos Y >= ifelse((anim = [5051,5059]) || (anim = [5061,5069]), 0, 25)
+;value = 6020
+
+
+
+;---------------------------------------------------------------------------
+
+[Statedef 6090]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+
+
+
+HITA_UP (transition)
+[State 0, ChangeAnim] ;Anim for HIT_LIGHT to HIT_HARD
+type = Null
+trigger1 = Time = 0
+trigger1 = GetHitVar(animtype) != [3,5]
+value = ifelse((GetHitVar(airtype) = 1),5000,5010) + GetHitVar(animtype)
+
+[State 0, ChangeAnim] ;Anim for HIT_BACK
+type = Null
+trigger1 = Time = 0
+trigger1 = GetHitVar(animtype) = [3,5]
+value = 5012
+
+[State 0, ChangeAnim] ;Anim for HIT_UP/HIT_DIAGUP (only if it exists)
+type = ChangeAnim2
+trigger1 = Time = 0
+;trigger1 = (GetHitVar(animtype) = [4,5]) && (SelfAnimExist(5047 + GetHitVar(animtype)))
+value = 5030 ;+ GetHitVar(animtype) ;5051 - 4 + type
+
+[State 0, ChangeAnim] ;Freeze anim
+type = ChangeAnim2
+trigger1 = Time > 0
+value = anim
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = HitShakeOver
+value = 6091
+
+[Statedef 6091]
+type    = A
+movetype= H
+physics = N
+ctrl = 0
+velset = -4,-6
+
+[State 0, ChangeAnim] ;Anim for HIT_BACK
+type = ChangeAnim2
+trigger1 = time = 0
+;trigger1 = anim = 5012
+value = 5050
+
+
+[State 0, VelAdd]
+type = VelAdd;Gravity
+trigger1 = 1
+y = GetHitVar(yaccel)
+
+;[State 0, HitVelSet]
+;type = HitVelSet
+;trigger1 = Time = 0
+;x = 1
+;y = 1
+
+[State 5050, ChangeState]
+type = Selfstate
+triggerall = Vel Y > 0
+triggerall = Pos Y >= -15  ;cambiado a 20 antes de llegar a tierra
+triggerall = alive
+triggerall = statetype !=L
+;triggerall = GetHitVar(fall) =1
+trigger1 =Command = "recovery" && Pos Y != 0
+value =52000
+
+
+
+[State 5050, 6]
+type = SelfState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= ifelse((anim = [5051,5059]) || (anim = [5061,5069]), 0, 25)
+value = 5100 ;HIT_BOUNCE
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = Vel Y > -10
+trigger1 = Pos Y >= -10
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+;value2 = S,NA
+time = 10
+;ignorehitpause =
+;persistent =
+

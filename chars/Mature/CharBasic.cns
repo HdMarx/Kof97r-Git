@@ -1,0 +1,1189 @@
+
+
+[Data]
+life = 1000
+attack = 100
+defence = 100
+fall.defence_up = 20
+liedown.time = 20
+airjuggle = 15
+sparkno = 2
+guard.sparkno = 40
+KO.echo = 0
+volume = 255
+IntPersistIndex = 50
+FloatPersistIndex = 5
+power = 3000
+
+[Size]
+xscale = 1
+yscale = 1
+ground.back = 14;20
+ground.front = 15 ;15
+air.back = 11
+air.front = 12
+height = 60;80
+attack.dist = 300
+proj.attack.dist = 300
+proj.doscale = 0
+head.pos = -20, -125
+mid.pos = -25, -60
+shadowoffset = 0
+draw.offset = 0,0
+
+[Velocity]
+walk.fwd  = 2.90
+walk.back = -2.80
+run.fwd  = 5.5, 0
+run.back = -2.97,-2.22
+jump.neu = 0,-8.20
+jump.fwd = 3;,-8.20
+jump.back = -3;,-8.20
+runjump.back = -4;,-9.30
+runjump.fwd = 4;,-9.30
+airjump.neu = 0,-7.08203125
+
+[Movement]
+airjump.num = 0
+airjump.height = 34;33
+yaccel = .40
+stand.friction = .82
+crouch.friction = .82
+;yaccel          = 0.58171875 
+
+;Mapa de caracteres em PTBR para escrever corretamente:
+;a = Â 
+;k = Á
+;l = À
+;e = É
+;x = ê
+;i = Í
+;y = Ì
+;o = Ó
+;q = Ò
+;t = Õ
+;u = Ú
+;w = Ù
+;c = Ç
+
+
+[Quotes]
+victory1 = "VOCx DEVERIA SE CONCENTRAR EM PROBLEMAS MAIORES DO QUE EU, YAGAMI! VAI CAIR FORA OU VAI QUERER OUTRA SURRA?" ;IORI
+victory2 = "VOCx GRITA, KENSOU, MAS So GRITA MESMO! QUANDO QUISER LUTAR DE VERDADE ME CHAME, SEU MOLEQUE!" ; KENSOU
+victory3 = "e POR ISSO QUE EU NEM TREINO TANTO: SE EU TREINAR TANTO QUANTO VOCx E SER TaO FRACO EU VOU TERMINAR COMO O IORI! " ; "JOE"
+victory4 = "ME FALARAM DOS SEUS MOVIMENTOS... BOA TENTATIVA MAS NaO BOA O SUFICIENTE! TALVEZ DANcAR SEJA SUA PRAIA!" ;ROBERT
+victory5 = "TENTE SE PREOCUPAR MAIS COM A LUTA DO QUE COM SEU EGO, SE NAO, VAI CONTINUAR PERDENDO, AMIGO!" ; BENI
+victory6 = "VOcx ESTk MELHORANDO MAS AINDA FALTA MUITO PARA VOCE ALCANCAR AS CHAMAS!" ; SHINGO
+victory7 = "ESPERO QUE TENHA APRENDIDO A LIcaO E NUNCA MAIS TENTE ME IMITAR NOVAMENTE! GERALMENTE AS CONSEQUxNCIAS SaO GRAVES!" ; KYO
+victory8 = "NaO e DE MIM QUE VOCE PRECISA DE RESPOSTAS!DEVERIA PERDER SEU TEMPO INVESTIGANDO CRIMINOSOS, POLICIAL!" ; MARY
+victory9 = "O FAMOSO KARATE KYOKUGEN PELAS MaOS DE SEU SUCESSOR! ATe PARECE QUE ISSO SERIA O BASTANTE PRA ME VENCER!" ; RYO
+victory10 = "VOCx FALA TANTO EM JUSTIcA MAS SEUS ALUNOS NaO PARECEM SE INSPIRAR MUITO EM VOCx!" ; KIM
+;---------------------------------------------------------------------------
+
+[Statedef 170]
+type = S
+ctrl = 0
+anim = 170
+velset = 0,0
+
+
+
+[State 170, –³“G]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+
+;Win Poses
+[Statedef 180]
+type = S
+ctrl = 0
+
+[State 180, 1]
+type = ChangeState
+triggerall = Matchover=1
+Triggerall = Teammode = Single || Teammode = Turns
+trigger1 =Time=0
+value = 189
+ignorehitpause =1
+
+
+
+[State 180,]
+type = VarRandom
+triggerall = Matchover!
+trigger1 = 1
+v = 21
+range = 0,2
+
+[State 180,]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = var(21) = 0
+value = 181
+ctrl = 0
+
+
+[State 180,]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = var(21) = 1
+value = 182
+ctrl = 0
+
+[State 180,]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = var(21) = 2
+value = 183
+ctrl = 0
+
+;---------------------------------------------------------------------------
+
+;win1
+[Statedef 181]
+type = S
+anim = 181
+velset = 0,0
+
+
+[State 181, VarSet]
+type = VarSet
+trigger1 = 1
+var(27) = 0
+
+[State 181,oreno]
+type = PlaySnd
+trigger1 = AnimElem = 3
+trigger1 = Alive
+value = 181,0
+
+[State 181, kachida]
+type = PlaySnd
+trigger1 = AnimElem = 9
+trigger1 = Alive
+value = 181,1
+
+[State 181, 3]
+type = AssertSpecial
+trigger1 = time = [0,250]
+flag = roundnotover
+
+;---------------------------------------------------------------------------
+;win2
+[Statedef 182]
+type = S
+anim = 182
+velset = 0,0
+
+
+[State 181, VarSet]
+type = VarSet
+trigger1 = 1
+var(27) = 1
+
+
+
+[State 181,hehe]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger1 = Alive
+value = 10,4
+
+[State 181, moetaro]
+type = PlaySnd
+trigger1 = AnimElem = 7
+trigger1 = Alive
+value = 10,5
+
+[State 0, Explod]
+type = Explod
+trigger1 = animelem = 4
+anim = 2006
+ID = 20066
+pos = -16,15
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+supermove = 1
+removetime = 20
+sprpriority = 2
+ownpal = 0
+bindtime = -1
+removeongethit = 1
+
+[State 0, Explod]
+type = Explod
+trigger1 = animelem = 5
+anim = 2007
+ID = 20066
+pos = -16,15
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+supermove = 1
+removetime = 14
+sprpriority = 0
+ownpal = 0
+bindtime = -1
+removeongethit = 1
+
+
+[State 181, e]
+type = AssertSpecial
+trigger1 = time = [0,250]
+flag = roundnotover
+
+
+;============================================
+;win3
+[Statedef 183]
+type = S
+anim = 183
+velset = 0,0
+
+[State 181, VarSet]
+type = VarSet
+trigger1 = 1
+var(27) = 2
+
+
+
+[State 181,]
+type = PlaySnd
+trigger1 = AnimElem = 7
+trigger1 = Alive
+value = 10,6
+volume = 255
+
+[State 181, d]
+type = AssertSpecial
+trigger1 = time = [0,250]
+flag = roundnotover
+
+;---------------------------------------------------------------------------
+
+;============================================
+;KO WIN
+[Statedef 189]
+type = S
+
+anim = 0
+velset = 0,0
+
+
+
+
+
+[State 181, d]
+type = AssertSpecial
+trigger1 = time = [0,1]
+flag = roundnotover
+
+;---------------------------------------------------------------------------
+
+
+;intro poses
+[Statedef 190]
+type = S
+ctrl = 0
+anim = 0
+velset = 0,0
+
+
+
+[State 0, NoBarDisplay]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+
+[State 190,]
+type = ChangeState
+trigger1 = Time = 0
+value = 191
+
+;-------------------------------------------------------------------------------
+
+[Statedef 191]
+type = S
+ctrl = 0
+anim = 191
+velset = 0,0
+
+[State 191, A]
+type = AssertSpecial
+trigger1 = time = [0,300]
+flag = Intro
+
+
+[State 0, NoBarDisplay]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+;[State 0, Explod]
+;type = Explod
+;trigger1 = animelem = 4
+;anim = 2006
+;ID = 20066
+;pos = -12,0
+;postype = p1
+;sprpriority = 10
+;ownpal = 1
+
+[State 191, Fogo1]
+type = Projectile
+trigger1 = animelem = 4
+ProjID = 2006
+projanim = 2006
+projscale = 1,1
+projremove = 1
+projremovetime = 10
+velocity = 0,0
+remvelocity = 0,0
+accel = 0,0
+velmul = 1
+offset =  -12,0
+ownpal = 1
+
+[State 191, Fogo1]
+type = Projectile
+trigger1 = animelem = 5
+ProjID = 2017
+projanim = 2017
+projscale = 1,1
+projremove = 1
+projremovetime = 36
+velocity = 0,0
+remvelocity = 0,0
+accel = 0,0
+velmul = 1
+offset =  -12,-10
+ownpal = 1
+
+
+
+[State 191, Fogo2]
+type = Projectile
+trigger1 = animelem = 6
+ProjID = 2006
+projanim = 2006
+projscale = 1,1
+projremove = 1
+projremovetime = 36
+velocity = 0,0
+remvelocity = 0,0
+accel = 0,0
+velmul = 1
+offset =  -12,55
+ownpal = 1
+
+
+
+
+[State 1201, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5,20
+value = 190, 1
+
+[State 1201, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5,18
+value = 190, 0
+
+[State 191, c]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;---------------------------------------------------------------------------
+;Vs Benimaru
+[Statedef 192]
+type = S
+ctrl = 0
+anim = 192
+velset = 0,0
+
+[State 191, u]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+
+[State 0, NoBarDisplay]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+[State 1201, 1]
+type = PlaySnd
+trigger1 = AnimElem = 10
+value = 192, 0
+
+[State 1201, 1]
+type = PlaySnd
+trigger1 = AnimElem = 14
+value = 192, 1
+
+[State 191, ?X?e?[?g•ÏX]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;-------------------------------------------------------------------------------
+;VS Shingo
+[Statedef 193]
+type = S
+ctrl = 0
+anim = 193
+velset = 0,0
+
+[State 191, a]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+
+[State 0, NoBarDisplay]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+[State 181,b]
+type = PlaySnd
+trigger1 = AnimElem = 32
+value = s193,0
+volume = 200
+
+[State 191, c]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 191
+
+;---------------------------------------------------------------------------
+;vs Iori
+[Statedef 196]
+type = S
+ctrl = 0
+anim = 196
+velset = 0,0
+
+[State 191, a]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = time = 0
+value = S196,0
+channel = 23
+
+[State 0, NoBarDisplay]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+[State 191, f]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+;=========================================
+;vs Kensou
+[Statedef 194]
+type = S
+ctrl = 0
+anim = 194
+velset = 0,0
+
+[State 191, a]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = animelem = 4
+value = S194,0
+
+
+[State 0, NoBarDisplay]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+
+[State 191, f]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+;---------------------------------------------------------------------------
+[Statedef 195]
+type     = S
+movetype = I
+physics  = S
+anim     = 195
+velset   = 0,0
+ctrl     = 0
+sprpriority = 2
+facep2 = 1
+
+[State 195,f]
+type = CtrlSet
+triggerall = !winko
+trigger1 = AnimElem = 9
+value = 0
+
+[State 181,h]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = s10,3
+channel = 6
+
+[State 195, k]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-------------------------------------------------------------------------------
+
+;===========================================================
+;Esquiva para frente
+[Statedef 700]
+type     = S
+movetype = I
+physics  = S
+velset   = 0,0
+anim     = 700
+ctrl     = 0
+velset   = 0,0
+sprpriority = -2
+facep2 = 1
+
+[State 700, voice]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,0
+channel = 8
+
+[State 700, fx]
+type = PlaySnd
+trigger1 = time=0
+value = F11,5
+channel=2
+
+
+[State 700, fx]
+type = PlaySnd
+trigger1 = time=0
+trigger1 = prevstateno = [150,152]
+value = F11,4
+channel=2
+
+
+[State 700,q]
+type = Poweradd
+triggerall = time = 0
+trigger1 = prevstateno = [150,152]
+value = -1000
+
+
+
+
+[State 700,b]
+type = palfx
+trigger1 = AnimElem = 2
+trigger1 = prevstateno = [150,152]
+time = 5
+add = 230,230,230
+
+
+[State 2100, M]
+type = AfterImage
+triggerall = prevstateno = [150,152]
+trigger1 = AnimElem = 2
+time = 2
+length = 10
+timegap = 1
+paladd = 60,20,100
+PalContrast = 220,200,350
+palcolor = 0
+framegap = 3
+
+[State 3000, fterimagetime]
+type = Afterimagetime
+triggerall = prevstateno = [150,152]
+trigger1 = gametime%1 = 0
+time = 2
+
+[State 200, v]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,0
+
+
+[State 2600, bg]
+type = assertspecial
+trigger1 = prevstateno = [150,152]
+trigger1 = time = [1,10]
+flag = nobg
+flag = nofg
+
+
+[State 0, Pause]
+type = Pause
+trigger1 = time = 0
+trigger1 = prevstateno = [150,152]
+time = 12
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = time = 0
+trigger1 = prevstateno = [150,152]
+value = 701
+;elem = 1
+;ignorehitpause = 
+;persistent = 
+
+
+
+[State 2600, pause]
+type = SuperPause
+trigger1 = time = [1,2]
+trigger1 = prevstateno = [150,152]
+time = 15
+anim = -1
+movetime = 15
+darken = 0
+p2defmul = 1
+
+[State 2500, dm spark]
+type = Explod
+trigger1 = time = 1
+trigger1 = prevstateno = [150,152]
+anim = 7001
+ID = 7001
+postype = p1
+pos = -10,-73
+bindtime = -1
+sprpriority = 20
+supermovetime = 30
+ownpal = 1
+removeongethit = 1
+
+[State 5200,2]
+type = PlayerPush
+trigger1 = p2stateno = [700,730]
+trigger1 = Time >= 0
+value = 0
+
+[State 2110, ˆÚ“®—Ê]
+type = VelSet
+;triggerall = var(6) = 1
+trigger1 = AnimElemtime(2) >= 0 && AnimElemtime(7) <= 0
+x = 5.5
+
+[State 2110, ˆÚ“®—Ê]
+type = VelSet
+trigger1 = AnimElem = 7
+x = 0
+
+
+;-Control de afterimage,para el efecto tal como
+;-en kof.
+[State 5200,AfterImage]
+type = AfterImage
+trigger1 = time =0
+time = 15
+trans =none
+timegap = 2
+framegap = 3
+length = 6
+palbright = 15,15,15
+palcontrast = 225,225,225
+palpostbright = 0,0,0
+paladd = 0,0,0
+palmul = 1,1,1
+
+;-Ctrl que detiene el afterimage de arriba en
+;-el tiempo 15.
+[State 5200, AfterImageTime]
+type = AfterImageTime
+trigger1 =time=15
+time = 0
+;ignorehitpause =
+;persistent =
+
+
+[State 2100, RUN]
+type = ChangeState
+triggerall = time = 0
+trigger1 = prevstateno = 100
+value = 720
+ctrl = 0
+
+
+
+[State 2100, i]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+;-------------------------------------------------------------------------------
+;Esquiva para trás
+[Statedef 710]
+type     = S
+movetype = I
+physics  = S
+velset   = 0,0
+anim     = 710
+ctrl     = 0
+velset   = 0,0
+sprpriority = -2
+facep2 = 1
+
+
+
+[State 200, v]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,0
+
+[State 700, fx]
+type = PlaySnd
+trigger1 = time=0
+value = F11,5
+channel=2
+
+
+
+[State 700,q]
+type = Poweradd
+triggerall = time = 0
+trigger1 = prevstateno = [150,152]
+value = -1000
+
+
+
+
+[State 700,b]
+type = palfx
+triggerall = animelem = 2
+trigger1 = prevstateno = [150,152]
+time = 5
+add = 230,230,230
+
+
+[State 2100, M]
+type = AfterImage
+triggerall = prevstateno = [150,152]
+trigger1 = AnimElem = 2
+time = 2
+length = 10
+timegap = 1
+paladd = 60,20,100
+PalContrast = 220,200,350
+palcolor = 0
+framegap = 3
+
+[State 3000, fterimagetime]
+type = Afterimagetime
+triggerall = prevstateno = [150,152]
+trigger1 = gametime%1 = 0
+time = 2
+
+[State 200, v]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,0
+
+
+[State 2600, bg]
+type = assertspecial
+trigger1 = prevstateno = [150,152]
+trigger1 = time = [1,10]
+flag = nobg
+flag = nofg
+
+
+[State 0, Pause]
+type = Pause
+trigger1 = time = 0
+trigger1 = prevstateno = [150,152]
+time = 12
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = time = 0
+trigger1 = prevstateno = [150,152]
+value = 711
+;elem = 1
+;ignorehitpause = 
+;persistent = 
+
+
+
+[State 2600, pause]
+type = SuperPause
+trigger1 = time = [1,2]
+trigger1 = prevstateno = [150,152]
+time = 15
+anim = -1
+movetime = 15
+darken = 0
+p2defmul = 1
+
+[State 2500, dm spark]
+type = Explod
+trigger1 = time = 1
+trigger1 = prevstateno = [150,152]
+anim = 7001
+ID = 7001
+postype = p1
+pos = -10,-73
+bindtime = -1
+sprpriority = 20
+supermovetime = 30
+ownpal = 1
+removeongethit = 1
+
+[State 5200,2]
+type = PlayerPush
+trigger1 = p2stateno = [700,730]
+trigger1 = Time >= 0
+value = 0
+
+
+;-Control de afterimage,para el efecto tal como
+;-en kof.
+[State 5200,AfterImage]
+type = AfterImage
+trigger1 = time =0
+time = 15
+trans =none
+timegap = 2
+framegap = 3
+length = 6
+palbright = 15,15,15
+palcontrast = 225,225,225
+palpostbright = 0,0,0
+paladd = 0,0,0
+palmul = 1,1,1
+
+;-Ctrl que detiene el afterimage de arriba en
+;-el tiempo 15.
+[State 5200, AfterImageTime]
+type = AfterImageTime
+trigger1 =time=15
+time = 0
+;ignorehitpause =
+;persistent =
+
+[State 2110, ˆÚ“®—Ê]
+type = VelSet
+;triggerall = var(6) = 1
+trigger1 = AnimElemtime(2) >= 0 && AnimElemtime(7) <= 0
+x = -6
+
+[State 2110, ˆÚ“®—Ê]
+type = VelSet
+trigger1 = AnimElem = 7
+x = 0
+
+
+
+
+;[State 2110, kj]
+;type = PlayerPush
+;trigger1 = AnimElemTime(1) > 0
+;value = 0
+
+[State 2110, I—¹]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+;-------------------------------------------------------------------------------
+;-------------------------------------------------------------------------------
+;Esquiva para frente corrida
+[Statedef 720]
+type = S
+movetype = I
+Physics = S
+ctrl = 0
+anim = 720
+ctrl     = 0
+velset   = 0,0
+sprpriority = -2
+
+
+
+
+
+[State 2110, ˆÚ“®—Ê]
+type = VelSet
+;triggerall = var(6) = 1
+trigger1 = AnimElemtime(2) >= 0 && AnimElemtime(6) <= 0
+x = 7.60
+
+
+
+[State 700, fx]
+type = PlaySnd
+trigger1 = time=0
+;trigger1 = prevstateno = [150,152]
+value = F11,4
+channel=2
+
+
+
+
+[State 2110, ˆÚ“®—Ê]
+type = VelSet
+trigger1 = AnimElem = 6
+x = 0
+
+
+
+;-Control de afterimage,para el efecto tal como
+;-en kof.
+[State 5200,AfterImage]
+type = AfterImage
+trigger1 = time =0
+time = 15
+trans =none
+timegap = 1
+framegap = 2
+length = 8
+palbright = 25,25,25
+palcontrast = 225,225,225
+palpostbright = 0,0,0
+paladd = 0,0,0
+palmul = 1,1,1
+
+;-Ctrl que detiene el afterimage de arriba en
+;-el tiempo 15.
+[State 5200, AfterImageTime]
+type = AfterImageTime
+trigger1 =time=15
+time = 0
+;ignorehitpause =
+;persistent =
+
+[State 5200,2]
+type = PlayerPush
+trigger1 = p2stateno = [700,730]
+trigger1 = Time >= 0
+value = 0
+
+
+[State 200, b]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,0
+volume = 10
+
+[State 2110, I—¹]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+
+
+[State 2110, I—¹]
+type = ChangeState
+trigger1 = time = 0
+trigger1 = fvar(37) = 1
+value = 710
+;ctrl = 0
+
+
+
+
+;-------------------------------------------------------------------------------
+;Esquiva Neutra
+[Statedef 730] 
+type = S
+movetype = I
+Physics = S
+ctrl = 0
+anim = 730
+ctrl     = 0
+velset   = 0,0
+sprpriority = -4
+
+[State 2110, kj]
+type = PlayerPush
+trigger1 = AnimElemTime(1) > 0
+value = 0
+
+
+[State 200, b]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = s10,0
+
+[State 5200,2]
+type = PlayerPush
+trigger1 = p2stateno = [700,730]
+trigger1 = Time >= 0
+value = 0
+
+
+[State 2110, I—¹]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[State 2110, I—¹]
+type = ChangeState
+trigger1 = time >= 15 && time <= 39 && (command = "x" || command = "y" || command = "b" || command = "a")
+value = 731
+ctrl = 0
+;-------------------------------------------------------------------------------
+
+;Golpe Esquiva Neutra
+[Statedef 731]
+type     = S
+movetype = A
+physics  = S
+juggle   = ifelse(P2movetype=H,8,15)
+poweradd = 0
+ctrl     = 0
+velset   = 0,0
+anim     = 731
+sprpriority = 2
+
+
+[State 0, PowerAdd]
+type = PosAdd
+trigger1 = animelem = 4
+trigger2 = animelem = 5
+trigger3 = animelem = 6
+
+x = 8
+
+[State 0, PowerAdd]
+type = PosAdd
+trigger1 = animelem = 7
+trigger2 = animelem = 8
+x = 18
+
+
+[State 200, d]
+type = HitDef
+triggerall = var(3) != 1
+trigger1 = time = 0
+attr = S, NA
+damage = 57, 0
+animtype = medium
+air.animtype = up
+fall.animtype = back
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 14, 13
+sparkno = 4010
+guard.sparkno = 4110
+sparkxy = -25, -75
+hitsound = F0,4
+guardsound = F6,0
+ground.type = high
+ground.slidetime = 20
+ground.hittime  = 20
+guard.hittime = 26
+guard.ctrltime = 25
+ground.velocity = -11
+ground.cornerpush.veloff = -14.5
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = -14.5
+airguard.velocity = -2.3,-1.8
+;air.type = High
+;air.velocity = -2.5,-3
+;air.hittime = 12
+;fall.yvelocity = -3.4
+air.velocity = -3.5,-5.5
+air.type = Low
+getpower = 30,15   ;quando bate/quando defende
+givepower = 45,25 ;quando apanha/quando defende
+air.fall = 1
+recover = 1
+fall = 0
+
+[State 200, d]
+type = HitDef
+triggerall = var(3) > 0
+trigger1 = time = 0
+attr = S, NA
+damage = 57, 0
+animtype = medium
+air.animtype = back
+fall.animtype = up
+guardflag = MA
+hitflag = MAF
+priority = 1, Hit
+pausetime = 14, 13
+sparkno = 4020
+guard.sparkno = 4110
+sparkxy = -25, -80
+hitsound = F0,4
+guardsound = F6,0
+ground.slidetime = 24
+ground.hittime  = 23
+guard.hittime = 26
+ground.velocity = -13
+ground.cornerpush.veloff = -14.5
+ground.type = high
+air.cornerpush.veloff = 0
+guard.cornerpush.veloff = -14.5
+airguard.velocity = -2.3,-1.8
+;air.type = High
+;air.velocity = -2.5,-3
+;air.hittime = 12
+;fall.yvelocity = -3.4
+air.velocity = -3.5,-5.5
+air.type = Low
+getpower = 30,15   ;quando bate/quando defende
+givepower = 45,25 ;quando apanha/quando defende
+air.fall = 1
+recover = 1
+fall = 0
+
+;[State 0, PosAdd]
+;type = PosAdd
+;trigger1 = animelem = 2
+;trigger2 = animelem = 3
+;trigger3 = animelem = 4
+;trigger4 = animelem = 5
+
+;x = 5
+
+
+[State 200, y]
+type = PlaySnd
+trigger1 = AnimElem = 2
+trigger1 = random < 1000
+value = 10, 1
+channel = 8
+
+[State 200, w]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = F5, 6
+channel=2
+
+[State 210, z]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+

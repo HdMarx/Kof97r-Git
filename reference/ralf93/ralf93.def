@@ -1,0 +1,37 @@
+; Definition file for Ralf 93 Mega Mix Version
+
+; Player information
+[Info]
+name = "Ralf"                 ;Name of character
+displayname = "Ralf"          ;Name of character to display
+version = 1.1
+versiondate =  9,1,2003      ;Version date of character
+mugenversion = 04,14,2001     ;Version of M.U.G.E.N character works on
+author = "Robo Z"             ;Character author name
+pal.defaults =     1,2,3,4,5,6          ;Default palettes in order of preference
+
+; Files for the player
+[Files]
+cmd     = ralf.cmd     ;Command set
+cns     = ralf.cns     ;Constants
+st      = ralf.cns     ;States
+st1     = supers.cns        
+st2     = hypers.cns
+st3     = heidern-s.cns
+st4     = clark-s.cns
+;st5     = ai.cns
+stcommon = common1.cns ;Common states
+sprite  = ralf.sff     ;Sprite
+anim    = ralf.air     ;Animation
+sound   = ralf.snd     ;Sound
+pal1    = 1.act   ;Palettes (can have up to 12)
+pal2    = azul1.act
+pal3    = vermelho1.act     
+pal4    = verde1.act      
+pal5    = cinza1.act    
+pal6    = ouro1.act 
+
+; Arcade mode
+[Arcade]
+intro.storyboard = story.def   
+:ending.storyboard =====>Em construção

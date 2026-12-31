@@ -1,0 +1,602 @@
+;CLark intro
+[Statedef 370]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 363
+juggle  = 1
+
+[State 106, 3]
+type = VelMul
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 3
+trigger3 = AnimElem = 4
+trigger4 = AnimElem = 5
+y = -1.2
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 3
+trigger3 = AnimElem = 4
+trigger4 = AnimElem = 5
+y =-10
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 6
+x = 0
+y = 0
+
+[State 1305, done]
+type = DestroySelf
+trigger1 = AnimElem = 6
+
+;------------------------------------------------------------------
+;CLark chegando
+[Statedef 371]
+type = A
+movetype = A
+physics = N
+anim = 364
+velset = 0,0
+sprpriority = -2
+ctrl = 0
+
+[State 500, Override]
+type = HitOverride
+trigger1 = Time = 0
+attr = SCA, AA, AP, AT
+slot = 0
+stateno = 380
+time = -1
+
+[State 2001, 1]
+type = VelSet
+trigger1 = Parent,FrontEdgeBodyDist > 0
+trigger1 = Time = 0
+x = 15
+y = 1.4
+
+[State 2001, 1]
+type = VelSet
+trigger1 = Parent,FrontEdgeBodyDist <= 180 && Parent,FrontEdgeBodyDist > 100
+trigger1 = Time = 0
+x = 13
+y = 1.4
+
+[State 2001, 1]
+type = VelSet
+trigger1 = Parent,FrontEdgeBodyDist <= 100
+trigger1 = Time = 0
+x = 15
+y = 1.4
+
+[State 2001, 1]
+type = veladd
+trigger1 = time > 1
+y = .27
+
+
+[State 2001, 3]
+type = PlayerPush
+trigger1 = 1
+value = 1
+
+[State 310, 2]
+type = HitDef
+trigger1 = time = 0
+attr = A, NA
+damage    = 7
+guardflag = MA
+;priority = 4
+pausetime = 6,16
+sparkno = S9011
+guard.sparkno = S9014
+sparkxy = 16,-69
+hitsound   = S5,4
+guardsound = S5,7
+animtype = Hard
+ground.type = Low
+ground.slidetime = 7
+ground.hittime  = 15
+ground.velocity = 0
+guard.velocity = 0
+air.velocity = 1,-1
+fall = 0
+fall.recover = 0
+
+
+[State 2001, 9]
+type = ChangeState
+trigger1 = Vel Y > 0 && Pos Y >= 0
+value = 372
+
+;--------------------------------
+; CLARK chegando 2
+;--------------------------------
+[Statedef 372]
+type    = S
+movetype= I
+physics = S
+ctrl = 0
+velset = 0,0
+sprpriority = -2
+anim = 373
+
+[State 2002, 2]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 2002, 3]
+type = PlayerPush
+trigger1 = 1
+value = 1
+
+[State 2002, 9]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 375
+
+;--------------------------------
+; CLARK TAUNT
+;--------------------------------
+[Statedef 373]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+velset = 0,0
+sprpriority = -2
+anim = 367
+
+[State 350, VOZ]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3,6
+volume = 100
+
+[State 500, Override]
+type = HitOverride
+trigger1 = Time = 0
+attr = SCA, AA, AP, AT
+slot = 0
+stateno = 380
+time = -1
+
+[State 2003, 2]
+type = PlayerPush
+trigger1 = 1
+value = 1
+
+[State 2003, 9]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 374
+
+;--------------------------------
+; CLARK saindo pulo
+;--------------------------------
+[Statedef 374]
+type = S
+movetype = A
+physics = S
+anim = 375
+velset = 0,0
+sprpriority = -1
+ctrl = 0
+
+[State 350, VOZ]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3, 5
+volume= 100
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 3
+trigger3 = AnimElem = 4
+trigger4 = AnimElem = 5
+trigger5 = AnimElem = 6
+trigger6 = AnimElem = 7
+;x =  20.5
+y = -9.5
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 8
+x = 0
+y = 0
+
+[State 1305, done]
+type = DestroySelf
+trigger1 = AnimElem = 8
+
+;--------------------------------
+; CLARK agarra1
+;--------------------------------
+[Statedef 375]
+type    = S
+movetype= A
+physics = S
+velset = 0,0
+ctrl = 0
+anim = 365
+Sprpriority = 5
+juggle  = 1
+
+[State 500, Override]
+type = HitOverride
+trigger1 = Time = 0
+attr = SCA, AA, AP, AT
+slot = 0
+stateno = 380
+time = -1
+
+[State 800, 1]
+type = HitDef
+Trigger1 =  AnimElem = 2
+attr = S, NA
+hitflag = MA          ;Affect only ground people who are not being hit
+priority = 1, Miss    ;Throw has low priority, must be miss or dodge type.
+sparkno = -1          ;No spark
+hitsound   = S5,16
+p1facing = ifelse (command = "holdfwd", -1, 1) ;Turn if holding forwards
+p2facing = 1          ;Force p2 to face KFM
+p1stateno = 376       ;On success, KFM changes to state 810
+p2stateno = 378       ;If hit, p2 changes to state 820 in KFM's cns
+guard.dist = 0        ;This prevents p2 from going into a guard state if close
+fall = 1              ;Force p2 into falling down
+fall.recover = 0
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 1 
+pos = 16,0
+
+
+[State 3045, 14]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 373
+ctrl = 0
+
+;--------------------------------
+; CLARK segura2
+;--------------------------------
+[Statedef 376]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 374
+sprpriority = 1
+juggle  = 1
+
+
+[State 1850, LV1];front
+type = Explod
+trigger1 = AnimElem = 3
+anim = 9037
+pos = 4,-93
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, TROWN];front
+type = Explod
+trigger1 = AnimElem = 2
+anim = 9040
+pos = 30,-57
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 3000, 5]
+type = EnvColor
+trigger1 = AnimElem = 3
+ignorehitpause = 1
+persistent = 0
+time = 2
+value = 255,255,255
+under = 1
+
+[State 350, FX];trohn
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 5, 28
+
+[State 350, voz]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 3, 8
+volume = 130
+
+[State 350, FX];LV1
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 5, 15
+
+
+[State 810, 0];tela não mexer
+type = ScreenBound
+trigger1 = 1
+value = 1
+movecamera = 0,0
+
+[State 710, 3]
+type = EnvShake
+trigger1 = AnimElem = 6
+time = 30
+ampl = -6
+freq = 90
+phase = 90
+
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 1 
+pos = 47,0
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 2 
+pos = 35,0
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 6 
+pos = 55,0
+
+
+[State 3045, 14]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 374
+
+
+;--------------------------------
+; CLARK segura2 p2
+;--------------------------------
+[Statedef 378]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+
+
+[State 800, 0];tela não mexer
+type = ScreenBound
+trigger1 = 1
+value = 1
+movecamera = 0,0
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 376
+
+[State 820, 10]
+type = GameMakeAnim
+trigger1 = AnimElem = 6
+value = 60
+pos = -20,0
+under = 1
+
+[State 820, 10]
+type = GameMakeAnim
+trigger1 = AnimElem = 6
+value = 62
+pos = -26,3
+under = 0
+
+[State 820, 11]
+type = LifeAdd
+trigger1 = AnimElem = 6
+value = -178
+
+[State 3000, 5]
+type = EnvColor
+trigger1 = AnimElem = 6
+ignorehitpause = 1
+persistent = 0
+time = 2
+value = 255,255,255
+
+[State 350, 12];EX
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 8,15
+
+
+[State 820, 12]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 379
+
+;----------------------------
+;segura2 p2 final
+[Statedef 379]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+poweradd = 0
+ctrl = 0
+
+[State 821, 2]
+type = VelSet
+trigger1 = AnimTime = 0
+x = -4.2
+y = -8
+
+
+[State 821, 3]
+type = SelfState
+trigger1 = AnimTime = 0
+value = 5100
+
+;--------------------------------
+; CLARK levando Hit 
+;--------------------------------
+[Statedef 380]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+anim = 368
+velset = 0,0
+
+[State 500, Override]
+type = HitOverride
+trigger1 = Time = 0
+attr = SCA, AA, AP, AT
+slot = 0
+stateno = 380
+time = -1
+
+[State 350, voz]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3, 9
+
+[State 506, 1]
+type = changestate
+trigger1 = hitshakeover
+value = 381
+
+;--------------------------------
+; CLARK Caindo
+;--------------------------------
+[Statedef 381]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+anim = 369
+facep2 = 1
+velset = 0
+
+
+[State 500, Override]
+type = HitOverride
+trigger1 = Time = 0
+attr = SCA, AA, AP, AT
+slot = 0
+stateno = 380
+time = -1
+
+[State 507, 1]
+type = VelAdd;Gravity
+trigger1 = 1
+y = .5
+
+[State 507, 2]
+type = VelSet
+trigger1 = Time = 0
+x = -2
+y = -6
+
+[State 507, Hitgrnd]
+type = changestate
+trigger1 = pos y >= 0 && vel y > 0
+value = 382
+
+;--------------------------------
+; CLARK No chão
+;--------------------------------
+[Statedef 382]
+type = L
+movetype = H
+physics = N
+ctrl = 0
+anim = 370
+velset = 0,0
+
+[State 350, FX]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 5,24
+
+[State 500, Override]
+type = HitOverride
+trigger1 = Time = 0
+attr = SCA, AA, AP, AT
+slot = 0
+stateno = 383
+time = -1
+
+[State 508, 1] 
+type = posset 
+trigger1 = Time = 0
+y = 0
+
+[State 508, 2]
+type = GameMakeAnim
+trigger1 = Time = 0
+value = 61
+pos = 0, 0
+under = SysVar(1) <= 10
+
+[State 508, 3]
+type = changestate
+trigger1 = animtime = 0
+value = 383
+
+;--------------------------------
+; CLARK Hit caido
+;--------------------------------
+[Statedef 383]
+type = L
+movetype = H
+physics = N
+ctrl = 0
+anim = 370
+velset = -3,-2.7
+
+[State 509, 1]
+type = veladd
+trigger1 = time >= 0
+y = .5
+
+[State 509, 2]
+type = changestate
+trigger1 = pos y >= 0 && vel y > 0
+value = 384
+
+;--------------------------------
+; CLARK Levantando
+;--------------------------------
+[Statedef 384]
+type = L
+movetype = I
+physics = N
+ctrl = 0
+anim = 371
+velset = 0,0
+
+[State 510, 1] 
+type = posset 
+trigger1 = Time = 0
+y = 0
+
+[State 510, 2]
+type = GameMakeAnim
+trigger1 = Time = 0
+value = 61
+pos = 0, 0
+under = SysVar(1) <= 10
+
+[State 510, 3]
+type = changestate
+trigger1 = animtime = 0
+value = 374

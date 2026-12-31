@@ -1,0 +1,40 @@
+[Info]
+Name         ="Ryo"
+DisplayName  ="Ryo"
+VersionDate  =03,09,2010
+MugenVersion =1.0
+Author       ="Juanxoc"
+Pal.Defaults =1
+
+[Files]
+Cmd      =Archivos/Ryo.cmd
+Cns      =Constantes/Ryo.cns
+St       =Constantes/Ryo.cns
+StCommon =common1.cns
+Sprite   =Archivos/Ryo.sff
+Anim     =Archivos/Ryo.air
+Sound    =Archivos/Ryo.snd
+pal1=Paletas/Ryo01.act
+pal2=Paletas/Ryo02.act
+pal3=Paletas/Ryo03.act
+pal4=Paletas/Ryo04.act
+pal5=Paletas/Ryo05.act
+pal6=Paletas/Ryo06.act
+st1=Constantes/Ryo-N.cns
+st2=Constantes/Ryo-Super.cns
+st3=Constantes/Ryo-2-3.cns
+st4=Constantes/Ryo-5000.cns
+;-----------------------------
+
+
+[Palette Keymap]
+x = 1 ;Press button X to select palette 1, etc.
+y = 2
+b = 3
+a = 4
+z = 5
+c = 6
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

@@ -1,0 +1,2 @@
+X axis: 152
+Y axis: 147

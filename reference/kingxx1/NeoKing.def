@@ -1,0 +1,38 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name = "Kingxx1"
+displayname = "King"
+versiondate = 
+mugenversion = 
+author = "@(:))-{Yaten}< edit by IAG4EVER!!!"
+pal.defaults = 1,2,3,4,5,6,7,8,9,10
+
+[Files]
+sprite = SFF.sff
+anim = AIR.air
+sound = SND.snd
+cmd = CMD.cmd
+cns = KING.cns
+stcommon = common@.cns
+st = KING.cns
+st1 = Helper@.cns
+pal1 = 1.act
+pal2 = 2.act
+pal3 = 3.act
+pal4 = 4.act
+pal5 = 5.act
+pal6 = 6.act
+pal7 = 7.act
+pal8 = 8.act
+pal9 = 9.act
+pal10 = 10.act
+pal11 = 11.act
+pal12 = 12.act
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard = 

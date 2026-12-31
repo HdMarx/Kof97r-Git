@@ -1,0 +1,5358 @@
+﻿;---------------------- Integer variable list ----------------------
+
+; var(0):= 40003
+; var(1):= -2, 999
+; var(2):= -2, 999
+; var(3):= -2, 999
+; var(4):= -3, 999
+; var(5):= 40, 180, 39, 38, 999
+; var(6):= 34, -3, 999
+; var(7):= 34, 45, 999
+; var(8):= 3000, 3001, 3002, 5201, 999
+; var(9):= -3, 999
+;var(10):= -2, 1200, 1205, 999, 34000
+;var(11):= -2, 999, 34000
+;var(12):= -2, 12060, 10008, 13060, 14150, 15010, 2100, 2005, 2502, 81010, 999, 34000
+;var(13):= 361, 999, 34000
+;var(14):= 999, 34000
+;var(15):= -2, 999
+;var(16):= -2, 999
+;var(17):= -2, 999
+;var(18):= -2, 999
+;var(19):= -2, 999
+;var(20):= -3, 999, 34000
+;var(21):= 999, 34000
+;var(22):= 999, 34000
+;var(23):= -2, 999, 34000
+;var(24):= 190, 999, 34000
+;var(25):= -2, 999
+;var(26):= -2, 999
+;var(27):= -2, 999
+;var(28):= 999
+;var(29):= 999
+;var(30):= 999
+;var(31):= 999
+;var(32):= 999
+;var(33):= 999
+;var(34):= 999
+;var(35):= 999
+;var(36):= 999
+;var(37):= 999
+;var(38):= -3, 999
+;var(39):= 999
+;var(40):= 999
+;var(41):= 999
+;var(42):= 999
+;var(43):= 999
+;var(44):= 999
+;var(45):= 999
+;var(46):= 999
+;var(47):= 999
+;var(48):= -2, -3, 999
+;var(49):= 52, -2, 20, 52, 5001, 5011, 5120, 999
+;var(50):= 999, 34000
+;var(51):= 999, 34000
+;var(52):= 999
+;var(53):= 999
+;var(54):= 999
+;var(55):= 999
+;var(56):= 999
+;var(58):= -3
+;var(59):= -3, 1420
+
+;---------------------- Float variable list ----------------------
+
+;fvar(23):= 181, 182, 183, 184, 185, 186, 187, 12060, 13060, 14150, 2100, 2103, 2201, 2003, 2500, 2502, 91900, 810, 81010, 820
+;fvar(37):= -3
+
+;================================================================================
+;                       CCI SHINGO 'S CODINGS FILE - part1
+;================================================================================
+; VAR:  9 = AI
+;      12 = Projectile hit slowdown
+;       8 = Round wave charger
+;      11 = Power dunk: hit?? yes or no?? -_O
+;      13 = HSDM level choose
+;      14 = Wind punch SDM velocities
+
+[Data]
+life              = 1500 ; Normalden fazla.
+power             = 5000 ;LV1 > LV2 > LV3 Cancel icin.
+attack            = 65 ; 100 attack fazla
+defence           = 150; Stabil
+fall.defence_up   = 100
+liedown.time      = 7
+airjuggle         = 114514
+sparkno           = 1
+guard.sparkno     = 40
+KO.echo           = 0 ;Kapatmak icin 0 yap.
+volume            = 455 ;Ne bileyim amk sesler az geliyor.
+intpersistindex   = 5,20
+floatpersistindex = 40
+
+;---------------------------------------------------------------------------
+[Size]
+xscale           = 1 ;HICBIRINE DOKUNMA.
+yscale           = 1
+ground.back      = 15
+ground.front     = 16
+air.back         = 12
+air.front        = 12
+height           = 60
+attack.dist      = 160
+proj.attack.dist = 90
+proj.doscale     = 0
+head.pos         = 0, -90
+mid.pos          = 0, -60
+shadowoffset     = 0
+draw.offset      = 0,0
+
+;---------------------------------------------------------------------------
+[Velocity]
+walk.fwd     = 3
+walk.back    = -3
+run.fwd      = 7
+run.back     = -9.5,-3.8
+jump.neu     = 0,-9
+jump.back    = -3.6
+jump.fwd     = 3.7
+runjump.back = -2.55,-8.1
+runjump.fwd  = 5.2
+airjump.neu  = 0,-8.1
+airjump.back = -2.5
+airjump.fwd  = 2.55
+;---------------------------------------------------------------------------
+[Movement]
+airjump.num = 0
+airjump.height = 35
+yaccel = .53
+stand.friction = .85
+crouch.friction = .82
+;-------------------------------------------------------------------------------
+;Shingo Quotes
+[ko.Quotes]
+victory1 = "I owe this trick to Kusanagi-san! My meal money isn't in vain!!"
+victory2 = "Dude, are you still conscious after that blow? Pretty tough, are ya?"
+victory3 = "Get on Sayori! We have a celebration to make!"
+victory4 = "OHH SH*T! I forgot to fill my lighter, that explains why I couldn't shoot flames."
+victory5 = "I've fought stronger fellas than you, but you're pretty good too! Later!"
+;---------------------------------------------------------------------------
+;-------------------------------------------------------------------------------
+; ?긞긘깄
+[Statedef 98]
+type    = S
+movetype = I
+physics = N
+anim = 99
+ctrl = 0
+
+[State 12, 2]
+type = ChangeState
+triggerall = p2stateno = [5050,5460]
+triggerall = roundstate = 2
+triggerall = p2statetype = A
+trigger1 = var(9) != 0 && random <= 300
+trigger1 = time = 1
+value = 1205
+
+[State 12, 2]
+type = ChangeState
+triggerall = p2stateno = [5050,5460]
+triggerall = roundstate = 2
+triggerall = p2statetype = A
+trigger1 = var(9) != 0 && random <= 999
+trigger1 = time = 1
+value = 1410
+
+[State 100, 5.2]
+type = ChangeState
+trigger1 = var(9) != 0 && random <= 999
+trigger1 = time = 2
+value = 0
+ctrl = 1
+;---------------------------------------------------------------------------
+; RUN_FWD
+[Statedef 100]
+type    = S
+physics = S
+anim = 101
+ctrl = ifelse(var(59)=0,1,0)
+sprpriority = 1
+
+[State 100, 1]
+type = VelSet
+trigger1 = 1
+x = const(velocity.run.fwd.x)
+
+[State 100, 2] ;Prevent run from canceling into walk
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 100, 3] ;Prevent from turning
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+[State 0, 4]; PosSet + 0 Para evitar errores de posicion
+type = PosSet
+trigger1 = 1
+y = 0
+
+[State 100, 4]
+type = ChangeState
+triggerall = var(59) = 0
+trigger1 = command != "holdfwd"
+value = 0
+ctrl = 1
+
+
+[State 不要停下来啊！]
+Type = ChangeState
+TriggerAll = var(59) > 0
+Trigger1 = time >= 90
+trigger1 = enemynear,movetype != H
+;立回
+Trigger2 = P2BodyDist X <= 25;已经很近了
+Trigger2 = P2BodyDist Y >= -120 ;X方向（横向）离40码以内，Y方向（纵向）离120码以内
+Trigger2 = EnemyNear,MoveType != H ;对面不是被打状态
+trigger2 = enemynear,movetype != H
+Trigger2 = EnemyNear,Facing != Facing || P2BodyDist X < 0 ;面对对面或者对面逆向停止跑动
+;不用
+Trigger3 = EnemyNear,MoveType = A ;对面处于攻击状态
+Trigger3 = EnemyNear,Facing != Facing ;面对对面
+trigger3 = enemynear,movetype != H
+;对手倒地
+Trigger4 = EnemyNear,StateType = L ;对面倒地了
+Trigger4 = P2BodyDist X <= 20 ;60个距离点内停止跑动
+;立回
+Trigger5 = InGuardDist ;处在inguarddist范围内（之前有说过，inguarddist也就是对面攻击给自己产生的防御距离）
+Trigger5 = EnemyNear,Facing != Facing ;面对对面
+trigger5 = enemynear,movetype != H
+Trigger6 = P2BodyDist X <= 15;已经很近了
+
+
+Value = 0
+ctrl = 1
+ 
+;-------------------------------------------------------------
+; Jump Start
+[Statedef 40]
+type = S
+physics = S
+anim = 40
+ctrl = 0
+sprpriority = 1
+facep2 = 1
+
+[State 40, 1]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = 0
+
+[State 40, 2]
+type = VarSet
+trigger1 = Time = 0
+var(5) = 0
+
+[State 40, 3]
+type = VarSet
+trigger1 = command = "longjump"
+trigger2 = prevstateno = 101 && command = "holdfwd"
+var(5) = 1
+
+[State 40, 4]
+type = VarSet
+trigger1 = command = "holdfwd"
+sysvar(1) = 1
+
+[State 40, 5]
+type = VarSet
+trigger1 = command = "holdback"
+sysvar(1) = -1
+
+[State 40, 6]
+type = VelSet
+trigger1 = AnimTime = 0
+x = ifelse(sysvar(1)=0, const(velocity.jump.neu.x), ifelse(sysvar(1)=1, const(velocity.jump.fwd.x), const(velocity.jump.back.x)))
+y = const(velocity.jump.y)
+
+[State 40, 9]
+type = ChangeState
+trigger1 = AnimTime = 0 && command != "holdup"
+value = 950
+ctrl = 1
+
+[State 120, 5] ;Can't be thrown right after getting up
+type = NotHitBy
+trigger1 = time >= 0
+value = , NT,ST,HT
+
+[State 40, 10]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 50
+ctrl = 1
+
+; Jump Up
+[Statedef 50]
+type    = A
+physics = A
+
+[State 50, 1]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = 0
+
+[State 50, 2]
+type = VelSet
+trigger1 = Time = 0 && Var(5)
+x = IfElse(vel x = 0,0,IfElse(vel x < 0,-5,6.25))
+
+[State 50, 3]
+type = ChangeAnim
+trigger1 = Time = 0
+value = ifelse((vel x)=0, 41, ifelse((vel x)>0, 42, 43))
+
+[State 40, Afterimage]
+type = Afterimage
+trigger1 = Time = 0 && Var(5) && Vel X != 0
+time = 2
+length = 11
+timegap = 1
+PalBright = 0,0,0
+PalContrast = 256,256,256
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+
+[State 40, Afterimagetime]
+type = Afterimagetime
+triggerall = Var(5)
+trigger1 = stateno = 50
+trigger1 = gametime%2 = 0
+time = 2
+
+; Short jump
+[Statedef 950]
+type = A
+movetype = I
+physics = A
+anim = 950
+
+[State 40, VelAdd]
+type = Veladd
+trigger1 = time >= 0
+y = -.10
+
+[State 950, 1]
+type = VelSet
+trigger1 = Time = 0
+x = IfElse(vel x = 0,0,IfElse(vel x < 0,-3.1,3.4))
+y = -6.7
+
+[State 950, 2]
+type = VelSet
+trigger1 = Time = 0 && Var(5)
+x = IfElse(vel x = 0,0,IfElse(vel x < 0,-6,6))
+
+[State 950, Afterimage]
+type = Afterimage
+trigger1 = Time = 0 && Var(5) && Vel X != 0
+time = 2
+length = 7
+PalBright = 0,0,0
+PalContrast = 255,255,255
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+
+[State 950, fterimagetime]
+type = Afterimagetime
+triggerall = Var(5)
+trigger1 = time%2 = 0
+time = 2
+
+[State 950, 4]
+type = ChangeState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 52
+
+; Jump Land
+[Statedef 52]
+type    = S
+physics = S
+ctrl = 0
+anim = 47
+velset = 0,0
+
+[State 52, PlaySnd]
+type = PlaySnd
+trigger1 = time = 0
+value = f7,ifelse(Stagevar(Info.name)!="Boss",3,9)
+volumescale = 50
+
+[State 52, 1]
+type = VelSet
+trigger1 = Time = 0
+y = 0
+
+[State 52, 2]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 52, VarSet]
+type = VarSet
+trigger1 = time = 0
+v = 49
+value = 5
+
+[State 52, NotHitBy];No Recibir Golpes al Tocar el Piso
+type = NotHitBy
+trigger1 = time = 0
+value = SCA
+time = 1
+
+[State 52, 3]
+type = changestate
+trigger1 = time = 1 && command = "holdup"
+value = 40
+ctrl = 0
+
+[State 52, CtrlSet]
+type = CtrlSet
+triggerall = command != "holdup"
+trigger1 = time = 0
+value = 1
+
+[State 52, Turn]
+type = Turn
+triggerall = enemy,movetype = A
+trigger1 = P2Dist X < 0
+
+[State 52, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 101]
+type = S
+movetype = I
+physics = S
+anim = 101
+ctrl = 0
+
+[State 100, 1]
+type = VelSet
+trigger1 = 1
+x = const(velocity.run.fwd.x)
+
+[State 100, 0]
+type = PlaySnd
+trigger1 = name != "run"
+trigger1 = time = 0
+value = S0,3
+loop = 1
+channel = 1
+
+[State 101, 3]
+type = ChangeState
+trigger1 = command = "holdup"
+value = 40
+
+[State 100, 5.1]
+type = ChangeState
+triggerall = var(9) = 0
+trigger1 = time > 8
+trigger1 = command != "holdfwd"
+value = 0
+ctrl = 1
+
+[State 100, 5.2]
+type = ChangeState
+trigger1 = var(9) = 1
+trigger1 = time > 8
+trigger1 = P2bodydist X <= 40
+value = 0
+ctrl = 1
+
+[Statedef 102]
+type = S
+movetype = I
+physics = S
+anim = ifelse(var(22) = 0, 102, 10102)
+
+[State 102, 1]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1; RUN_BACK2 (land)
+;------------------------------------------------------------------
+
+; RUN_BACK
+[Statedef 105]
+type    = A
+physics = N
+ctrl = 0
+anim = 105
+sprpriority = 1
+
+[State 105, 1]
+type = VelSet
+trigger1 = Time = 0
+x = const(velocity.run.back.x)
+y = const(velocity.run.back.y)
+
+[State 105, 1]
+type = Veladd
+trigger1 = Time > 0
+x = .3
+y = .75
+
+[State 105, 3]
+type = ChangeState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 106
+
+;---------------------------------------------------------------------------
+; RUN_BACK2 (land)
+
+[Statedef 106]
+type    = S
+physics = S
+ctrl = 0
+anim = 102
+
+[State 106, 1]
+type = VelSet
+trigger1 = Time = 0
+y = 0
+
+[State 106, 2]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 106, 3]
+type = MakeDust
+trigger1 = Time = 2
+pos = -5,-2
+spacing = 1
+
+[State 1000, PlaySnd]
+type = PlaySnd
+trigger1 = time = 0
+value = f7,ifelse(Stagevar(Info.name)!="Boss",3,9)
+volumescale = 50
+
+[State 106, 4]
+type = ChangeState
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+;---------------------------------------------------------------------------
+; Lose by Time Over
+[Statedef 170]
+type = S
+ctrl = 0
+anim = 170
+velset = 0,0
+
+[State 170, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Win state decider
+[Statedef 180]
+type = S
+
+;Victory Animation - Random Selector
+[State 180, VarRandom]
+type = VarRandom
+trigger1 = Time = 1
+trigger1 = NumHelper (3500) = 0 && var(9) = 0
+range = 249
+v = 5
+
+;Victory Animation - Choose Victory 1
+[State 180, 9]
+type = VarSet
+trigger1 = NumHelper (3500) = 0 && var(9) = 0
+trigger1 = command = "hold_a"
+v = 5
+value = 25
+
+;Victory Animation - Choose Victory 2
+[State 180, 9]
+type = VarSet
+trigger1 = NumHelper (3500) = 0 && var(9) = 0
+trigger1 = command = "hold_b"
+v = 5
+value = 75
+
+;Victory Animation - Choose Victory 3
+[State 180, 9]
+type = VarSet
+trigger1 = NumHelper (3500) = 0 && var(9) = 0
+trigger1 = command = "hold_c"
+v = 5
+value = 125
+
+;Victory Animation - Choose Victory 4
+[State 180, 9]
+type = VarSet
+trigger1 = NumHelper (3500) = 0 && var(9) = 0
+trigger1 = command = "hold_x"
+v = 5
+value = 175
+
+;Victory Animation - Choose Victory 5
+[State 180, 9]
+type = VarSet
+trigger1 = NumHelper (3500) = 0 && var(9) = 0
+trigger1 = command = "hold_y"
+v = 5
+value = 225
+
+;Victory Animation - Choose Victory 5
+[State 180, 9]
+type = VarSet
+trigger1 = NumHelper (3500) = 0 && var(9) = 0
+trigger1 = command = "hold_z"
+v = 5
+value = 275
+
+;Normal Victory 1 - Singing
+[State 180,ChangeState]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = Var(39) = 0 && NumHelper (3500) = 0 && var(9) = 0
+trigger1 = Var(5) = [0,49]
+value = 181
+
+;Normal Victory 2 - OH YES!
+[State 180,ChangeState]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = Var(39) = 0 && NumHelper (3500) = 0 && var(9) = 0
+trigger1 = Var(5) = [50,99]
+value = 182
+
+;Normal Victory 3 - Exhausted Shingo
+[State 180,ChangeState]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = Var(39) = 0 && NumHelper (3500) = 0 && var(9) = 0
+trigger1 = Var(5) = [100,149]
+value = 182
+
+;Normal Victory 4 - Ore No.. Kachi Da!
+[State 180,ChangeState]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = Var(39) = 0 && NumHelper (3500) = 0 && var(9) = 0
+trigger1 = Var(5) = [150,199]
+value = 184
+
+;Normal Victory 5 - Take Notes
+[State 180,ChangeState]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = Var(39) = 0 && NumHelper (3500) = 0 && var(9) = 0
+trigger1 = Var(5) = [200,249]
+value = 185
+
+;Normal Victory 6 - Ihihihihi!
+[State 180,ChangeState]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = Var(39) = 0 && NumHelper (3500) = 0 && var(9) = 0
+trigger1 = Var(5) = [250,299]
+value = 187
+;---------------------------------------------------------------------------
+; Win pose 1
+[Statedef 181]
+type = S
+ctrl = 0
+anim = 181
+velset = 0,0
+
+;Focuser------------------------------
+[state 0, VarSet]
+type = Varset
+trigger1 = time = 0
+fv = 23
+value = 1
+ignorehitpause = -1
+persistent = 0
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 0 && time <= 34 && fvar(23) < 1.3
+fv = 23
+value = 0.025
+ignorehitpause = -1
+persistent = 1
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 9999 && fvar(23) > 1
+fv = 23
+value = -0.05
+ignorehitpause = -1
+
+
+;Focuser------------------------------
+
+[State 181, end]
+type = AssertSpecial
+trigger1 = time < 410
+flag = RoundNotOver
+
+[state 950,snd]
+type=playsnd
+trigger1 = AnimElem = 4
+value=S181,random%2
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;-------------------------------------------------------------------------------
+; Win pose 2
+[Statedef 182]
+type = S
+ctrl = 0
+anim = 182
+velset = 0,0
+
+;Focuser------------------------------
+[state 0, VarAdd]
+type = Varset
+trigger1 = time = 0
+fv = 23
+value = 1
+ignorehitpause = -1
+persistent = 0
+
+[state 0, VarAdd] ;Zooming in
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 0 && time <= 46 && fvar(23) < 1.3 ;Closer
+fv = 23
+value = 0.025 ;Zooming speed
+ignorehitpause = -1
+persistent = 1
+
+[state 0, VarAdd] ;Returning normal
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 9999 && fvar(23) > 1
+fv = 23
+value = -0.05
+ignorehitpause = -1
+
+
+;Focuser------------------------------
+
+[State 181, end]
+type = AssertSpecial
+trigger1 = time < 300
+flag = RoundNotOver
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = S185,0
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = S7,2
+
+[State 1100, 1]
+type = Explod
+trigger1 = AnimElem = 3
+anim = f64
+ID = 800
+postype = p1
+pos = -9,0
+bindtime = 1
+sprpriority = -1
+ownpal = 1
+
+[State 1100, 1]
+type = Explod
+trigger1 = AnimElem = 3
+anim = f65
+ID = 800
+postype = p1
+pos = -9,0
+bindtime = 1
+sprpriority = 9
+ownpal = 1
+
+[State 181, EnvShake]
+type = EnvShake
+trigger1 = AnimElem = 3
+time = 15
+ampl = -6
+freq = 90
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;-------------------------------------------------------------------------------
+; Win pose 3
+[Statedef 183]
+type = S
+ctrl = 0
+anim = 183
+velset = 0,0
+
+;Focuser------------------------------
+[state 0, VarSet]
+type = Varset
+trigger1 = time = 0
+fv = 23
+value = 1
+ignorehitpause = -1
+persistent = 0
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 0 && time <= 34 && fvar(23) < 1.3
+fv = 23
+value = 0.025
+ignorehitpause = -1
+persistent = 1
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 9999 && fvar(23) > 1
+fv = 23
+value = -0.05
+ignorehitpause = -1
+
+
+;Focuser------------------------------
+
+[State 181, end]
+type = AssertSpecial
+trigger1 = time < 300
+flag = RoundNotOver
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = S183,0
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 18
+value = S183,1
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;-------------------------------------------------------------------------------
+; Win pose 4
+[Statedef 184]
+type = S
+ctrl = 0
+anim = 184
+velset = 0,0
+
+;Focuser------------------------------
+[state 0, VarSet]
+type = Varset
+trigger1 = time = 0
+fv = 23
+value = 1
+ignorehitpause = -1
+persistent = 0
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 0 && time <= 34 && fvar(23) < 1.3
+fv = 23
+value = 0.025
+ignorehitpause = -1
+persistent = 1
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 9999 && fvar(23) > 1
+fv = 23
+value = -0.05
+ignorehitpause = -1
+
+
+;Focuser------------------------------
+
+[State 181, end]
+type = AssertSpecial
+trigger1 = time < 300
+flag = RoundNotOver
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 6
+value = S400,0
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 14
+value = S400,3
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 6
+value = S4,1
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 14
+value = S4,2
+
+[state 950,snd]
+type=playsnd
+trigger1 = AnimElem = 20
+value=S184,random%2
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Win pose 5
+[Statedef 185]
+type = S
+ctrl = 0
+anim = 185
+velset = 0,0
+
+;Focuser------------------------------
+[state 0, VarSet]
+type = Varset
+trigger1 = time = 0
+fv = 23
+value = 1
+ignorehitpause = -1
+persistent = 0
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 0 && time <= 34 && fvar(23) < 1.3
+fv = 23
+value = 0.025
+ignorehitpause = -1
+persistent = 1
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 9999 && fvar(23) > 1
+fv = 23
+value = -0.05
+ignorehitpause = -1
+
+
+;Focuser------------------------------
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 7
+value = S9,0
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 21
+value = S9,1
+channel = 8
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 43
+value = S9,2
+channel = 8
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 45
+value = S189, 0
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 45
+value = S189, 0
+
+[State 181, end]
+type = AssertSpecial
+trigger1 = time < 410
+flag = RoundNotOver
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+;---------------------------------------------------------------------------
+; Win pose 6
+[Statedef 186]
+type = S
+ctrl = 0
+anim = 186
+velset = 0,0
+
+;Focuser------------------------------
+[state 0, VarSet]
+type = Varset
+trigger1 = time = 0
+fv = 23
+value = 1
+ignorehitpause = -1
+persistent = 0
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 0 && time <= 34 && fvar(23) < 1.3
+fv = 23
+value = 0.025
+ignorehitpause = -1
+persistent = 1
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 9999 && fvar(23) > 1
+fv = 23
+value = -0.05
+ignorehitpause = -1
+
+
+;Focuser------------------------------
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = S186, 0
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 7
+value = S186, 1
+
+[State 181, end]
+type = AssertSpecial
+trigger1 = time < 310
+flag = RoundNotOver
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;IHIHIHIIHIII
+[Statedef 187]
+type = S
+ctrl = 0
+anim = 187
+velset = 0,0
+
+;Focuser------------------------------
+[state 0, VarSet]
+type = Varset
+trigger1 = time = 0
+fv = 23
+value = 1
+ignorehitpause = -1
+persistent = 0
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 0 && time <= 34 && fvar(23) < 1.3
+fv = 23
+value = 0.025
+ignorehitpause = -1
+persistent = 1
+
+[state 0, VarAdd]
+type = VarAdd
+trigger1 = gametime%1 = 0 && time >= 9999 && fvar(23) > 1
+fv = 23
+value = -0.05
+ignorehitpause = -1
+
+
+;Focuser------------------------------
+
+[State 1805,Explod]
+type = Explod
+trigger1 = time = 1
+anim = 1322
+pos = -400,0
+id = 3162
+postype = P1
+sprpriority = 3
+bindtime = 1
+removetime = -1
+ownpal = 1
+removeongethit = 1
+vel = 5
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+trigger1 = time = 71
+id = 3162
+
+[State 0, Explod]
+type = Explod
+trigger1 = time = 72 
+anim = 1323
+pos = -10,0
+postype = p1
+sprpriority = 10
+facing = 1
+vfacing = 1
+bindtime = 1
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 1
+value = S0, 3
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 72
+value = S0, 5
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 10
+value = S6000,14
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 10
+value = S6000,14
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 10
+value = S6000,14
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 95
+value = S6000,16
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 95
+value = S6000,16
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = time = 95
+value = S6000,16
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = S187, 0
+
+[State 181, end]
+type = AssertSpecial
+trigger1 = time < 310
+flag = RoundNotOver
+
+[State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+; Introduction
+[Statedef 190]
+type = S
+
+[State 190, ChangeState]
+type = changestate
+trigger1 = p2name = "Sakura-LV3" | p4name = "Sakura-LV3"
+value = 198
+
+[State 190, VarRandom]
+type = VarRandom
+trigger1 = 1
+v = 24
+range = 0,2
+
+[State 190,]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = var(24) = 0
+value = 191
+
+[State 190,]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = var(24) = 1
+value = 192
+
+[State 190,]
+type = ChangeState
+trigger1 = Time = 1
+trigger1 = var(24) = 2
+value = 193
+;-------------------------------------------------------------------------------
+;Intro 1
+[Statedef 191]
+type = S
+ctrl = 0
+anim = 191
+velset = 0,0
+
+[State 191, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 9
+value = S191,0
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 13
+value = S191,1
+volume = 255
+
+[State 191, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;-------------------------------------------------------------------------------
+;Intro 2
+[Statedef 192]
+type = S
+ctrl = 0
+anim = 192
+velset = 0,0
+
+[State 191, 3]
+type = PlaySnd
+trigger1 = AnimElem = 20
+value = S7,2
+
+[State 1100, 1]
+type = Explod
+trigger1 = AnimElem = 20
+anim = f64
+ID = 800
+postype = p1
+pos = 9,0
+bindtime = 1
+sprpriority = -1
+ownpal = 1
+
+[State 1100, 1]
+type = Explod
+trigger1 = AnimElem = 20
+anim = f65
+ID = 800
+postype = p1
+pos = 9,0
+bindtime = 1
+sprpriority = 9
+ownpal = 1
+
+[State 181, EnvShake]
+type = EnvShake
+trigger1 = AnimElem = 20
+time = 15
+ampl = -6
+freq = 90
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = S193,0
+volume = 255
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 12
+value = S193,1
+volume = 255
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 19
+value = S193,2
+volume = 255
+
+[State 191, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 191, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;-------------------------------------------------------------------------------
+;Intro 3
+[Statedef 193]
+type = S
+ctrl = 0
+anim = 193
+velset = 0,0
+
+[State 191, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = S192,0
+volume = 255
+
+[State 191, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+;-------------------------------------------------------------------------------
+;Intro 1
+[Statedef 194]
+type = S
+ctrl = 0
+anim = 194
+velset = 0,0
+
+[State 191, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = S194,0
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 16
+value = S194,1
+
+[State 191, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;TAUNT
+[Statedef 195]
+type = S
+movetype = A
+physics = S
+anim = 195
+ctrl = 0
+
+[State 195, PowerAdd]
+type = PowerAdd
+trigger1 = time = 75
+value = 1500
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = S195,0
+channel = 18
+
+[State 195, ctrl]
+type = Ctrlset
+trigger1 = time = 35
+value = 1
+
+[State 1200, NotHitBy]
+type = NotHitBy
+trigger1 = time = [0,83]
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+
+[State 1200, 1]
+type = ReversalDef
+trigger1 = time = [0,83]
+reversal.attr = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+numhits = 0
+pausetime = 1,2
+sparkxy = 10, -0
+sparkno = s8003
+hitsound = S8,0
+p1stateno = 1605
+p2stateno = 114516
+
+[State 195, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+[Statedef 114516]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+
+[State 无敌解除]
+type = HitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = -1
+ignorehitpause = 1
+
+[State helper注销]
+Type = Destroyself
+trigger1 = ishelper
+
+[State ]
+type = changeanim2
+trigger1 = time = 0
+value = 5002
+
+[State 禁止移动]
+type = VelSet
+trigger1 = time = 0
+x = 0
+y = 0
+
+[State 状态号回0]
+type = SelfState
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+[Statedef 196]
+type = S
+ctrl = 0
+anim = 195
+velset = 0,0
+
+[State 191, 1]
+type = ChangeAnim
+trigger1 = RoundState = 0
+value = 195
+
+[State 191, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 8
+value = 195,0
+
+[State 191, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+;--------------------------------
+[Statedef 197]
+type = S
+ctrl = 0
+anim = 197
+velset = 0,0
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 0, 99
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 13
+value = 0, 100
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 16
+value = 0, 101
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 0, 99
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 13
+value = 0, 100
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 16
+value = 0, 101
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 0, 99
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 13
+value = 0, 100
+
+[State 196, 1]
+type = PlaySnd
+trigger1 = AnimElem = 16
+value = 0, 101
+
+[State 196, 2]
+type = AssertSpecial
+trigger1 = Time = [0,362]
+flag = Intro
+
+[State 196, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;-------------------------------------------------------------------------------
+;VS Sakura
+[Statedef 198]
+type = S
+ctrl = 0
+anim = 198
+velset = 0,0
+
+[State 191, 2]
+type = AssertSpecial
+trigger1 = 1
+flag = Intro
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = S120,1
+
+[State 181, EnvShake]
+type = EnvShake
+trigger1 = AnimElem = 4
+time = 15
+ampl = -6
+freq = 90
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = S5,6
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 25
+value = S4,2
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 25
+value = S0,1
+
+[State 195, 1]
+type = PlaySnd
+trigger1 = AnimElem = 32
+value = S0,2
+
+[State 1000, 03]
+type = Explod
+trigger1 = animelem = 4
+anim = 8003
+pos = 0,-28
+postype = p1
+facing = 1
+sprpriority = 20
+removetime = -2
+
+[State 191, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+
+;------------------------------------------------------------------------
+;----------------------------------DODGES--------------------------------
+;------------------------------------------------------------------------
+;KOF98 forward
+[Statedef 361]
+type = S
+physics = S
+anim = 361
+sprpriority = -1
+poweradd = 0
+velset = 0,0
+ctrl = 0
+facep2 = 1
+
+[State 1000, PlaySnd]
+type = PlaySnd
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+value = f5200,1
+
+[State 1000, Explod]
+type = Explod
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+anim = f106
+pos = 11,-43
+postype = p1
+bindtime = 1
+removetime = -2
+supermove = 1
+pausemove = 1
+ownpal = 1
+sprpriority = 5
+
+[State 1000, Dodge Explod1]
+type = Explod
+triggerall = numexplod(4150) <= 0
+trigger1 = prevstateno = [150,152]
+trigger1 = numexplod(4150) <= 0 && teamside = 2
+ignorehitpause = 1
+persistent = 0
+anim = f4160
+pos = -81,206
+id = 4150
+postype = right
+bindtime = -1
+ontop = 1
+ownpal = 1
+
+[State 1000, Dodge Explod2]
+type = Explod
+triggerall = numexplod(4150) <= 0
+trigger1 = prevstateno = [150,152]
+trigger1 = numexplod(4150) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = f4160
+pos = 4,206
+id = 4150
+postype = left
+bindtime = -1
+ontop = 1
+ownpal = 1
+
+[State 360, push]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[state 950,snd]
+type=playsnd
+trigger1 = AnimElem = 3
+value=S360,random%3
+[State 1000, HitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 10
+
+[State 350, snd]
+type = Poweradd
+trigger1 = prevstateno = 150 || prevstateno = 151
+trigger1 = AnimElem = 1
+value = -1000
+
+[State 1000, AfterImage]
+type = AfterImage
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+time = 2
+length = 11
+timegap = 1
+paladd = 60,20,100
+PalContrast = 220,200,350
+palcolor = 0
+framegap = 3
+
+[State 1000, Afterimage]
+type = Afterimage
+trigger1 = prevstateno != [150,152]
+trigger1 = time = 0
+time = 2
+length = 7
+PalBright = 0,0,0
+PalContrast = 255,255,255
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+
+[State 2041, 2]
+type = Afterimagetime
+trigger1 = stateno = 361
+trigger1 = time%2 = 0 && Time < 20
+time = 2
+
+[State 9520, 51]
+type = EnvColor
+trigger1 = animelem = 1
+trigger1 = prevstateno = 150 || prevstateno = 151
+value = 200,200,200
+time = 3
+
+[State 2110, ]
+type = Varset
+trigger1 = time = 0
+trigger1 = prevstateno = 101
+var(13) = 1
+
+[State 2110, ]
+type = Varset
+trigger1 = Animtime = 0
+var(13) = 0
+
+[State 2100, 댷벍쀊]
+type = VelSet
+triggerall = var(13) = 0
+trigger1 = AnimElemTime(3) >= 0 && AnimElemTime(7) < 0
+x = 6.2
+
+[State 2110, 댷벍쀊]
+type = VelSet
+triggerall = var(13) = 1
+trigger1 = AnimElemtime(3) >= 0 && AnimElemtime(7) <= 0
+x = 7.2
+
+[State 2100, 댷벍뢎뿹]
+type = VelSet
+trigger1 = AnimElem = 7
+x = 0
+
+[State 2110, 댷벍쀊]
+type = VelSet
+triggerall = var(13) = 1
+trigger1 = AnimElem = 7
+x = 0
+
+;-------------------------------------------------------
+;Escape Para la AI
+[State 1000, Afterimage]
+type = Afterimage
+triggerall = var(9) != 0
+trigger1 = time = 0
+time = 2
+length = 7
+PalBright = 0,0,0
+PalContrast = 255,255,255
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+
+[State 2110, 댷벍쀊]
+type = VelSet
+triggerall = var(9) != 0
+trigger1 = AnimElemtime(3) >= 0 && AnimElemtime(7) <= 0
+x = 7.2
+;-------------------------------------------------------
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;KOF98 Evade
+[Statedef 362]
+type = S
+physics = S
+anim = 362
+sprpriority = -1
+poweradd = 0
+velset = 0,0
+ctrl = 0
+
+[State 1000, PlaySnd]
+type = PlaySnd
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+value = f5200,1
+
+[State 1000, Explod]
+type = Explod
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+anim = f106
+pos = 11,-43
+postype = p1
+bindtime = 1
+removetime = -2
+supermove = 1
+pausemove = 1
+ownpal = 1
+sprpriority = 5
+
+[State 1000, Dodge Explod1]
+type = Explod
+triggerall = numexplod(4150) <= 0
+trigger1 = prevstateno = [150,152]
+trigger1 = numexplod(4150) <= 0 && teamside = 2
+ignorehitpause = 1
+persistent = 0
+anim = f4160
+pos = -81,206
+id = 4150
+postype = right
+bindtime = -1
+ontop = 1
+ownpal = 1
+
+[State 1000, Dodge Explod2]
+type = Explod
+triggerall = numexplod(4150) <= 0
+trigger1 = prevstateno = [150,152]
+trigger1 = numexplod(4150) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = f4160
+pos = 4,206
+id = 4150
+postype = left
+bindtime = -1
+ontop = 1
+ownpal = 1
+
+[State 360, push]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[state 950,snd]
+type=playsnd
+trigger1 = AnimElem = 3
+value= S4,2
+
+[state 950,snd]
+type=playsnd
+trigger1 = AnimElem = 3
+value= S2201,0
+
+[State 1000, HitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 10
+
+[State 350, snd]
+type = Poweradd
+trigger1 = prevstateno = 150 || prevstateno = 151
+trigger1 = AnimElem = 1
+value = -1000
+
+[State 1000, AfterImage]
+type = AfterImage
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+time = 2
+length = 11
+timegap = 1
+paladd = 60,20,100
+PalContrast = 220,200,350
+palcolor = 0
+framegap = 3
+
+[State 1000, Afterimage]
+type = Afterimage
+trigger1 = prevstateno != [150,152]
+trigger1 = time = 0
+time = 2
+length = 7
+PalBright = 0,0,0
+PalContrast = 255,255,255
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+
+[State 2041, 2]
+type = Afterimagetime
+trigger1 = stateno = 361
+trigger1 = time%2 = 0 && Time < 20
+time = 2
+
+[State 9520, 51]
+type = EnvColor
+trigger1 = animelem = 1
+trigger1 = prevstateno = 150 || prevstateno = 151
+value = 200,200,200
+time = 3
+
+[state 1000, ,]
+type = ChangeState
+triggerall = p2life > 0 
+trigger1 = command = "y"
+trigger1 = AnimElemtime(3) > 1 && AnimElemtime(6) < 25
+value = 363
+
+
+[State AI跳转]
+type = ChangeState
+triggerall = var(59)
+triggerall = AnimElemTime(4) > 0 && AnimElemTime(5) < 0
+triggerall = enemynear,statetype != A
+triggerall = enemynear,statetype != L
+triggerall = enemy,numproj = 0
+triggerall = P2BodyDist X = [-5,50]
+trigger1 = enemynear,ctrl = 0
+trigger1 = enemynear,movetype != H
+trigger1 = enemynear,stateno >= 200
+trigger1 = enemynear,animtime <= -12
+value = 363
+
+;-------------------------------------------------------
+;Escape Para la AI
+[State 1000, Afterimage]
+type = Afterimage
+triggerall = var(9) != 0
+trigger1 = time = 0
+time = 2
+length = 7
+PalBright = 0,0,0
+PalContrast = 255,255,255
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+
+;-------------------------------------------------------
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;Dodge Attack
+[Statedef 363]
+type     = S
+movetype = A
+physics  = S
+juggle   = 8
+poweradd = 0
+ctrl     = 0
+velset   = 0,0
+anim     = 363
+sprpriority = 2
+
+[State 220, 2]
+type = HitDef
+trigger1 = time = 0
+attr = S, SA
+damage = 100,10
+animtype = hard
+hitflag = MAFP
+guardflag = MA
+sparkno = s8003
+guard.sparkno = 50
+sparkxy = -10,-68
+hitsound = S5,2
+guardsound = S6,1
+pausetime = 11,13
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = -2.3
+air.velocity = -5,-7
+air.fall = 1
+air.juggle = 1
+getpower = 25,25
+givepower = -20,-10
+yaccel = .5
+guard.velocity = -13
+
+[State 200, ëåªòÙ°ªéª¹]
+type = PlaySnd
+trigger1 = AnimElem = 4
+trigger1 = random < 700
+value = 300, 0
+channel = 4
+
+[State 200, ëåªòÙ°ªéª¹]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4, 2
+
+[State 210, «¹«Æ?«È?ÌÚ]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;KOF98 backward
+[Statedef 360]
+type = S
+physics = S
+anim = 360
+poweradd = 0
+sprpriority = -1
+velset = 0,0
+ctrl = 0
+facep2 = 1
+
+[State 1000, PlaySnd]
+type = PlaySnd
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+value = f5200,1
+
+[State 1000, Explod]
+type = Explod
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+anim = f106
+pos = 11,-43
+postype = p1
+bindtime = 1
+removetime = -2
+supermove = 1
+pausemove = 1
+ownpal = 1
+sprpriority = 5
+
+[State 1000, Dodge Explod1]
+type = Explod
+triggerall = numexplod(4150) <= 0
+trigger1 = prevstateno = [150,152]
+trigger1 = numexplod(4150) <= 0 && teamside = 2
+ignorehitpause = 1
+persistent = 0
+anim = f4160
+pos = -81,206
+id = 4150
+postype = right
+bindtime = -1
+ontop = 1
+ownpal = 1
+
+[State 1000, Dodge Explod2]
+type = Explod
+triggerall = numexplod(4150) <= 0
+trigger1 = prevstateno = [150,152]
+trigger1 = numexplod(4150) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = f4160
+pos = 4,206
+id = 4150
+postype = left
+bindtime = -1
+ontop = 1
+ownpal = 1
+
+[State 1000, AfterImage]
+type = AfterImage
+trigger1 = prevstateno = [150,152]
+trigger1 = time = 0
+time = 2
+length = 11
+timegap = 1
+paladd = 60,20,100
+PalContrast = 220,200,350
+palcolor = 0
+framegap = 3
+
+[State 1000, Afterimage]
+type = Afterimage
+trigger1 = prevstateno != [150,152]
+trigger1 = time = 0
+time = 2
+length = 7
+PalBright = 0,0,0
+PalContrast = 255,255,255
+PalAdd = 0,0,0
+PalMul = 1,1,1
+FrameGap = 3
+
+[State 2041, 2]
+type = Afterimagetime
+trigger1 = stateno = 360
+trigger1 = time%2 = 0 && Time < 20
+time = 2
+
+[State 360, push]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State ]
+type = posset
+trigger1 = 1
+y = 0
+
+[State 1000, HitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 10
+
+[state 950,snd]
+type=playsnd
+trigger1 = AnimElem = 3
+value=S360,random%3
+
+[State 350, snd]
+type = Poweradd
+trigger1 = prevstateno = 150 || prevstateno = 151
+trigger1 = AnimElem = 1
+value = -1000
+
+[State 9520, 51]
+type = EnvColor
+trigger1 = animelem = 1
+trigger1 = prevstateno = 150 || prevstateno = 151
+value = 200,200,200
+time = 3
+
+[State 2110, 댷벍쀊]
+type = VelSet
+trigger1 = AnimElemtime(3) >= 0 && AnimElemtime(7) <= 0
+x = -6.2
+
+[State 2110, 댷벍쀊]
+type = VelSet
+trigger1 = AnimElem = 7
+x = 0
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; AI前小影跳
+[Statedef 34]
+Type = S
+physics = S
+Anim = 40
+Ctrl = 0
+sprpriority = 1
+
+[State 34, 定义前残影跳]
+Type = varSet
+Trigger1 = 1
+var(6) = 2 ;代替残影跳指令
+
+[State 32, 定义小跳]
+Type = varSet
+Trigger1 = 1
+var(7) = 0 ;代替没有按住上
+
+[State 34, 免疫投技]
+Type = NotHitBy
+Trigger1 = Time >= 0
+Value = , NT,ST,HT
+
+[State 34, 转到特殊跳起]
+Type = ChangeState
+Trigger1 = AnimTime = 0
+Value = 45
+
+;---------------------------------------------------------------------------
+;特殊跳
+[Statedef 45];默认小直跳
+type    = A
+physics = A
+anim = 41;默认动画
+velset = 0, -7;默认速度
+ctrl = 1;ifelse(var(59) = 0, 1, 0);手操才可控
+
+;[State 201, 受身后不可控] ;Can't attack after recovery
+;type = ctrlset
+;trigger1 = Time = 0
+;trigger1 = prevstateno = 5040
+;trigger1 = prevstateno = 5210
+;value = 0
+
+[State 45, 普通跳声] 
+type = null;PlaySnd
+trigger1 = Time = 0
+trigger1 = var(6) != -2
+trigger1 = var(6) != 2
+value = 1,3
+volume = 60
+
+[State 45, 残影跳声]
+type = null;PlaySnd
+triggerall = Time = 0
+trigger1 = var(6) = -2
+trigger2 = var(6) = 2
+value = 1,4
+volume = 10
+
+[State 45, 残影]
+type = Afterimage
+triggerall = Time = 0
+trigger1 = var(6) = -2
+trigger2 = var(6) = 2
+time = 12
+PalBright = 0, 0, 0
+PalContrast =  250,250,250
+PalAdd = 0, 0, 0
+PalMul = 1,1,1
+Length = 7
+FrameGap = 3
+
+[State 45, 关闭残影]
+type = Afterimage
+trigger1 = Time = 13
+time = 0
+
+[State 45, 玩家推挤]
+type = playerpush
+triggerall = var(7) = 1;大跳
+triggerall = p2statetype != A
+triggerall = animelem = 2, >= 0
+triggerall = animelem = 5, <= 0
+trigger1 = var(6) = -2
+trigger2 = var(6) = 2
+value = 0
+
+[State 45, 是否大跳];按住上
+type = VarSet
+trigger1 = var(59) = 0
+trigger1 = Command = "holdup"
+var(7) = 1
+
+[State 45, 残影跳y速度]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = var(7) = 1
+y = -7.8
+
+[State 45, 小前跳x速度]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = Var(6) = 1
+x = 2.8
+
+[State 45, 前残影跳x速度]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = Var(6) = 2
+x = 3.5
+
+[State 45, 小后跳x速度]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = Var(6) = -1
+x = -2.8
+
+[State 45, 后残影跳x速度]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = Var(6) = -2
+x = -3.5
+
+[State 45, 大直跳动画]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Vel X = 0
+trigger1 = var(7) = 1
+value = 41
+
+[State 45, 小直跳动画]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Vel X = 0
+trigger1 = var(7) != 1
+value = 45;没有45号动画，就默认是41
+
+[State 45, 大前跳动画]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Vel X > 0
+trigger1 = var(6) = 2
+value = 42
+
+[State 45, 小前跳动画];就用41代替
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Vel X > 0
+trigger1 = var(7) != 1
+value = 45;没有45号动画，就默认是41
+
+[State 45, 大后跳动画]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Vel X < 0
+trigger1 = var(6) = -2
+value = 43
+
+[State 45, 小后跳动画]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = Vel X < 0
+trigger1 = var(7) != 1
+value = 45;没有45号动画，就默认是41
+;---------------------------------------------------------------------------
+;永续援护
+[statedef 12345]
+type = u
+ctrl = 0
+anim = 9998
+velset = 0,0
+movetype = i
+physics = n
+sprpriority = 0
+
+[State 围绕本体]
+type = bindtoroot
+trigger1 = 1
+pos = 0,0
+ignorehitpause = 1
+
+[State 推挤修复]
+type = playerpush
+trigger1 = ishelper
+value = 0
+IgnoreHitPause = 1
+
+[state 摄像机绑定解除]
+type = screenbound
+trigger1 = 1
+value = 0
+ignorehitpause = 1
+
+[State 状态改变]
+type = statetypeset
+trigger1 = root,statetype = a
+statetype = a
+ignorehitpause = 1
+
+[State 状态改变]
+type = statetypeset
+trigger1 = root,statetype = S
+statetype = S
+ignorehitpause = 1
+
+[State 状态改变]
+type = statetypeset
+trigger1 = root,statetype = C
+statetype = C
+ignorehitpause = 1
+
+[State 状态改变]
+type = statetypeset
+trigger1 = !numtarget 
+movetype = a
+ignorehitpause = 1
+
+[State 状态改变]
+type = statetypeset
+trigger1 = numtarget
+movetype = i
+ignorehitpause = 1
+
+[State 攻击框]
+type = ChangeAnim
+trigger1 = numtarget
+value = 9999
+ignorehitpause = 1
+
+[State 攻击开始]
+type = hitdef
+triggerall = numtarget = 0
+triggerall = enemynear,movetype != a
+trigger1 = root,ctrl = 1
+trigger1 = roundstate > 1
+attr = , aa
+hitflag = mafdp
+guardflag =
+damage = 0,0
+pausetime = 0,0
+sparkno = -1
+guard.sparkno = -1
+hitsound = -1
+guardsound = -1
+numhits = 0
+ignorehitpause = 1
+
+[State 当身开始]
+type = reversaldef
+trigger1 = roundstate >= 1
+trigger1 = numtarget = 0
+trigger1 = enemynear,movetype = a
+reversal.attr = sca,na,sa,ha,aa,nt,st,ht,at,np,sp,hp,ap
+sparkno = -1
+hitsound = -1
+numhits = 0
+ignorehitpause = 1
+
+[State 丢掉错误目标]
+type = targetdrop
+trigger1 = target,ishelper
+excludeid = -1
+keepone = 1
+ignorehitpause = 1
+
+[state debug界面整洁]
+type = clearclipboard
+trigger1 = ishelper
+ignorehitpause = 1
+
+[state 无敌]
+type = nothitby
+trigger1 = ishelper
+value = sca
+value2 = sca
+ignorehitpause = 1
+
+[State 当身激活]
+type = reversaldef
+trigger1 = numtarget
+reversal.attr = sca,na,sa,ha,aa,nt,st,ht,at,np,sp,hp,ap
+sparkno = -1
+hitsound = -1
+numhits = 0
+ignorehitpause = 1
+
+[state 永续强制转入]
+type = targetstate
+trigger1 = root,stateno = 114514
+trigger1 = root,p2bodydist x <= 30
+trigger1 = root,p2bodydist x >= -30
+triggerall = target,stateno != 114515
+trigger1 = target,statetype = s || target,statetype = c
+triggerall = target,stateno != 114516
+value = 114515
+ignorehitpause = 1
+
+[State ]
+type = targetstate
+trigger1 = root,stateno = 2400
+triggerall = root,movetype = A
+triggerall = root,statetype != A
+trigger1 = root,time = 38
+trigger2 = root,stateno = 2200
+trigger2 = root,time = 28
+value = 114516
+
+[State ]
+type = targetstate
+trigger1 = root,stateno = [200,640]
+triggerall = root, var(27)
+trigger1 = root,p2bodydist x <= 40
+trigger1 = root,p2bodydist x >= -40
+triggerall = root,movetype = A
+triggerall = target,statetype != A
+triggerall = target,statetype != L
+triggerall = root,statetype != A
+triggerall = root,time = 1
+triggerall = random <= 250
+value = 114516
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+; States that are always executed (use statedef -2)
+;---------------------------------------------------------------------------
+[Statedef -2]
+
+[State -2]
+type = nothitby
+trigger1 = movecontact
+trigger2 = enemynear,movetype=H
+value = SCA
+time = 10
+ignorehitpause = 1
+
+[State 回气速度]
+type = varset
+trigger1 = 1
+var(25) = 1 ;倍率
+
+[State 加强模式]
+type = varset
+trigger1 = 1
+var(26) = 1 ;0关1开
+
+[State -2, AirGuard]
+type = AssertSpecial
+trigger1 = 1
+flag = unguardable
+ignorehitpause = 1
+
+[State -2,SelfState]
+type = SelfState
+triggerall = !ishelper
+triggerall = alive
+triggerall = roundstate=2
+triggerall = roundno>=3
+trigger1 = MoveReversed
+value = 120
+ignorehitpause = 1
+persistent = 1
+supermove = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+
+[State -2]
+type = nothitby
+trigger1 = stateno=5120
+trigger2 = stateno=105
+trigger3 = stateno=106
+value = SCA
+time = 60
+ignorehitpause = 1
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = roundno>=3
+trigger1 = random<=600
+value = ,NP,SP,HP,AP,NT,ST,HT,AT
+ignorehitpause = 1
+
+[State -2]
+type = lifeset
+triggerall = roundstate=3
+trigger1 = life>0
+value = lifemax
+ignorehitpause = 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[State ]
+type = varset
+trigger1 = life <= lifemax*.5
+var(27) = 1
+
+[State ]
+type = varset
+trigger1 = life > lifemax*.5
+var(27) = 0
+
+[state ]
+type = hitadd
+trigger1 = var(26) 
+value = -999
+
+[State ]
+type = nothitby
+triggerall = var(26)
+trigger1 = hitpausetime
+trigger1 = p2movetype = H
+trigger2 = numtarget
+value = SCA
+time = 3
+
+[State yx]
+type = Helper
+trigger1 = !Numhelper(12345)
+trigger1 = !Ishelper
+triggerall = var(26)
+trigger1 = roundstate = 2
+helpertype = Normal ;player
+ID = 12345
+stateno = 12345
+ownpal = 1
+supermovetime = 1145161919810
+pausemovetime = 1145161919810
+[State 加强模式拼招无敌]
+type = NotHitBy
+triggerall = var(26)
+trigger1 = movetype = A
+trigger1 = enemynear,movetype = A
+trigger2 = hitpausetime >= 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 2 
+
+
+
+
+[State 0, PowerAdd]
+type = PowerAdd
+trigger1 = movetype = A
+trigger1 = time = 1
+trigger1 = stateno = [200,999]
+value = 70*var(25)
+
+[State 0, PowerAdd]
+type = PowerAdd
+trigger1 = movetype = H
+trigger1 = time = 1
+value = 80*var(25)
+;ignorehitpause = 
+;persistent = 
+
+
+[State 0, PowerAdd]
+type = PowerAdd
+trigger1 = movetype = A
+trigger1 = time = 1
+trigger1 = stateno = [1000,1999]
+value = 130*var(25)
+;ignorehitpause = 
+;persistent = 
+
+[State ]
+type = turn
+trigger1 = p2dist X <= 0
+trigger1 = time = 0
+
+[State 当身记录]
+Type = VarSet
+Trigger1 = MoveReversed
+V = 2
+Value = Enemy,PrevStateNo
+IgnorehitPause = 1
+
+[State 当身记录]
+Type = Varset
+Trigger1 = MoveReversed
+V = 3
+Value = Enemy,StateNo
+IgnorehitPause = 1
+
+[State -3,Stop Taunt Voice]
+type = StopSnd
+trigger1 = stateno != 195
+trigger1 = stateno != 0
+channel = 18
+
+[State 1000, VarSet]
+type = VarSet
+trigger1 = p2stateno = 52
+v = 10
+value = 10
+
+[State -2, ]
+type = Varadd
+trigger1 = (GameTime%2) = 0 && var(10) != 0
+trigger1 = 1
+var(10) = -1
+persistent = 0
+
+[State -2, VarSet]
+type = VarSet
+trigger1 = stateno = 1100 && movehit
+v = 11
+value = 10
+ignorehitpause = 1
+
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1 = var(11) != 0
+flag = nojugglecheck
+ignorehitpause = 1
+
+[State -2, ]
+type = Varadd
+trigger1 = (GameTime%2) = 0 && var(11) != 0
+trigger1 = 1
+var(11) = -1
+persistent = 0
+
+[State -2, VarSet]
+type = VarSet
+trigger1 = stateno = [200,699]
+trigger1 = enemy,movetype = H && enemy,statetype = A
+trigger1 = var(19) = 0 && numexplod(4150) <= 0
+v = 12
+value = 1
+ignorehitpause = 1
+
+[State -2, VarSet]
+type = VarSet
+trigger1 = enemy,movetype != H
+v = 12
+value = 0
+
+[state -3, debug output]
+type = DisplayToClipboard
+trigger1 = 1
+text="Var(12): %d, hitshake: %d"
+params =var(12), (enemy,hitpausetime)
+ignorehitpause = 1
+
+;-------------------------------------------------------------------------------
+;Extra Carteles KOF MEMORIAL LEVEL 2
+;-------------------------------------------------------------------------------
+;Perfect p1
+[State 1000, Explod]
+type = Explod
+triggerall = roundstate = 3
+triggerall = numexplod(7000) <= 0 && teamside = 1
+trigger1 = win = 1 && Life >= LifeMax
+trigger1 = stateno != [180,189]
+anim = f7000
+ID = 7000
+pos = -70,85
+postype = left
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+supermove = 1
+pausemove = 1
+pausemovetime = 99999
+supermovetime = 99999
+ignorehitpause = 1
+ownpal = 1
+
+;Perfect p2
+[State 1000, Explod]
+type = Explod
+triggerall = roundstate = 3
+triggerall = numexplod(7000) <= 0 && teamside = 2
+trigger1 = win = 1 && Life >= LifeMax
+trigger1 = stateno != [180,189]
+anim = f7000
+ID = 7000
+pos = -390,85
+postype = right
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+supermove = 1
+pausemove = 1
+pausemovetime = 99999
+supermovetime = 99999
+ignorehitpause = 1
+ownpal = 1
+
+;Lose cartel p1
+[State 1000, Explod]
+type = Explod
+triggerall = !MatchOver
+triggerall = numexplod(7010) <= 0 && teamside = 1
+triggerall = win = 1 && stateno = [180,189]
+trigger1 = time = 0
+anim = f7010
+ID = 7010
+pos = 200,70
+postype = left
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+ownpal = 1
+
+;Lose cartel p2
+[State 1000, Explod]
+type = Explod
+triggerall = !MatchOver
+triggerall = numexplod(7010) <= 0 && teamside = 2
+triggerall = win = 1 && stateno = [180,189]
+trigger1 = time = 0
+anim = f7010
+ID = 7010
+pos = 25,70
+postype = left
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+ownpal = 1
+
+;Winner p1
+[State 1000, Explod]
+type = Explod
+triggerall = numexplod(7015) <= 0 && teamside = 1
+triggerall = win = 1 && stateno = [180,189]
+trigger1 = time = 0
+anim = f7015
+ID = 7015
+pos = -310,200
+postype = left
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+ownpal = 1
+
+;Winner p1 Estatico
+[State 1000, Explod]
+type = Explod
+triggerall = numexplod(7020) <= 0 && teamside = 1
+triggerall = win = 1 && stateno = [180,189]
+trigger1 = time = 0
+anim = f7020
+ID = 7020
+pos = -8,202
+postype = left
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+ownpal = 1
+
+;Winner p2
+[State 1000, Explod]
+type = Explod
+triggerall = numexplod(7015) <= 0 && teamside = 2
+triggerall = win = 1 && stateno = [180,189]
+trigger1 = time = 0
+anim = f7016
+ID = 7015
+pos = -120,200
+postype = left
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+ownpal = 1
+
+;Winner p2 Estatico
+[State 1000, Explod]
+type = Explod
+triggerall = numexplod(7020) <= 0 && teamside = 2
+triggerall = win = 1 && stateno = [180,189]
+trigger1 = time = 0
+anim = f7021
+ID = 7020
+pos = 182,202
+postype = left
+bindtime = -1
+removetime = -2
+sprpriority = 9
+ontop = 1
+ownpal = 1
+
+[State -2, AssertSpecial]
+type = AssertSpecial
+triggerall = roundno = 1
+trigger1 = stateno = [190,199]
+trigger1 = stateno != 195
+trigger2 = stateno = 201
+trigger3 = stateno = 202
+trigger4 = stateno = 203
+flag = nomusic
+;-------------------------------------------------------------------------------
+;Hyper Available
+[State -2, Hyper Available]
+type = Explod
+triggerall = numexplod(4190) <= 0 && teamside = 1
+trigger1 = Life <= LifeMax/2
+ignorehitpause = 1
+persistent = 0
+anim = f4190
+id = 4190
+pos = 4,196
+postype = left
+bindtime = -1
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State -2, Hyper Available]
+type = Explod
+triggerall = numexplod(4190) <= 0 && teamside = 2
+trigger1 = Life <= LifeMax/2
+ignorehitpause = 1
+persistent = 0
+anim = f4190
+id = 4190
+pos = -116,196
+postype = right
+bindtime = -1
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+;-------------------------------------------------------------------------------
+;Inpedir Recover en el piso
+[State -2, VarSet]
+type = VarSet
+trigger1 = movetype = H
+trigger1 = stateno = [5100,5111]
+v = 48
+value = 1
+
+[State -2, VarSet]
+type = VarSet
+trigger1 = stateno = 5120
+trigger1 = movetype = I
+v = 48
+value = 0
+
+;-------------------------------------------------------------------------------
+[State -2, 볫릐뽞궻귽깛긣깓]
+type = ChangeState
+value = 190
+triggerall = TeamMode = Turns
+trigger1 = stateno = 5900
+
+[State -2, 깋귽긲둴봃]
+type = VarSet
+triggerall = RoundState = [0,1]
+trigger1 = RoundNo = 1
+trigger2 = TeamMode = Turns
+trigger2 = RoundsExisted = 0
+v = 23
+value = Life
+
+[State -2, 깋귽긲롦벦긚뫮랉]
+type = VarSet
+triggerall = Var(23) = [0,100]
+triggerall = Time = 1
+trigger1 = RoundNo = 1
+trigger2 = RoundsExisted = 0
+v = 23
+value = const(data.life)
+;-------------------------------------------------------------------------------
+;Invulnerabilidares a agarres Estilo KOF
+[State -2, NotHitBy]
+type = NotHitBy
+trigger1 = var(49) != 0
+value = , NT,ST,HT
+
+[State -2, ]
+type = Varadd
+trigger1 = (GameTime%2) = 0 && var(49) != 0
+trigger1 = 1
+var(49) = -1
+ignorehitpause = 1
+persistent = 1
+
+[State -2, VarSet]
+type = VarSet
+trigger1 = movetype = A
+trigger2 = statetype = A
+trigger3 = movetype = H
+trigger4 = stateno = [120,132]
+v = 49
+value = 0
+ignorehitpause = 1
+persistent = 1
+;-------------------------------------------------------------------------------
+
+[State -2, Helper]
+type = Helper
+triggerall = numhelper(5350) <= 0
+trigger1 = stateno = [5030,5170]
+trigger2 = stateno = [7030,7050]
+trigger3 = stateno = [8030,8050]
+trigger4 = stateno = [5370,5460]
+trigger5 = stateno = [17000,17050]
+trigger6 = stateno = 5250
+helpertype = normal
+name = "Colicion"
+ID = 5350
+stateno = 5350
+pos = 0,0
+postype = p1
+facing = 1
+keyctrl = 0
+ownpal = 1
+supermove = 1
+pausemove = 1
+
+;No Pasar Atras del Oponente (KOF Style)
+[State -2, Width]
+type = Width
+trigger1 = Movetype != H
+edge = 20-(Statetype = A)*3,0
+ignorehitpause =1
+;-------------------------------------------------------------------------------
+
+[State -2, AssertSpecial]
+type = AssertSpecial
+triggerall = roundno = 1
+trigger1 = stateno = [190,199]
+trigger1 = stateno != 195
+flag = nomusic
+;-------------------------------------------------------------------------------
+[State -2, ChangeState]
+type = ChangeState
+value = 190
+triggerall = TeamMode = Turns
+trigger1 = stateno = 5900
+
+[State -2, VarSet]
+type = VarSet
+triggerall = RoundState = [0,1]
+trigger1 = RoundNo = 1
+trigger2 = TeamMode = Turns
+trigger2 = RoundsExisted = 0
+value = Life
+
+[State -2, VarSet]
+type = VarSet
+triggerall = Var(22) = [0,100]
+triggerall = Time = 1
+trigger1 = RoundNo = 1
+trigger2 = RoundsExisted = 0
+value = const(data.life)
+
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1 = gametime%2 = 0
+flag = noshadow
+ignorehitpause = 1
+
+[State -2,explods]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 2202
+trigger1 = Random < 100
+trigger1 = Movehit
+anim = f4130
+pos = 0,-50
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 100,100
+ownpal = 1
+supermove = 1
+
+[State -2,explods]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 2202
+trigger1 = Random < 100
+trigger1 = Movehit
+anim = f4135
+pos = 0,-50
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 100,100
+ownpal = 1
+supermove = 1
+
+[State -2,explods]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 2202
+trigger1 = Random < 100
+trigger1 = Movehit
+anim = f4140
+pos = 0,-50
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 100,100
+ownpal = 1
+supermove = 1
+
+[State -2,explods]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 2202
+trigger1 = Random < 100
+trigger1 = Movehit
+anim = f4145
+pos = 0,-50
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 100,100
+ownpal = 1
+supermove = 1
+;-------------------------------------------------------------------------------
+;Life Danger
+[State -2, Life Danger]
+type = Explod
+triggerall = numexplod(4180) <= 0 && teamside = 1
+trigger1 = Life <= LifeMax/4.7
+ignorehitpause = 1
+persistent = 0
+anim = f4180
+id = 4180
+pos = 4,196
+postype = left
+bindtime = -1
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State -2, Life Danger]
+type = Explod
+triggerall = numexplod(4180) <= 0 && teamside = 2
+trigger1 = Life <= LifeMax/4.7
+ignorehitpause = 1
+persistent = 0
+anim = f4180
+id = 4180
+pos = -55,196
+postype = right
+bindtime = -1
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+;-------------------------------------------------------------------------------
+;First Attack
+[State -2, First Attack]
+type = Explod
+triggerall = numexplod(4170) <= 0 && teamside = 1
+triggerall = enemy,numexplod(4170) <= 0
+triggerall = p2movetype = H && p2stateno = [800,5070]
+trigger1 = NumPartner
+trigger1 = partner,numexplod(4170) <= 0
+trigger2 = !NumPartner
+ignorehitpause = 1
+persistent = 9
+anim = f4170
+id = 4170
+pos = 4,196
+postype = left
+bindtime = -1
+removetime = -2
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State -2, First Attack]
+type = Explod
+triggerall = numexplod(4170) <= 0 && teamside = 2
+triggerall = enemy,numexplod(4170) <= 0
+triggerall = p2movetype = H && p2stateno = [800,5070]
+trigger1 = NumPartner
+trigger1 = partner,numexplod(4170) <= 0
+trigger2 = !NumPartner
+ignorehitpause = 1
+persistent = 9
+anim = f4170
+id = 4170
+pos = -92,196
+postype = right
+bindtime = -1
+removetime = -2
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+;-------------------------------------------------------------------------------
+;Counter Hits
+[State -2, Counter Hit1]
+type = VarSet
+triggerall = prevstateno != [120,152]
+trigger1 = enemy, movetype = A
+ignorehitpause = 1
+var(18) = 1
+
+[State -2, Counter Hit2]
+type = VarSet
+trigger1 = enemy, movetype = I || var(19) >= 1
+ignorehitpause = 1
+var(18) = 0
+
+[State -2, Counter Hit3]
+type = VarSet
+trigger1 = var(19) > 10 && enemy, movetype = H
+ignorehitpause = 1
+var(18) = 0
+
+[State -2, Counter Hit4]
+type = VarSet
+trigger1 = var(18) = 1 && movehit
+ignorehitpause = 1
+var(19) = 1
+
+[State -2, Counter Hit5]
+type = Varadd
+trigger1 = var(19) >= 1
+ignorehitpause = 1
+var(19) = 1
+
+[State -2, Counter Hit6]
+type = VarSet
+trigger1 = p2movetype != H
+trigger2 = var(19) > 22
+trigger3 = p2statetype = L
+trigger4 = var(19) > 30 && movehit
+ignorehitpause = 1
+var(19) = 0
+
+[State -2, Counter Hit7]
+type = Assertspecial
+trigger1 = var(18) = 1 && numexplod(4150) <= 1
+flag = Nojugglecheck
+
+[State -2, EnvColor]
+type = EnvColor
+trigger1 = var(19) = [1,2]
+value = 255,255,255
+time = 1
+ignorehitpause = 1
+under = 1
+
+[State -2, Counter Explod1]
+type = Explod
+triggerall = var(18) = 1 && numexplod(4150) <= 0 && teamside = 2
+trigger1 = movehit
+trigger2 = Projhit >= 1
+ignorehitpause = 1
+persistent = 0
+anim = f4150
+id = 4150
+pos = -62,206
+postype = right
+bindtime = -1
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State -2, Counter Explod2]
+type = Explod
+triggerall = var(18) = 1 && numexplod(4150) <= 0 && teamside = 1
+trigger1 = movehit
+trigger2 = Projhit >= 1
+ignorehitpause = 1
+persistent = 0
+anim = f4150
+id = 4150
+pos = 4,206
+postype = left
+bindtime = -1
+ontop = 1
+ownpal = 1
+supermove = 1
+pausemove = 1
+supermovetime = 99999
+pausemovetime = 99999
+;-------------------------------------------------------------------------------
+[State -2, NotHitBy]
+type = NotHitBy
+triggerall = Roundstate != 2
+trigger1 = stateno = [5050,5999]
+value = SCA
+ignorehitpause = 1
+;-------------------------------------------------------------------------------
+;KO Flash Effect
+[State -2, Helper]
+type = Helper
+triggerall = numhelper(9910) <= 0
+trigger1 = winKo = 1 && movehit && stateno = [899,4999]
+trigger2 = winKo = 1 && stateno = 2400 && p2stateno = [5000,5050]
+trigger3 = winKo = 1 && stateno = 2201 && p2stateno = [5000,5050]
+helpertype = normal
+name = "KO Flash"
+Id = 9910
+stateno = 9910
+pos = 0,0
+postype = p1
+facing = 1
+ignorehitpause = 1
+supermove = 1
+pausemove = 1
+pausemovetime = 99999
+supermovetime = 99999
+ownpal = 1
+
+[state -2, PlaySound]
+type = playsnd
+trigger1 = WinKO
+trigger1 = RoundState = 3
+trigger1 = var(17) = 0
+IgnoreHitPause = 1
+persistent = 0
+value = f5200,0
+volumescale = 255
+
+[state -2, varset]
+type = varset
+trigger1 = RoundState = 3
+IgnoreHitPause = 1
+v = 17
+value = 1
+
+[state -2, varset]
+type = varset
+trigger1 = RoundState = 2
+IgnoreHitPause = 1
+v = 17
+value = 0
+
+[State -2, AfterImage]
+type = AfterImage
+trigger1 = movetype = H
+time = 0
+
+
+
+;-------------------------------------------------------------------------------
+;Intro and K.O. no Lifebars
+[State -2]
+type = assertspecial
+trigger1 = roundstate != 2
+trigger2 = Ctrl = 0 && (Anim = [0,2]) && MoveType != H
+flag = NoBarDisplay
+ignorehitpause = 1
+;--------------------------
+
+[State -2, run sound]
+type = Playsnd
+trigger1 = stateno = 310
+trigger1 = time = 1
+value = S310,0
+channel = 3
+
+[State -2, run sound]
+type = stopsnd
+trigger1 = stateno != 101
+channel = 1
+
+[State 100, 0]
+type = StopSnd
+trigger1 = stateno != 2301
+channel = 2
+
+[State 100, 0]
+type = StopSnd
+trigger1 = stateno != 310 && stateno != 311
+channel = 3
+
+[State 100, 0]
+type = StopSnd
+trigger1 = stateno != 310 && stateno != 311
+channel = 4
+
+[State 100, 0]
+type = StopSnd
+trigger1 = stateno != 2100 && stateno != 2105
+trigger1 = stateno != 2101 && stateno != 2106
+trigger1 = stateno != 2102 && stateno != 2103
+channel = 6
+
+[State -2,]
+type = assertspecial
+triggerall = 1
+trigger1 = p2stateno = 1356
+trigger2 = p2stateno = 1820
+flag = nojugglecheck
+
+[State 2000, 51]
+type = Helper
+triggerall = NumHelper(6091) = 0
+trigger1 = projhit1000 = 1
+helpertype = normal
+name = "Expl"
+id = 6091
+postype = p2
+pos = 0,0
+stateno = 6091
+keyctrl = 0
+ownpal = 1
+facep2 = 0
+
+[State 2000, 51]
+type = Helper
+triggerall = NumHelper(6090) = 0
+trigger1 = projhit3000 = 1
+helpertype = normal
+name = "Expl"
+id = 6090
+postype = p2
+pos = 0,0
+stateno = 6090
+keyctrl = 0
+ownpal = 1
+facep2 = 0
+
+[State -2, No sound in Guanding KO]
+type = AssertSpecial
+triggerall = prevstateno = [120,152]
+trigger1 = stateno = 5000 || stateno = 5010 || stateno = 5070
+trigger1 = statetype != A
+flag = Nokosnd
+ignorehitpause = 1
+
+[State -2, Guarding KO]
+type = ChangeState
+trigger1 = prevstateno = [120,152]
+trigger1 = !alive
+value = 6010
+ignorehitpause = 1
+
+[State -2, block]
+type = AssertSpecial
+trigger1 = var(22) != 0
+flag = nostandguard
+flag1 = nocrouchguard
+flag2 = noairguard
+
+[State -2, block]
+type = NotHitBy
+trigger1 = var(22) != 0
+value = , AT
+
+;----------------------------------------------------------
+;-----------------------------------------DESPERATION
+;----------------------------------------------------------
+
+[State -2, detect] ;----- For the Mu Shiki
+type = VarSet
+trigger1 = power >= 3000
+trigger1 = stateno = 1000 && movecontact
+;trigger1 = var(17) = 0
+var(16) = 1
+
+[State -2, detect]
+type = VarSet
+trigger1 = power < 3000 || stateno != 1000
+trigger2 = Movetype = H
+trigger3 = roundstate != 2
+;trigger1 = var(17) = 0
+;trigger2 = var(17) = 1
+;trigger3 = life > 500
+var(16) = 0
+
+[State -2, 5.1]
+type = Null
+trigger1 = (GameTime%2)=0
+trigger1 = Var(16) != 0
+time = 1
+add = 255,255,255
+ignorehitpause = 1
+
+;----------------------------------------------------------
+;-----------------------------------------ENEMY DETECTION
+;----------------------------------------------------------
+
+[State -2, detect]
+type = VarSet
+trigger1 = p2name = "Terry Bogard" || p4name = "Terry Bogard"
+trigger2 = p2name = "Ryo Sakazaki" || p4name = "Ryo Sakazaki"
+var(15) = 1
+
+[State -2, detect]
+type = VarSet
+trigger1 = p2name = "Kyo Kusanagi" || p4name = "Kyo Kusanagi"
+trigger2 = p2name = "Kyo" || p4name = "Kyo"
+var(15) = 2
+
+;----------------------------------------------------------
+;-----------------------------------------Blocking limits
+;----------------------------------------------------------
+
+[State -2, gethit state]
+type = Varset
+trigger1 = p2movetype = H
+var(1) = 5
+
+[State -2, gethit state]
+type = VarAdd
+trigger1 = var(1) != 0
+trigger1 = (gametime%3) = 0
+var(1) = -1
+
+[State 0, DefenceMulSet]
+type = DefenceMulSet
+trigger1 = var(57)!=gametime+10086
+value = 0.01
+ignorehitpause = 1 
+
+[State -2]
+type= attackmulset
+trigger1 = (enemy,life)<=0.1*(enemy,lifemax)
+value = 1000
+ignorehitpause = 1
+
+
+[Statedef -3]
+
+[State 0, VarSet]
+type = VarSet
+trigger1 = 1
+v = 57    
+value = gametime+10086
+ignorehitpause = 1 
+
+[State -3, palfx]
+type = palfx
+trigger1 = gethitvar(chainid) = 17000 && time%2 = 0 && movetype=h && (stateno!=[120,160]) && (StateNo !=[5100,5460])&& Stateno != [20,21]
+time = 1
+add = 0,15,75
+color = 0
+invertall = 1
+ignorehitpause = 1
+
+[State -3, noautoturn]
+type = AssertSpecial
+trigger1 = BackEdgeBodyDist < 23
+flag = noautoturn
+
+[State 350, snd]
+type = PlaySnd
+trigger1 = Time = 1
+trigger1 = stateno = 5201
+value = S360,0
+
+[State -3, Jumping Sound]
+type = PlaySnd
+triggerall = Time = 1
+trigger1 = stateno = 105
+value = S0,4
+
+[State -3, Jumping Sound]
+type = PlaySnd
+triggerall = Time = 1 && var(5) = 0
+trigger1 = stateno = 50
+trigger2 = stateno = 950
+value = S0,0
+
+[State -3, Jumping Sound]
+type = PlaySnd
+triggerall = Time = 1 && var(5) = 1
+trigger1 = stateno = 50
+trigger2 = stateno = 950
+value = S0,1
+
+[State -2, 4]
+type = VarRandom
+triggerall = Time = 1
+trigger1 = stateno = 5000
+trigger2 = stateno = 5010
+trigger3 = stateno = 5020
+v = 4
+range = 0,18
+
+[State -2, 4]
+type = VarSet
+trigger1 = var(59) >= 1000
+;trigger1 = Alive
+var(59) = 1000
+
+[State -2, 4]
+type = VarAdd
+triggerall = Time = 1
+triggerall = var(59) != 1000
+trigger1 = stateno = 5000 && Alive
+trigger1 = anim = 5000 || anim = 5001 || anim = 5010 || anim = 5011
+trigger2 = stateno = 5010 && Alive
+trigger2 = anim = 5020 || anim = 5021
+trigger3 = stateno = 5020 && anim != 5051
+var(59) = 50
+
+[State -2, 4]
+type = VarAdd
+triggerall = Time = 1
+triggerall = var(59) != 1000
+trigger1 = stateno = 5000 && Alive
+trigger1 = anim = 5002 || anim = 5012 || anim = 5030 || anim = 5051
+trigger2 = stateno = 5010 && anim = 5022 && Alive
+trigger3 = stateno = 5020 && anim = 5051
+var(59) = 80
+
+[State -2, 5]
+type = PlaySnd
+triggerall = Time = 1
+triggerall = Var(4) = [0,3]
+triggerall = alive = 1
+trigger1 = stateno = 5000
+trigger2 = stateno = 5010
+trigger3 = stateno = 5020
+value = S5000,0
+
+[State -2, 6]
+type = PlaySnd
+triggerall = Time = 1
+triggerall = Var(4) = [4,7]
+triggerall = alive = 1
+trigger1 = stateno = 5000
+trigger2 = stateno = 5010
+trigger3 = stateno = 5020
+value = S5000,1
+
+[State -2, 6]
+type = PlaySnd
+triggerall = Time = 1
+triggerall = Var(4) = [8,11]
+triggerall = alive = 1
+trigger1 = stateno = 5000
+trigger2 = stateno = 5010
+trigger3 = stateno = 5020
+value = S5000,2
+
+[State -2, 6]
+type = PlaySnd
+triggerall = Time = 1
+triggerall = Var(4) = [12,15]
+triggerall = alive = 1
+trigger1 = stateno = 5000
+trigger2 = stateno = 5010
+trigger3 = stateno = 5020
+value = S5000,3
+
+[State -3, ai2]
+type = Varset
+trigger1 = RoundState = 3
+var(9) = 0
+
+[State -3, Corner]
+type = Velset
+trigger1 = FrontEdgeDist < 10 && vel x > 0.1
+x = 0.1
+
+;-------------------------------------------------------------------------------
+;Critical Hit system
+[State -3, VarSet]
+type = null;VarSet
+triggerall = Movetype != H
+trigger1 = Roundstate = 2 && Random%7<2;Gametime%8=0
+var(7) = Ifelse(Random < 200,1,0)
+ignorehitpause = 1
+persistent = 1
+
+[State -3, VarAdd]
+type = VarAdd
+triggerall = Movetype != H && Stateno = [1000,3999]
+triggerall = Numtarget = 1
+triggerall = Target,Time = 1
+trigger1 = Var(7) && Movehit = 1
+var(6) = 11
+ignorehitpause =1
+persistent = 1
+
+[State -3, EnvColor]
+type = EnvColor
+triggerall = Movetype != H && Stateno = [1000,3999]
+triggerall = Numtarget = 1
+triggerall = Target,Time = 1
+trigger1 = Var(7) && Movehit = 1
+value = 255,255,255
+time = 1
+under = 1
+ignorehitpause = 1
+persistent = 1
+
+[State -3, EnvShake]
+type = EnvShake
+triggerall = Movetype != H && Stateno = [1000,3999]
+triggerall = Numtarget = 1
+triggerall = Target,Time = 1
+trigger1 = Var(7) && Movehit = 1
+time = 13
+freq = 160
+ampl = -6
+phase = 0
+ignorehitpause = 1
+persistent = 1
+
+[State -3, TargetLifeAdd]
+type = TargetLifeAdd
+triggerall = Movetype != H && Stateno = [1000,3999]
+triggerall = Numtarget = 1
+triggerall = Target,Time = 1
+trigger1 = Var(7) && Movehit = 1
+value = (5+(Target,Gethitvar(Damage)%10)*10)*-1
+kill = 1
+ignorehitpause =1
+persistent =1
+
+[State -3, Helper]
+type = Helper
+triggerall = numhelper(1260) <= 0
+triggerall = Movetype != H && Stateno = [1000,3999]
+triggerall = Numtarget = 1
+triggerall = Target,Time = 1
+trigger1 = Var(7) && Movehit = 1
+helpertype = normal
+name = "Slow Motion"
+stateno = 1260
+id = 1260
+pos = 0,0
+postype = p1
+facing = 1
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+supermove = 1
+pausemove = 1
+pausemovetime = 99999
+supermovetime = 99999
+;================================================
+[State Reimu AI]
+type = VarSet
+trigger1 = command = "cpu"
+trigger2 = command = "cpu2"
+trigger3 = command = "cpu3"
+trigger4 = command = "cpu4"
+trigger5 = command = "cpu5"
+trigger6 = command = "cpu6"
+trigger7 = command = "cpu7"
+trigger8 = command = "cpu8"
+trigger9 = command = "cpu9"
+trigger10 = command = "cpu10"
+trigger11 = command = "cpu11"
+trigger12 = command = "cpu12"
+trigger13 = command = "cpu13"
+trigger14 = command = "cpu14"
+trigger15 = command = "cpu15"
+trigger16 = command = "cpu16"
+trigger17 = command = "cpu17"
+trigger18 = command = "cpu18"
+trigger19 = command = "cpu19"
+trigger20 = command = "cpu20"
+trigger21 = command = "cpu21"
+trigger22 = command = "cpu22"
+trigger23 = command = "cpu23"
+trigger24 = command = "cpu24"
+trigger25 = command = "cpu25"
+trigger26 = command = "cpu26"
+trigger27 = command = "cpu27"
+trigger28 = command = "cpu28"
+trigger29 = command = "cpu29"
+trigger30 = command = "cpu30"
+trigger31 = command = "cpu31"
+trigger32 = command = "cpu32"
+trigger33 = command = "cpu33"
+trigger33 = command = "cpu34"
+trigger34 = 1
+v = 59
+value = 1
+ignorehitpause = 1
+persistent = 1
+;============================;AI变量
+[State 重力]
+type = VarSet
+trigger1 = fvar(20) != enemynear(var(58)),const(movement.yaccel)
+trigger1 = enemynear(var(58)),stateno != [5000,5210]
+trigger1 = enemynear(var(58)),Vel Y != 0
+FV = 20
+value = enemynear(var(58)),const(movement.yaccel)
+ignorehitpause = 1
+
+[State 重力]
+type = VarSet
+trigger1 = fvar(20) != enemynear(var(58)),GetHitVar(yaccel)
+trigger1 = enemynear(var(58)),stateno = [5000,5210]
+trigger1 = enemynear(var(58)),Vel Y != 0
+FV = 20
+value = enemynear(var(58)),GetHitVar(yaccel)
+ignorehitpause = 1
+
+[State 重力]
+type = VarSet
+trigger1 = fvar(20) != 0
+trigger1 = enemynear(var(58)),Vel Y = 0
+FV = 20
+value = 0
+ignorehitpause = 1
+;-----------------------------------------------------------------------------
+[State VarSet]
+Type = VarSet
+Trigger1 = NumEnemy = 1
+Trigger2 = NumEnemy = 2
+Trigger2 = Enemynear,Life > 0
+var(58) = 0
+IgnoreHitPause = 1
+SuperMoveTime = 9999
+PauseMoveTime = 9999
+
+[State VarSet]
+Type = VarSet
+Trigger1 = NumEnemy > 1
+Trigger1 = Enemynear,Life = 0
+var(58) = 1
+IgnoreHitPause = 1
+SuperMoveTime = 9999
+PauseMoveTime = 9999
+
+[State 快速反击]
+Type = VarSet
+Trigger1 = PrevStateNo = [140,160) ;防御
+Trigger2 = PrevStateNo = [360,363]  ;闪避
+Trigger3 = PrevStateNo = 52000       ;受身
+Trigger4 = PrevStateNo = [5000,5270]     ;受击
+var(38) = 2
+
+[State 消逝]
+Type = VarAdd
+Trigger1 = var(38) > 0
+var(38) = -1
+;-----------------------------------------------------------------------------
+[State varset]
+Type = varset
+trigger1 = NumEnemy = 1
+fvar(37) = 0
+
+[State varset]
+Type = varset
+trigger1 = NumEnemy = 2
+trigger1 = EnemyNear(0),Alive
+trigger1 = EnemyNear(1),Alive
+fvar(37) = IfElse(((Abs(Pos X - EnemyNear(0),Pos X)) < (Abs(Pos X - EnemyNear(1),Pos X))),0,1)
+ignorehitpause = 1
+
+[State varset]
+Type = varset
+trigger1 = NumEnemy = 2
+trigger1 = !EnemyNear(0),Alive || !EnemyNear(1),Alive
+fvar(37) = IfElse(EnemyNear(0),Alive,0,1)
+ignorehitpause = 1
+
+
+[State 帧?记录]
+Type = HelPer
+Trigger1 = !IsHelPer
+Trigger1 = !NumHelPer(999) && Var(59)
+HelPerType = Normal
+Name = "jilu"
+StateNo = 999
+ID = 999
+OwnPal = 1
+IgnoreHitPause = 1
+PauseMoveTime = 2147483647
+SuperMoveTime = 2147483647
+
+[State 固定状态]
+Type = ChangeState
+Trigger1 = IsHelper
+Trigger1 = IsHelper(999)
+Trigger1 = StateNo != 999
+value = 999
+
+[State 召唤记录对手中,下段攻击的helper]
+Type = Helper
+Trigger1 = !numhelper(34000)
+helperType = normal
+name = "atk up or down"
+ID = 34000
+StateNo=34000
+PosType = p1
+pos = 0,-20
+Facing = -1
+PausemoveTime = 0
+Persistent = 0
+Ignorehitpause = 1
+KeyCtrl = 0
+Ownpal = 1
+
+[State 固定helper状态]
+Type=ChangeState
+Trigger1= ishelper(34000)
+Trigger1= StateNo!=34000
+Value=34000
+
+
+[State -3, 不需要防守的时候] ;敌人死了，或者是不在guarddist内
+Type = varSet
+TriggerAll = !IsHelper
+Trigger1 = NumEnemy = 0
+Trigger2 = !InGuardDist
+var(48) = 0
+IgnoreHitPause = 1
+
+[State -3, 站防] ;站防，用var(48) = 2来代替
+Type = varSet
+TriggerAll = var(59) > 0
+TriggerAll =!IsHelper
+TriggerAll = NumEnemy
+TriggerAll = NumHelper(34000)
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateNo != 0
+Trigger1 = EnemyNear,StateNo = Helper(34000),var(10)
+Trigger2 = EnemyNear,StateNo = Helper(34000),var(11)
+Trigger3 = EnemyNear,StateNo = Helper(34000),var(12)
+Trigger4 = EnemyNear,StateNo = Helper(34000),var(13)
+Trigger5 = EnemyNear,StateNo = Helper(34000),var(14)
+var(48) = 2
+IgnoreHitPause = 1
+
+[State -3, 蹲防] ;蹲防，用var(48) = 1来代替
+Type = varSet
+TriggerAll = var(59) > 0
+TriggerAll =!IsHelper
+TriggerAll = NumEnemy
+TriggerAll = NumHelper(34000)
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateNo != 0
+Trigger1 = EnemyNear,StateNo = Helper(34000),var(20)
+Trigger2 = EnemyNear,StateNo = Helper(34000),var(21)
+Trigger3 = EnemyNear,StateNo = Helper(34000),var(22)
+Trigger4 = EnemyNear,StateNo = Helper(34000),var(23)
+Trigger5 = EnemyNear,StateNo = Helper(34000),var(24)
+var(48) = 1
+IgnoreHitPause = 1
+
+[State -3, 站防]
+Type = varSet
+TriggerAll = var(59) > 0
+TriggerAll =!IsHelper
+TriggerAll = NumEnemy
+TriggerAll = NumHelper(34000)
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(20) ;不能是被破防的招式
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(21)
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(22)
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(23)
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(24)
+Trigger1 = EnemyNear,StateType = S
+Trigger1 = EnemyNear,Time >= 20 || EnemyNear,StateNo >= 1000
+Trigger1 =!EnemyNear,NumProj
+Trigger2 = EnemyNear,StateType = A
+var(48) = 2
+IgnoreHitPause = 1
+
+[State -3, 蹲防]
+Type = varSet
+TriggerAll = var(59) > 0
+TriggerAll =!IsHelper
+TriggerAll = NumEnemy
+TriggerAll = NumHelper(34000)
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(10) ;不能是被破防的招式
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(11)
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(12)
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(13)
+TriggerAll = EnemyNear,StateNo != Helper(34000),var(14)
+Trigger1 = EnemyNear,StateType = S
+Trigger1 = EnemyNear,Time < 20 && EnemyNear,StateNo < 1000
+Trigger1 =!EnemyNear,NumProj
+Trigger2 = EnemyNear,StateType = S
+Trigger2 = EnemyNear,NumProj
+Trigger3 = EnemyNear,StateType = C
+var(48) = 1
+IgnoreHitPause = 1
+
+[State -3, 站防]
+Type = varSet
+TriggerAll = var(59) > 0
+TriggerAll =!IsHelper
+TriggerAll = NumEnemy
+TriggerAll = NumHelper(34000)
+TriggerAll = StateType != A
+TriggerAll = MoveType != H;没被打到前
+Trigger1 = EnemyNear,StateNo = Helper(34000),var(10) ;破防以后换一个段位记忆招式
+Trigger2 = EnemyNear,StateNo = Helper(34000),var(11)
+Trigger3 = EnemyNear,StateNo = Helper(34000),var(12)
+Trigger4 = EnemyNear,StateNo = Helper(34000),var(13)
+Trigger5 = EnemyNear,StateNo = Helper(34000),var(14)
+var(48) = 2
+IgnoreHitPause = 1
+
+[State -3, 蹲防]
+Type = varSet
+TriggerAll = var(59) > 0
+TriggerAll =!IsHelper
+TriggerAll = NumEnemy
+TriggerAll = NumHelper(34000)
+TriggerAll = StateType != A
+TriggerAll = MoveType != H;没被打到前
+Trigger1 = EnemyNear,StateNo = Helper(34000),var(20) ;破防以后换一个段位记忆招式
+Trigger2 = EnemyNear,StateNo = Helper(34000),var(21)
+Trigger3 = EnemyNear,StateNo = Helper(34000),var(22)
+Trigger4 = EnemyNear,StateNo = Helper(34000),var(23)
+Trigger5 = EnemyNear,StateNo = Helper(34000),var(24)
+var(48) = 1
+IgnoreHitPause = 1
+;------------------------------
+[State 空震变量清零];-1下的不准确
+type = VarSet
+trigger1 = 1
+var(9) = 0
+
+[State 空震状态号]
+type = VarSet
+trigger1 = statetype != A
+trigger1 = ctrl
+trigger2 = stateno = 400 && time > 2
+trigger3 = stateno = 410 && time > 3
+trigger4 = stateno = 205 && time > 4
+trigger5 = stateno = 215 && time > 4
+trigger6 = stateno = 225 && time > 2
+var(9) = 1
+;========================================
+[State 深沉]
+Type = ChangeState
+Value = 2200
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+Triggerall = power >= 3000
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateType != A
+TriggerAll = EnemyNear,StateType != L
+TriggerAll = EnemyNear,MoveType != H
+TriggerAll = EnemyNear,Facing != Facing ;面对面    
+TriggerAll = p2bodydist X = [-25,45]
+TriggerAll = Ctrl || (StateNo = [19,21]) || (StateNo = [100,104]) || (StateNo = [120,149]) 
+trigger1 = EnemyNear,Ctrl = 0
+trigger1 = enemynear,movetype = A
+trigger1 = inguarddist 
+triggerAll = enemy,numproj = 0
+trigger1 = enemynear,hitdefattr = sc,na,np,sp,hp
+trigger2 = enemynear,ctrl 
+trigger2 = enemynear,movetype = I
+trigger2 = !inguarddist 
+
+[State 对方用飞行道具时飞过去]
+Type = ChangeState
+Value = ifelse(power>=2000,2003,2000)
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+Triggerall = power >= 1000 && random <= 450
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,Ctrl = 0
+TriggerAll = EnemyNear,StateType != A
+TriggerAll = EnemyNear,StateType != L
+TriggerAll = EnemyNear,MoveType != H 
+TriggerAll = EnemyNear,AnimTime <= -34
+TriggerAll = EnemyNear,Facing != Facing ;面对面
+;TriggerAll =!InGuardDist    
+Trigger1 = Abs(EnemyNear,Pos X - Pos X) = [60,149] ;距离
+Trigger1 = !Enemy,NumProj
+Trigger1 = Ctrl || (StateNo = [19,21]) || (StateNo = [100,104]) || (StateNo = [120,149]) 
+
+[State 五十]
+type = ChangeState
+value = 2400
+triggerall = var(59) 
+triggerall = RoundState = 2
+triggerall = Random <= 600
+triggerall = statetype != A
+triggerall = power >= 1000
+triggerall = enemynear(var(58)),ctrl = 0
+triggerall = enemynear(var(58)),statetype != A
+triggerall = enemynear(var(58)),statetype != L
+triggerall = enemynear(var(58)),movetype = a
+triggerall = enemynear(var(58)),stateno >= 200
+triggerall = enemynear(var(58)),hitdefattr = sc,na,np,sp,hp
+triggerall = InGuardDist
+triggerall = enemy,numproj = 0
+triggerall = facing != enemy,facing
+triggerall = p2bodydist X < 45
+ triggerall = ctrl || (stateno = [20,22]) || (stateno = [100,101]) || (stateno = [120,149])
+trigger1 = p2bodydist x = [-5,45]
+
+
+[State 无式打康]
+Type = ChangeState
+Value = 2400
+TriggerAll = roundstate = 2
+TriggerAll = Var(59)
+TriggerAll = power >= 1000
+TriggerAll = StateType != A
+triggerall = hitpausetime = 0
+TriggerALL = Ctrl || (StateNo = [19,21]) || (StateNo = [100,104]) || (StateNo = [120,149])|| (StateNo = [200,490])
+triggerall = stateno !=[360,363]
+triggerall = !enemynear(floor(fvar(37))),HitDefAttr = SCA,SA,HA,AT
+TriggerAll = IfElse(Facing*(EnemyNear(floor(fvar(37))),Facing)*P2Dist X >0,(Abs(P2Dist X) <= 50),1)
+triggerall = EnemyNear(floor(fvar(37))),statetype != A
+triggerall = EnemyNear(floor(fvar(37))),ctrl = 0
+triggerall = EnemyNear(floor(fvar(37))),Movetype = A
+triggerall = enemynear(floor(fvar(37))),HitDefAttr = SC,NA,NP,SP,HP
+triggerall = P2bodydist X = [-50-enemynear(floor(fvar(37))),const(size.air.front)-enemynear(floor(fvar(37))),const(size.air.back)+floor(0*(fvar(11))),70+floor(0*(fvar(11)))]
+triggerall = P2bodydist y = [-40-floor(0*(EnemyNear(floor(fvar(37))),vel Y)+(0*0/2)*fvar(30)),5-floor(0*(EnemyNear(floor(fvar(37))),vel Y)+(0*0/2)*fvar(30))]
+Trigger1 = InGuardDist || (Facing*(EnemyNear(floor(fvar(37))),Facing)*P2Dist X >0 && P2MoveType = A)
+Trigger1 = EnemyNear(floor(fvar(37))),HitDefAttr = SC,NA || EnemyNear(floor(fvar(37))),HitDefAttr = SC,NP,SP,HP
+Trigger2 = InGuardDist || Facing*(EnemyNear(floor(fvar(37))),Facing)*P2Dist X >0
+Trigger2 = Enemy(0),NumProj > 0 && Enemy(1),NumProj = 0
+Trigger3 = EnemyNear(floor(fvar(37))),HitDefAttr = SC,NA|| EnemyNear(floor(fvar(37))),HitDefAttr = SC,NP,SP,HP
+Trigger3 = P2BodyDist X < 0
+Trigger4 = EnemyNear(floor(fvar(37))),Vel X > 0
+Trigger4 = EnemyNear(floor(fvar(37))),HitDefAttr = SC,NA|| EnemyNear(floor(fvar(37))),HitDefAttr = SC,NP,SP,HP
+
+[State 投]
+Type = ChangeState
+Value = ifelse(random <=500,800,801)
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = P2BodyDist X = [-15,15]
+TriggerAll = EnemyNear,MoveType != H && EnemyNear,MoveType!= A
+TriggerAll = EnemyNear,StateType != A && EnemyNear,StateType != L
+TriggerAll = EnemyNear,StateNo != [30,49]
+TriggerAll = EnemyNear,StateNo != 105
+triggerall = prevstateno != 800
+Trigger1 = Ctrl || (StateNo = [19,21]) || (StateNo = [100,104]) || (StateNo = [120,149])
+
+[State 屑风]
+Type = ChangeState
+Value = 114514
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+triggerall = life <= lifemax*.5|| random <= 400
+TriggerAll = StateType != A
+TriggerAll = P2BodyDist X = [-30,30]
+TriggerAll = EnemyNear,MoveType != H && EnemyNear,MoveType!= A
+TriggerAll = EnemyNear,StateType != A && EnemyNear,StateType != L
+TriggerAll = EnemyNear,StateNo != [30,49]
+TriggerAll = EnemyNear,StateNo != 105
+Triggerall = PREVSTATENO != 114514
+Trigger1 = Ctrl || (StateNo = [19,21]) || (StateNo = [100,104]) || (StateNo = [120,149])
+
+
+
+
+[State 屑风]
+Type = ChangeState
+Value = 114514
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,Ctrl = 0
+TriggerAll = EnemyNear,StateType != A
+TriggerAll = EnemyNear,MoveType = A
+triggerall = enemynear,prevstateno != 5120
+TriggerAll = EnemyNear,StateNo >= 200
+triggerall = prevstateno != 114514
+TriggerAll = InGuardDist || EnemyNear,Facing != Facing || (PrevStateNo = [130,155]) || (PrevStateNo = [360,363]) || (PrevStateNo = [5000,5270]) ||  (PrevStateNo = [5200,5201])
+TriggerAll = stateno = 361 && animtime = 0 
+Trigger1 = EnemyNear,HitDefAttr = SCA, NA, SA, HA, NP, SP, HP, NT, ST, HT     ;攻?ㄒ?
+Trigger1 = P2BodyDist X = [-30+floor(5*(EnemyNear,Vel X)),30+floor(5*(EnemyNear,Vel X))]
+
+[State 屑风]
+Type = ChangeState
+Value = 114514
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+triggerall = enemynear,statetype != A
+TriggerAll = EnemyNear(var(58)),MoveType = A
+TriggerAll = EnemyNear(var(58)),StateNo >= 200
+triggerall = !prevstateno = 114514
+TriggerAll = EnemyNear(var(58)),StateNo < 1000 && EnemyNear(var(58)),AnimTime <= -1 || EnemyNear(var(58)),StateNo < 2000 && EnemyNear(var(58)),AnimTime >= -25 || EnemyNear(var(58)),StateNo >= 2000 && EnemyNear(var(58)),AnimTime >= -4
+TriggerAll = InGuardDist || var(38)
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149]) || (var(9) = 1) && !MoveContact && MoveType != H
+Trigger1 = P2BodyDist X = [-20+floor(4*(EnemyNear(var(58)),vel X)),30+floor(4*(EnemyNear(var(58)),vel X))]
+
+[State 屑风]
+Type = ChangeState
+Value = 114514
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll =!EnemyNear(var(58)),Ctrl
+TriggerAll = EnemyNear(var(58)),StateType != L
+TriggerAll = EnemyNear(var(58)),MoveType != H
+TriggerAll = EnemyNear(var(58)),StateNo >= 200
+TriggerAll = EnemyNear(var(58)),MoveType = I || (EnemyNear(var(58)),MoveType = A && EnemyNear(var(58)),HitDefAttr != SCA,AA,AT,AP)
+TriggerAll = EnemyNear(var(58)),AnimTime = [-12,-9]
+triggerall = !prevstateno = 114514
+TriggerAll = EnemyNear(var(58)),Facing != Facing
+TriggerAll =!Enemy,NumProj
+TriggerAll =!InGuardDist || (PrevStateNo = [130,155]) || (PrevStateNo = [360,363]) || (PrevStateNo = [5000,5270])
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149]) || (var(9) = 1) && !MoveContact && MoveType != H
+Trigger1 = P2BodyDist X = [-10+floor(9*(EnemyNear(var(58)),Vel X)),40+floor(9*(EnemyNear(var(58)),Vel X))]
+
+[State 屑风]
+Type = ChangeState
+Value = 114514
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+triggerall = life <= lifemax*.5|| random <= 350
+TriggerAll = StateType != A
+TriggerAll = P2BodyDist X = [-20,30]
+TriggerAll = !numtarget
+TriggerAll = EnemyNear,StateType != L
+Triggerall = PREVSTATENO != 114514
+Trigger1 = Ctrl || (StateNo = [19,21]) || (StateNo = [100,104]) || (StateNo = [120,149])
+
+
+[State 当身记录]
+type = ChangeState
+value = 361
+triggerall = var(59)
+triggerall = Statetype != A
+TriggerAll = RoundState = 2
+triggerall = movetype != H
+triggerall = enemynear,stateno != [0,119]
+triggerall = enemynear,movetype != H
+trigger1 = enemynear(var(58)),stateno = var(2)
+triggerall = stateno != [361,362]
+trigger2 = enemynear(var(58)),stateno = var(3)
+
+[State 闪避]
+type = changestate
+value = 361
+triggerall = var(59)
+triggerall = roundstate =2 
+triggerall = statetype != a
+triggerall = enemynear(var(58)),movetype = A
+triggerall = enemynear(var(58)),hitdefattr = sc,na,np,sp,hp || inguarddist 
+triggerall = enemynear(var(58)),ctrl = 0
+triggerall = facing = enemy,facing
+trigger1 = stateno = 361  && animtime = 0
+trigger2 = stateno = 114514
+trigger2 = animtime = 0
+
+[State 闪避]
+type = changestate
+value = 361
+triggerall = var(59)
+triggerall = roundstate =2 
+triggerall = statetype != a
+triggerall = enemy,numproj
+triggerall = inguarddist 
+trigger1 = stateno = 361  && animtime = 0
+trigger2 = stateno = 114514
+trigger2 = animtime = 0
+
+[State 摸奖]
+type = ChangeState
+value = ifelse(statetype = S,205,410)
+triggerall = var(59)                        
+triggerall = RoundState = 2
+triggerall = statetype != A
+triggerall = enemynear,statetype != L
+triggerall = enemynear,movetype = A
+triggerall = enemynear,ctrl = 0
+triggerall = p2bodydist X = [-5,24]
+triggerall = Ctrl || (StateNo = [18,22]) || (StateNo = [99,108]) || (StateNo = [120,149])
+trigger1 = (enemynear,StateNo = Helper(999), var(1)) && enemynear,Time < (Helper(999), var(2) - 2)
+trigger2 = (enemynear,StateNo = Helper(999), var(3)) && enemynear,Time < (Helper(999), var(4) - 2)
+trigger3 = (enemynear,StateNo = Helper(999), var(5)) && enemynear,Time < (Helper(999), var(6) - 2)
+trigger4 = (enemynear,StateNo = Helper(999), var(7)) && enemynear,Time < (Helper(999), var(8) - 2)
+trigger5 = (enemynear,StateNo = Helper(999), var(9)) && enemynear,Time < (Helper(999), var(10) - 2)
+trigger6 = (enemynear,StateNo = Helper(999), var(11)) && enemynear,Time < (Helper(999), var(12) - 2)
+trigger7 = (enemynear,StateNo = Helper(999), var(13)) && enemynear,Time < (Helper(999), var(14) - 2)
+trigger8 = (enemynear,StateNo = Helper(999), var(15)) && enemynear,Time < (Helper(999), var(16) - 2)
+trigger9 = (enemynear,StateNo = Helper(999), var(17)) && enemynear,Time < (Helper(999), var(18) - 2)
+trigger10 = (enemynear,StateNo = Helper(999), var(19)) && enemynear,Time < (Helper(999), var(20) - 2)
+trigger11 = (enemynear,StateNo = Helper(999), var(21)) && enemynear,Time < (Helper(999), var(22) - 2)
+trigger12 = (enemynear,StateNo = Helper(999), var(23)) && enemynear,Time < (Helper(999), var(24) - 2)
+trigger13 = (enemynear,StateNo = Helper(999), var(25)) && enemynear,Time < (Helper(999), var(26) - 2)
+trigger14 = (enemynear,StateNo = Helper(999), var(27)) && enemynear,Time < (Helper(999), var(28) - 2)
+trigger15 = (enemynear,StateNo = Helper(999), var(29)) && enemynear,Time < (Helper(999), var(30) - 2)
+trigger16 = (enemynear,StateNo = Helper(999), var(31)) && enemynear,Time < (Helper(999), var(32) - 2)
+trigger17 = (enemynear,StateNo = Helper(999), var(33)) && enemynear,Time < (Helper(999), var(34) - 2)
+trigger18 = (enemynear,StateNo = Helper(999), var(35)) && enemynear,Time < (Helper(999), var(36) - 2)
+trigger19 = (enemynear,StateNo = Helper(999), var(37)) && enemynear,Time < (Helper(999), var(38) - 2)
+trigger20 = (enemynear,StateNo = Helper(999), var(39)) && enemynear,Time < (Helper(999), var(40) - 2)
+trigger21 = (enemynear,StateNo = Helper(999), var(41)) && enemynear,Time < (Helper(999), var(42) - 2)
+trigger22 = (enemynear,StateNo = Helper(999), var(43)) && enemynear,Time < (Helper(999), var(44) - 2)
+trigger23 = (enemynear,StateNo = Helper(999), var(45)) && enemynear,Time < (Helper(999), var(46) - 2)
+trigger24 = (enemynear,StateNo = Helper(999), var(47)) && enemynear,Time < (Helper(999), var(48) - 2)
+trigger25 = (enemynear,StateNo = Helper(999), var(49)) && enemynear,Time < (Helper(999), var(50) - 2)
+trigger26 = (enemynear,StateNo = Helper(999), var(51)) && enemynear,Time < (Helper(999), var(52) - 2)
+trigger27 = (enemynear,StateNo = Helper(999), var(53)) && enemynear,Time < (Helper(999), var(54) - 2)
+trigger28 = (enemynear,StateNo = Helper(999), var(55)) && enemynear,Time < (Helper(999), var(56) - 2)
+
+
+[State 出拳]
+type = ChangeState
+value = ifelse(random <=500,4100,400)
+triggerall = var(59)
+triggerall = RoundState = 2
+triggerall = statetype != A
+triggerall = enemynear,statetype != L
+triggerall = enemynear,movetype = A
+triggerall = enemynear,ctrl = 0
+triggerall = enemynear,stateno >= 200
+triggerall = enemynear,statetype = C
+TriggerAll = EnemyNear,MoveType != H
+triggerall = p2bodydist X = [-5,40]
+triggerall = Ctrl || (StateNo = [18,22]) || (StateNo = [99,108]) || (StateNo = [120,149])|| (var(9) = [1,2])
+trigger1 = (enemynear,StateNo = Helper(999), var(1)) && enemynear,Time < (Helper(999), var(2) - 2)
+trigger2 = (enemynear,StateNo = Helper(999), var(3)) && enemynear,Time < (Helper(999), var(4) - 2)
+trigger3 = (enemynear,StateNo = Helper(999), var(5)) && enemynear,Time < (Helper(999), var(6) - 2)
+trigger4 = (enemynear,StateNo = Helper(999), var(7)) && enemynear,Time < (Helper(999), var(8) - 2)
+trigger5 = (enemynear,StateNo = Helper(999), var(9)) && enemynear,Time < (Helper(999), var(10) - 2)
+trigger6 = (enemynear,StateNo = Helper(999), var(11)) && enemynear,Time < (Helper(999), var(12) - 2)
+trigger7 = (enemynear,StateNo = Helper(999), var(13)) && enemynear,Time < (Helper(999), var(14) - 2)
+trigger8 = (enemynear,StateNo = Helper(999), var(15)) && enemynear,Time < (Helper(999), var(16) - 2)
+trigger9 = (enemynear,StateNo = Helper(999), var(17)) && enemynear,Time < (Helper(999), var(18) - 2)
+trigger10 = (enemynear,StateNo = Helper(999), var(19)) && enemynear,Time < (Helper(999), var(20) - 2)
+trigger11 = (enemynear,StateNo = Helper(999), var(21)) && enemynear,Time < (Helper(999), var(22) - 2)
+trigger12 = (enemynear,StateNo = Helper(999), var(23)) && enemynear,Time < (Helper(999), var(24) - 2)
+trigger13 = (enemynear,StateNo = Helper(999), var(25)) && enemynear,Time < (Helper(999), var(26) - 2)
+trigger14 = (enemynear,StateNo = Helper(999), var(27)) && enemynear,Time < (Helper(999), var(28) - 2)
+trigger15 = (enemynear,StateNo = Helper(999), var(29)) && enemynear,Time < (Helper(999), var(30) - 2)
+trigger16 = (enemynear,StateNo = Helper(999), var(31)) && enemynear,Time < (Helper(999), var(32) - 2)
+trigger17 = (enemynear,StateNo = Helper(999), var(33)) && enemynear,Time < (Helper(999), var(34) - 2)
+trigger18 = (enemynear,StateNo = Helper(999), var(35)) && enemynear,Time < (Helper(999), var(36) - 2)
+trigger19 = (enemynear,StateNo = Helper(999), var(37)) && enemynear,Time < (Helper(999), var(38) - 2)
+trigger20 = (enemynear,StateNo = Helper(999), var(39)) && enemynear,Time < (Helper(999), var(40) - 2)
+trigger21 = (enemynear,StateNo = Helper(999), var(41)) && enemynear,Time < (Helper(999), var(42) - 2)
+trigger22 = (enemynear,StateNo = Helper(999), var(43)) && enemynear,Time < (Helper(999), var(44) - 2)
+trigger23 = (enemynear,StateNo = Helper(999), var(45)) && enemynear,Time < (Helper(999), var(46) - 2)
+trigger24 = (enemynear,StateNo = Helper(999), var(47)) && enemynear,Time < (Helper(999), var(48) - 2)
+trigger25 = (enemynear,StateNo = Helper(999), var(49)) && enemynear,Time < (Helper(999), var(50) - 2)
+trigger26 = (enemynear,StateNo = Helper(999), var(51)) && enemynear,Time < (Helper(999), var(52) - 2)
+trigger27 = (enemynear,StateNo = Helper(999), var(53)) && enemynear,Time < (Helper(999), var(54) - 2)
+trigger28 = (enemynear,StateNo = Helper(999), var(55)) && enemynear,Time < (Helper(999), var(56) - 2)
+
+[State 升龙]
+type = ChangeState
+value = 225
+triggerall = var(59)
+triggerall = RoundState = 2
+triggerall = statetype != A
+triggerall = enemynear,statetype != L
+triggerall = enemynear,movetype = A
+triggerall = enemynear,ctrl = 0
+triggerall = enemynear,stateno >= 200
+triggerall = p2bodydist X = [-5,30]
+triggerall = Ctrl || (StateNo = [18,22]) || (StateNo = [99,108]) || (StateNo = [120,149])|| (var(1) = [1,2])
+trigger1 = (enemynear,StateNo = Helper(999), var(1)) && enemynear,Time < (Helper(999), var(2) - 1)
+trigger2 = (enemynear,StateNo = Helper(999), var(3)) && enemynear,Time < (Helper(999), var(4) - 1)
+trigger3 = (enemynear,StateNo = Helper(999), var(5)) && enemynear,Time < (Helper(999), var(6) - 1)
+trigger4 = (enemynear,StateNo = Helper(999), var(7)) && enemynear,Time < (Helper(999), var(8) - 1)
+trigger5 = (enemynear,StateNo = Helper(999), var(9)) && enemynear,Time < (Helper(999), var(10) - 1)
+trigger6 = (enemynear,StateNo = Helper(999), var(11)) && enemynear,Time < (Helper(999), var(12) - 1)
+trigger7 = (enemynear,StateNo = Helper(999), var(13)) && enemynear,Time < (Helper(999), var(14) - 1)
+trigger8 = (enemynear,StateNo = Helper(999), var(15)) && enemynear,Time < (Helper(999), var(16) - 1)
+trigger9 = (enemynear,StateNo = Helper(999), var(17)) && enemynear,Time < (Helper(999), var(18) - 1)
+trigger10 = (enemynear,StateNo = Helper(999), var(19)) && enemynear,Time < (Helper(999), var(20) - 1)
+trigger11 = (enemynear,StateNo = Helper(999), var(21)) && enemynear,Time < (Helper(999), var(22) - 1)
+trigger12 = (enemynear,StateNo = Helper(999), var(23)) && enemynear,Time < (Helper(999), var(24) - 1)
+trigger13 = (enemynear,StateNo = Helper(999), var(25)) && enemynear,Time < (Helper(999), var(26) - 1)
+trigger14 = (enemynear,StateNo = Helper(999), var(27)) && enemynear,Time < (Helper(999), var(28) - 1)
+trigger15 = (enemynear,StateNo = Helper(999), var(29)) && enemynear,Time < (Helper(999), var(30) - 1)
+trigger16 = (enemynear,StateNo = Helper(999), var(31)) && enemynear,Time < (Helper(999), var(32) - 1)
+trigger17 = (enemynear,StateNo = Helper(999), var(33)) && enemynear,Time < (Helper(999), var(34) - 1)
+trigger18 = (enemynear,StateNo = Helper(999), var(35)) && enemynear,Time < (Helper(999), var(36) - 1)
+trigger19 = (enemynear,StateNo = Helper(999), var(37)) && enemynear,Time < (Helper(999), var(38) - 1)
+trigger20 = (enemynear,StateNo = Helper(999), var(39)) && enemynear,Time < (Helper(999), var(40) - 1)
+trigger21 = (enemynear,StateNo = Helper(999), var(41)) && enemynear,Time < (Helper(999), var(42) - 1)
+trigger22 = (enemynear,StateNo = Helper(999), var(43)) && enemynear,Time < (Helper(999), var(44) - 1)
+trigger23 = (enemynear,StateNo = Helper(999), var(45)) && enemynear,Time < (Helper(999), var(46) - 1)
+trigger24 = (enemynear,StateNo = Helper(999), var(47)) && enemynear,Time < (Helper(999), var(48) - 1)
+trigger25 = (enemynear,StateNo = Helper(999), var(49)) && enemynear,Time < (Helper(999), var(50) - 1)
+trigger26 = (enemynear,StateNo = Helper(999), var(51)) && enemynear,Time < (Helper(999), var(52) - 1)
+trigger27 = (enemynear,StateNo = Helper(999), var(53)) && enemynear,Time < (Helper(999), var(54) - 1)
+trigger28 = (enemynear,StateNo = Helper(999), var(55)) && enemynear,Time < (Helper(999), var(56) - 1)
+
+[State 当身]
+type = ChangeState
+value = 195
+triggerall = var(59)
+triggerall = RoundState = 2 
+triggerall = statetype != A
+triggerall = enemynear,statetype != L
+triggerall = enemynear,movetype = A
+triggerall = enemynear,ctrl = 0
+triggerall = enemynear,stateno >= 200
+triggerall = p2bodydist X = [-15,40]
+triggerall = Ctrl || (StateNo = [18,22]) || (StateNo = [99,108]) || (StateNo = [120,149])|| (StateNo = [200,450])
+trigger1 = (enemynear,StateNo = Helper(999), var(1)) && enemynear,Time = Helper(999), var(2)
+trigger2 = (enemynear,StateNo = Helper(999), var(3)) && enemynear,Time = Helper(999), var(4)
+trigger3 = (enemynear,StateNo = Helper(999), var(5)) && enemynear,Time = Helper(999), var(6)
+trigger4 = (enemynear,StateNo = Helper(999), var(7)) && enemynear,Time = Helper(999), var(8)
+trigger5 = (enemynear,StateNo = Helper(999), var(9)) && enemynear,Time = Helper(999), var(10) 
+trigger6 = (enemynear,StateNo = Helper(999), var(11)) && enemynear,Time = Helper(999), var(12)
+trigger7 = (enemynear,StateNo = Helper(999), var(13)) && enemynear,Time = Helper(999), var(14)
+trigger8 = (enemynear,StateNo = Helper(999), var(15)) && enemynear,Time = Helper(999), var(16)
+trigger9 = (enemynear,StateNo = Helper(999), var(17)) && enemynear,Time = Helper(999), var(18)
+trigger10 = (enemynear,StateNo = Helper(999), var(19)) && enemynear,Time = Helper(999), var(20)
+trigger11 = (enemynear,StateNo = Helper(999), var(21)) && enemynear,Time = Helper(999), var(22)
+trigger12 = (enemynear,StateNo = Helper(999), var(23)) && enemynear,Time = Helper(999), var(24)
+trigger13 = (enemynear,StateNo = Helper(999), var(25)) && enemynear,Time = Helper(999), var(26)
+trigger14 = (enemynear,StateNo = Helper(999), var(27)) && enemynear,Time = Helper(999), var(28)
+trigger15 = (enemynear,StateNo = Helper(999), var(29)) && enemynear,Time = Helper(999), var(30)
+trigger16 = (enemynear,StateNo = Helper(999), var(31)) && enemynear,Time = Helper(999), var(32)
+trigger17 = (enemynear,StateNo = Helper(999), var(33)) && enemynear,Time = Helper(999), var(34)
+trigger18 = (enemynear,StateNo = Helper(999), var(35)) && enemynear,Time = Helper(999), var(36)
+trigger19 = (enemynear,StateNo = Helper(999), var(37)) && enemynear,Time = Helper(999), var(38)
+trigger20 = (enemynear,StateNo = Helper(999), var(39)) && enemynear,Time = Helper(999), var(40)
+trigger21 = (enemynear,StateNo = Helper(999), var(41)) && enemynear,Time = Helper(999), var(42)
+trigger22 = (enemynear,StateNo = Helper(999), var(43)) && enemynear,Time = Helper(999), var(44)
+trigger23 = (enemynear,StateNo = Helper(999), var(45)) && enemynear,Time = Helper(999), var(46)
+trigger24 = (enemynear,StateNo = Helper(999), var(47)) && enemynear,Time = Helper(999), var(48)
+trigger25 = (enemynear,StateNo = Helper(999), var(49)) && enemynear,Time = Helper(999), var(50)
+trigger26 = (enemynear,StateNo = Helper(999), var(51)) && enemynear,Time = Helper(999), var(52)
+trigger27 = (enemynear,StateNo = Helper(999), var(53)) && enemynear,Time = Helper(999), var(54)
+trigger28 = (enemynear,StateNo = Helper(999), var(55)) && enemynear,Time = Helper(999), var(56)
+
+
+[State ??6]
+type = changestate
+value = ifelse(random <= 500,215,410)
+triggerall = var(59)          ;ai开??
+
+triggerall = roundstate = 2           ;战斗阶段
+triggerall = Statetype != A            ;自己不在空中
+triggerall = enemynear,statetype != A     ;对方不在空中
+triggerall = enemynear,statetype != L    ;对面不在倒地
+triggerall = enemynear,movetype != H
+triggerall = !inguarddist || facing = enemy,facing || (prevstateno = [140,159])    ;不处于防?段Вㄎ藓??┮捶敲娑悦?,要么已经被防?斯セ?
+triggerall = enemy,numproj = 0       ;没有弹幕
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108]) || (StateNo = [120,149]) || (var(1) = [1,2])
+trigger1 = p2bodydist X = [-5,24]            ;距?
+trigger1 = enemynear,animtime <= -3         ;对方动画时间还有3帧到1帧结?
+
+[State ??6]
+type = changestate
+value = ifelse(enemynear,statetype = S,225,400)
+triggerall = var(59)          ;ai开??
+
+triggerall = roundstate = 2           ;战斗阶段
+triggerall = Statetype != A            ;自己不在空中
+triggerall = enemynear,statetype != A     ;对方不在空中
+triggerall = enemynear,statetype != L    ;对面不在倒地
+triggerall = enemynear,movetype = H
+triggerall = enemynear,stateno = [120,159]
+triggerall = !inguarddist || facing = enemy,facing || (prevstateno = [140,159])   
+triggerall = enemy,numproj = 0       ;没有弹幕
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108]) || (StateNo = [120,149]) || (var(1) = [1,2])
+trigger1 = p2bodydist X = [-5,30]            ;距?
+
+
+
+[State 蹲重拳]
+Type = ChangeState
+Value = 420
+
+;基本条件
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateType = A && EnemyNear,MoveType != H
+TriggerAll = EnemyNear,StateNo < 2000
+TriggerAll = EnemyNear,Vel Y != 0 || EnemyNear,MoveType = I;对手存在Y速度或在发呆
+TriggerAll = EnemyNear,Pos Y < -floor(11*(EnemyNear,Vel Y)+(11*(11+1)/2)*fvar(20));防止对面在出招时间内着地
+TriggerAll = P2BodyDist Y = [-50-floor(11*(EnemyNear,Vel Y)+(11*(11+1)/2)*fvar(20)),0-floor(11*(EnemyNear,Vel Y)+(11*(11+1)/2)*fvar(20)));技能判定出来时，对面的y位置在[-50,0)攻击范围之内
+TriggerAll = Ctrl || (StateNo = [19,21]) || (StateNo = [100,103]) || (StateNo = [120,149]) || var(9)
+;特殊条件
+Trigger1 = P2BodyDist X - EnemyNear,vel X * 11 = [0,40];在出招时间内，对方的预测x位置在攻击范围内
+;特殊条件2
+Trigger2 = frontedgedist < 50 || backedgedist < 10 && P2BodyDist X - EnemyNear,vel X * 11 <= 40;离屏幕前边缘x距离小于50 或离屏幕后边缘很近，不用考虑对手飞出版外
+
+
+[State 对空随机]
+Type = ChangeState
+Value = ifelse(random <= 500,1200,1205)
+TriggerAll = var(59) 
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateType = A && EnemyNear,MoveType != H
+TriggerAll = EnemyNear,StateNo < 2000
+TriggerAll = EnemyNear,Vel Y != 0 || EnemyNear,MoveType = I;对手存在Y速度或在发呆
+TriggerAll = EnemyNear,Pos Y < -floor(8*(EnemyNear,Vel Y)+(8*(8+1)/2)*fvar(20));防止对面在出招时间内着地
+TriggerAll = P2BodyDist Y = [-70-floor(8*(EnemyNear,Vel Y)+(8*(8+1)/2)*fvar(20)),0-floor(8*(EnemyNear,Vel Y)+(8*(8+1)/2)*fvar(20)))
+TriggerAll = Ctrl || (StateNo = [19,21]) || (StateNo = [100,103]) || (StateNo = [120,149]) || var(9)
+;特殊条件
+Trigger1 = P2BodyDist X - EnemyNear,vel X * 8 = [0,50]
+;特殊条件2
+Trigger2 = frontedgedist < 60 || backedgedist < 10 && P2BodyDist X - EnemyNear,vel X * 11 <= 50
+
+[State ??6]
+type = changestate
+value = ifelse(random <= 500,400,410)
+triggerall = var(59)          ;ai开??
+
+triggerall = roundstate = 2           ;战斗阶段
+triggerall = Statetype != A            ;自己不在空中
+triggerall = enemynear,statetype != A     ;对方不在空中
+triggerall = enemynear,statetype != L    ;对面不在倒地
+triggerall = enemynear,movetype != H
+triggerall = !inguarddist || facing = enemy,facing || (prevstateno = [140,159])    ;不处于防?段Вㄎ藓??┮捶敲娑悦?,要么已经被防?斯セ?
+triggerall = enemy,numproj = 0       ;没有弹幕
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108]) || (StateNo = [120,149]) || (var(1) = [1,2])
+trigger1 = p2bodydist X = [-5,40]            ;距?
+trigger1 = enemynear,animtime <= -2         ;对方动画时间还有3帧到1帧结?
+
+
+[State ??6]
+type = changestate
+value = ifelse(random <= 500,400,225)
+triggerall = var(59)          ;ai开??
+triggerall = roundstate = 2           ;战斗阶段
+triggerall = Statetype != A            ;自己不在空中
+triggerall = enemynear,statetype != A     ;对方不在空中
+triggerall = enemynear,statetype != L    ;对面不在倒地
+triggerall = life > lifemax*.5    ;这?菀追担哐吭谒?
+
+TriggerAll = EnemyNear,MoveType != H
+triggerall = facing = enemy,facing  ;非面对?
+triggerall = enemynear,ctrl = 0
+triggerall = !inguarddist || (prevstateno = [140,159])    ;不处于防?段Вㄎ藓???,要么已经被防?斯セ?
+triggerall = enemy,numproj = 0 || enemynear,numhelper =0       ;没有弹幕
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108]) || (StateNo = [120,149]) 
+trigger1 = p2bodydist X = [-24,24]            ;距?
+
+
+[State ??6]
+type = changestate
+value = ifelse(random <= 500,400,410)
+triggerall = var(59)          ;ai开??
+triggerall = roundstate = 2           ;战斗阶段
+triggerall = Statetype != A            ;自己不在空中
+triggerall = enemynear,statetype != A     ;对方不在空中
+triggerall = enemynear,statetype != L    ;对面不在倒地
+triggerall = life > lifemax*.5    ;这?菀追担哐吭谒?
+
+TriggerAll = EnemyNear,MoveType != H
+triggerall = facing = enemy,facing  ;非面对?
+triggerall = enemynear,ctrl = 0
+triggerall = !inguarddist || (prevstateno = [140,159])    ;不处于防?段Вㄎ藓???,要么已经被防?斯セ?
+triggerall = enemy,numproj = 0 || enemynear,numhelper =0       ;没有弹幕
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108]) || (StateNo = [120,149]) 
+trigger1 = p2bodydist X = [-24,40]            ;距?
+
+
+
+[State 起手]
+type = changestate
+value = ifelse(enemynear,statetype = S,400,225)
+triggerall = var(59)          ;ai开启中
+triggerall = roundstate = 2           ;战斗阶段
+triggerall = Statetype != A            ;自己不在空中
+triggerall = enemynear,statetype != A     ;对方不在空中
+triggerall = enemynear,statetype != L    ;对面不在倒地
+triggerall = !inguarddist
+triggerall = facing != enemy,facing  ;面对面 
+triggerall = enemynear,ctrl || enemynear,ctrl = 0 && stateno <= 199 || enemynear,ctrl = 0 && prevstateno >= 1000 && enemynear,vel x = 0    ;对面可控制，要么对面不可控，但状态号小于199，要么对面不可控，上个状态号大于1000并且没有向前移动（防止琴月阳一类的技能）
+Triggerall = Ctrl || (StateNo = [20,22]) || (StateNo = [100,103])|| (StateNo = [120,149]);可控或在走路跑步
+trigger1 = enemynear,MoveType = I             ;对方空闲
+trigger1 = p2bodydist X = [-5,24]            ;距离
+
+
+[State 起手]
+type = changestate
+value = ifelse(enemynear,statetype = S,410,400)
+triggerall = var(59)          ;ai开启中
+triggerall = roundstate = 2           ;战斗阶段
+triggerall = Statetype != A            ;自己不在空中
+triggerall = enemynear,statetype != A     ;对方不在空中
+triggerall = enemynear,statetype != L    ;对面不在倒地
+triggerall = facing != enemy,facing  ;面对面 
+triggerall = !inguarddist
+triggerall = enemynear,ctrl || enemynear,ctrl = 0 && stateno <= 199 || enemynear,ctrl = 0 && prevstateno >= 1000 && enemynear,vel x = 0    ;对面可控制，要么对面不可控，但状态号小于199，要么对面不可控，上个状态号大于1000并且没有向前移动（防止琴月阳一类的技能）
+Triggerall = Ctrl || (StateNo = [20,22]) || (StateNo = [100,103])|| (StateNo = [120,149]);可控或在走路跑步
+trigger1 = enemynear,MoveType = I             ;对方空闲
+trigger1 = p2bodydist X = [-5,40]            ;距离
+
+;=========================================================================
+[State ]
+Type = ChangeState
+Value = 361
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll =!EnemyNear(var(58)),Ctrl
+TriggerAll = EnemyNear(var(58)),MoveType = A
+TriggerAll = EnemyNear(var(58)),StateNo >= 200
+TriggerAll =!EnemyNear(var(58)),HitDefAttr = SCA, NT, ST, HT
+TriggerAll = EnemyNear(var(58)),facing != facing
+triggerall = stateno !=[360,362]
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149])
+Trigger1 = Abs(EnemyNear(var(58)),Pos X - Pos X) >= 140
+Trigger1 = EnemyNear(var(58)),AnimTime < -39
+Trigger1 = Random < EnemyNear(var(58)),Time*5
+
+
+[State 对方有无敌原地AB]
+type= changestate
+value = 361
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = roundstate = 2
+triggerall = life <= lifemax*.5
+triggerall = inguarddist
+triggerall = stateno !=[360,362]
+Trigger1 = Ctrl || (StateNo = [20,22]) || (StateNo = [99,101]) || (StateNo = [120,149])
+
+
+
+[State 对方有无敌原地AB]
+type= changestate
+value = 362
+triggerall = var(59) = 1
+triggerall = statetype != A
+triggerall = roundstate = 2
+triggerall = inguarddist||Enemynear,movetype = A
+trigger1 = Enemynear,Hitdefattr = SCA,AT
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [99,101]) || (StateNo = [120,149])
+
+
+[State AB]
+Type = ChangeState
+Value = 362
+TriggerAll = var(59)
+TriggerAll = RoundState = 2 
+TriggerAll = StateType != A
+TriggerAll =!EnemyNear,Ctrl
+TriggerAll = EnemyNear,StateType != A
+TriggerAll = EnemyNear,StateType != L
+TriggerAll = EnemyNear,MoveType = A
+TriggerAll = EnemyNear,StateNo >= 200
+TriggerAll = EnemyNear,Facing != Facing
+TriggerAll = P2BodyDist X > 20
+TriggerAll = InGuardDist
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149])
+Trigger1 = P2BodyDist X = [-10,120]
+Trigger1 = EnemyNear,AnimTime <= -20
+
+[State 滚出板边]
+type = ChangeState
+value = 361
+TriggerAll = var(59)
+triggerall = Backedgebodydist < 20
+triggerall = p2bodydist x <= 20
+triggerall = p2statetype = L
+triggerall = statetype != A
+triggerall = stateno !=[360,362]
+Trigger1 = Ctrl || (StateNo = [20,22]) || (StateNo = [99,101]) || (StateNo = [120,149])
+
+
+[State SB]
+Type = ChangeState
+Value = 361
+TriggerAll = var(59) = 1
+TriggerAll = EnemyNear(fvar(37)),Vel X = 0
+TriggerAll = StateType != A && power >= 1000
+TriggerAll = stateno = [150,151]
+TriggerAll = InGuardDist && EnemyNear(floor(fvar(37))),AnimTime <= -20
+Trigger1 = P2BodyDist X < 100 && !EnemyNear(fvar(37)),Ctrl
+
+[State sb]
+Type = ChangeState
+Value = 361
+TriggerAll = var(59)
+TriggerAll = EnemyNear(fvar(37)),Vel X >= 0
+TriggerAll = StateType != A
+triggerall = stateno !=[360,362]
+TriggerAll = Ctrl || stateno = 19 || stateno = 20 || stateno = 21 || stateno = 22 || (stateno = 52 && Time >= 3) || stateno = 100
+TriggerAll = P2BodyDist X > 180 || (EnemyNear(fvar(37)),AnimTime <= -35 && !EnemyNear(fvar(37)),Ctrl)
+TriggerAll = EnemyNear(floor(fvar(37))),HitDefAttr = SCA,AA || EnemyNear(fvar(37)),NumProj <= 1
+TriggerAll = InGuardDist
+TriggerAll = EnemyNear(fvar(37)),Time >= 30 || !EnemyNear(fvar(37)),Ctrl
+Trigger1 = EnemyNear(floor(fvar(37))),Time >= 0
+Trigger2 = (PrevStateNo=[5000,5270]) && EnemyNear(floor(fvar(37))),Time >= 0
+Trigger3 = (PrevStateNo=[120,159]) && EnemyNear(floor(fvar(37))),Time >= 0
+
+[State SB]
+type = ChangeState
+value = 361
+TriggerAll = var(59) = 1
+TriggerAll = StateType != A
+TriggerAll = RoundState = 2
+TriggerAll = P2StateType != L
+TriggerAll = P2bodydist X >= 40
+TriggerAll = P2bodydist y = [-30,0]
+triggerall = stateno !=[360,362]
+TriggerAll = Ctrl || stateno = 19 || stateno = 20 || stateno = 21 || stateno = 22 || (stateno = 52 && Time >= 3) || stateno = 100
+TriggerAll = P2MoveType = A
+TriggerAll = EnemyNear(floor(fvar(37))),NumProj <= 1
+TriggerAll = EnemyNear(floor(fvar(37))),HitDefAttr = SCA,AA,AP
+TriggerAll = EnemyNear(floor(fvar(37))),AnimTime <= -35
+TriggerAll = EnemyNear(floor(fvar(37))),Ctrl = 0
+Trigger1 = EnemyNear(floor(fvar(37))),Time >= 0
+Trigger2 = (PrevStateNo=[5000,5270]) && EnemyNear(floor(fvar(37))),Time >= 0
+Trigger3 = (PrevStateNo=[120,159]) && EnemyNear(floor(fvar(37))),Time >= 0
+
+
+
+[State 对投原地AB20]
+type = changestate
+value = 362
+triggerall = var(59)
+triggerall = roundstate = 2
+triggerall = statetype != A
+triggerall = inguarddist || Enemynear,movetype = A
+trigger1 = Enemynear,Hitdefattr = SCA,AT
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108])|| (StateNo = [120,149]) || (StateNo = [200,440]);可控或在走路跑步(可以空震攻击)
+trigger1 = stateno != [360,363]
+
+[State 对移动的AB21]
+Type = ChangeState
+Value = 361
+TriggerAll = var(59)
+TriggerAll = RoundState = 2 
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,StateType = A
+TriggerAll = EnemyNear,MoveType != H
+TriggerAll = EnemyNear,Vel X > 0
+TriggerAll = EnemyNear,Vel Y < 0 || EnemyNear,Pos Y <= -75
+TriggerAll = EnemyNear,Facing != Facing
+triggerall = stateno !=[360,362]
+TriggerAll = Abs(EnemyNear,Pos X - Pos X) <= 50
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108]) || (StateNo = [120,149]) || (var(1) = [1,2])
+
+[State AB22]
+Type = ChangeState
+Value = 361
+TriggerAll = var(59)
+TriggerAll = RoundState = 2 
+TriggerAll = StateType != A
+TriggerAll = EnemyNear,Ctrl = 0
+TriggerAll = EnemyNear,Vel Y <= 0
+TriggerAll = EnemyNear,StateType = A || EnemyNear,StateType != A && (EnemyNear,StateNo >= 700 || EnemyNear,AnimTime < -30)
+TriggerAll = EnemyNear,StateNo >= 200
+TriggerAll = EnemyNear,StateType != L
+TriggerAll = EnemyNear,MoveType != H
+TriggerAll = EnemyNear,Facing != Facing
+TriggerAll = Abs(EnemyNear,Pos X - Pos X) < 300
+triggerall = stateno !=[360,362]
+TriggerAll = InGuardDist
+Trigger1 = Ctrl || (StateNo = [18,22]) || (StateNo = [100,108]) || (StateNo = [120,149]) || (StateNo = [200,430]) 
+IgnoreHitPause = 1
+
+[State SB]
+Type = ChangeState
+Value = 361
+TriggerAll = var(59)
+TriggerAll = EnemyNear(fvar(37)),Vel X = 0
+TriggerAll = StateType != A && power >= 1000
+TriggerAll = stateno = [150,151]
+triggerall = stateno !=[360,362]
+TriggerAll = InGuardDist && EnemyNear(floor(fvar(37))),AnimTime <= -20
+Trigger1 = P2BodyDist X < 100 && !EnemyNear(fvar(37)),Ctrl
+
+[State SB]
+Type = ChangeState
+Value = 361
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = EnemyNear(var(58)),StateNo >= 200
+TriggerAll = EnemyNear(var(58)),Facing != Facing
+TriggerAll =!EnemyNear(var(58)),HitDefAttr = SC, NT, ST, HT
+TriggerAll = EnemyNear(var(58)),AnimTime <= -31
+TriggerAll = InGuardDist
+triggerall = stateno !=[360,362]
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149])
+Trigger1 = Enemy,NumProj
+Trigger1 = P2BodyDist X >= 31
+Trigger2 = P2BodyDist X = [30,70]
+
+[State 吼SB]
+Type = ChangeState
+Value = 360
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = EnemyNear(var(58)),StateType != A
+TriggerAll = EnemyNear(var(58)),StateType != L
+TriggerAll = EnemyNear(var(58)),Vel X <= 0
+TriggerAll = EnemyNear(var(58)),StateNo >= 200
+TriggerAll = EnemyNear(var(58)),MoveType = A
+TriggerAll =!EnemyNear(var(58)),HitDefAttr = SCA, NT, ST, HT
+TriggerAll = EnemyNear(var(58)),facing != facing
+TriggerAll = P2BodyDist X <= 25 && EnemyNear(var(58)),AnimTime > -5 || P2BodyDist X > 25
+TriggerAll = BackEdgeBodyDist >= 20
+TriggerAll = InGuardDist
+triggerall = stateno !=[360,362]
+TriggerAll =!Enemy,NumProj
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149])
+Trigger1 = P2BodyDist X <= 45 && EnemyNear(var(58)),AnimTime >= -5
+Trigger2 = P2BodyDist X <= 55 && EnemyNear(var(58)),AnimTime >= -16
+Trigger3 = P2BodyDist X <= 65 && EnemyNear(var(58)),AnimTime >= -17
+Trigger4 = P2BodyDist X <= 75 && EnemyNear(var(58)),AnimTime >= -18
+Trigger5 = P2BodyDist X <= 85 && EnemyNear(var(58)),AnimTime >= -19
+Trigger6 = P2BodyDist X <= 95 && EnemyNear(var(58)),AnimTime >= -20
+
+
+[State 跑动时候回避19]
+type = changestate
+value = 361
+triggerall = var(59)
+triggerall = roundstate = 2
+triggerall = statetype != A
+trigger1 = facing != enemy,facing      ;面对面
+triggerall = stateno !=[360,362]
+trigger1 = enemynear,numproj >=1 || (enemynear,numhelper >=1 && p2movetype = A)
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149])
+
+
+
+[State 闪避]
+Type = ChangeState
+Value = ifelse(frontedgedist <= 50,360,361)
+TriggerAll = var(59)
+TriggerAll = roundstate = 2
+TriggerAll = StateNo = 5120 && AnimTime = [-3,0]
+TriggerAll = Abs(EnemyNear(var(58)),Pos X - Pos X) = [0,80]
+Trigger1 = 1
+
+
+[State 受身]
+Type = ChangeState
+Value = 5201
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = Random <= 800
+TriggerAll = StateNo = 5050
+TriggerAll = Vel Y > -1
+TriggerAll = alive
+TriggerAll = CanRecover
+Trigger1 = Vel Y > 0
+Trigger1 = Pos Y < -20 && Pos Y > -80
+Trigger1 = P2bodyDist x = [-60,60]
+Trigger1 = P2bodyDist Y = [-40,40]
+Trigger1 = EnemyNear(var(58)),MoveType = A
+Trigger1 = EnemyNear(var(58)),Time < 15
+
+[State 受身]
+Type = ChangeState
+Value = 5200
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = alive = 1
+Trigger1 = StateNo = 5050 || StateNo = 5071
+Trigger1 = Anim != 5052 && Anim != 5062
+Trigger1 = Vel Y > 0
+Trigger1 = Pos Y >= -20
+
+
+[State 受身]
+Type = ChangeState
+Value = 360
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = Alive
+TriggerAll = CanRecover || EnemyNear(var(58)),MoveType = A
+TriggerAll = StateNo = 5050
+TriggerAll = pos y > -30
+TriggerAll = vel y > 0 && vel y < 9
+Trigger1 = Random < 500
+Trigger2 = EnemyNear(var(58)),MoveType = A
+Trigger2 = EnemyNear(var(58)),Time < 15
+
+[State 受身]
+Type = ChangeState
+Value = 360
+TriggerAll = var(59)
+TriggerAll = RoundState = 3
+TriggerAll = Alive
+TriggerAll = Vel Y > 0 && Vel Y < 9
+TriggerAll = Pos Y > -30
+Trigger1 = StateNo = 5050
+
+
+;===========================================================================
+[State 走位]
+Type = ChangeState
+Value = 34
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = P2Dist X > 0
+TriggerAll =!InGuardDist || enemy,numproj = 0
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149])
+trigger1 = enemynear,stateno = 20220
+trigger1 = enemynear,movetype = H
+
+[State 走位]
+Type = ChangeState
+Value = ifelse(random <= 500,620,630)
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = StateType = A
+TriggerAll = stateno = 45 && time = 14
+trigger1 = enemynear,stateno = 20220
+trigger1 = enemynear,movetype = H
+
+
+[State 走位]
+Type = ChangeState
+Value = ifelse(random <= 500,205,410)
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149])
+trigger1 = enemynear,movetype = H
+triggerall = numtarget
+trigger1 = enemynear,statetype != A
+trigger1 = enemynear,statetype != L
+
+
+[State 走位]
+Type = ChangeState
+Value = 100
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = P2Dist X > 0
+TriggerAll =!InGuardDist
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149])
+Trigger1 = EnemyNear(var(58)),MoveType = H
+Trigger1 = EnemyNear(var(58)),stateno = 1980
+trigger1 = enemynear(var(58)),anim = 1996
+
+[State 走位]
+Type = ChangeState
+Value = 100
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = P2Dist X > 0
+TriggerAll =!InGuardDist
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149])
+Trigger1 = P2BodyDist X > 120 || EnemyNear(var(58)),Facing = Facing
+Trigger1 = EnemyNear(var(58)),StateType = A
+Trigger1 = EnemyNear(var(58)),MoveType = A
+Trigger1 =!EnemyNear(var(58)),HitDefAttr = SCA, NA, SA, HA, NP, SP, HP, NT, ST, HT
+Trigger1 = EnemyNear(var(58)),Time >= 60
+Trigger2 = EnemyNear(var(58)),MoveType != H
+Trigger2 = EnemyNear(var(58)),StateType = A
+Trigger2 =!EnemyNear(var(58)),Ctrl
+Trigger2 = EnemyNear(var(58)),Facing = Facing
+Trigger2 = P2BodyDist X >= 40
+
+[State 走位]
+Type = ChangeState
+Value = 100
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll =!InGuardDist
+TriggerAll =!Enemy,NumProj
+TriggerAll = P2BodyDist X >= 90
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149]) 
+Trigger1 = EnemyNear(var(58)),StateType = A
+Trigger1 = EnemyNear(var(58)),StateNo = [5000,5100]
+Trigger2 = EnemyNear(var(58)),StateType = L
+Trigger3 = EnemyNear(var(58)),StateNo = [251,252] 
+Trigger4 = EnemyNear(var(58)),StateNo = 254
+
+[State 走位]
+Type = ChangeState
+Value = 100
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = Random <= 600
+TriggerAll = StateType != A
+TriggerAll =!Enemy,NumProj
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149]) || EnemyNear(var(58)),StateNo = 254
+TriggerAll = P2BodyDist X > 140
+Trigger1 = EnemyNear(var(58)),Facing = Facing
+
+[State 走位]
+Type = ChangeState
+Value = 100
+TriggerAll = var(59) = 1
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = EnemyNear(var(58)),MoveType != A || EnemyNear(var(58)),Facing = Facing
+TriggerAll =!InGuardDist
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149])
+Trigger1 = P2BodyDist X > 140
+Trigger1 = EnemyNear(var(58)),StateType != A
+Trigger1 = EnemyNear(var(58)),MoveType = I
+Trigger2 = P2BodyDist X > 100
+Trigger2 = EnemyNear(var(58)),StateType = L
+Trigger3 = P2BodyDist X > 140 || EnemyNear(var(58)),Facing = Facing
+Trigger3 = EnemyNear(var(58)),StateType = A
+Trigger3 = EnemyNear(var(58)),MoveType = A && EnemyNear(var(58)),StateNo >= 200
+Trigger3 =!EnemyNear(var(58)),HitDefAttr = SCA, NA, SA, HA, NP, SP, HP, NT, ST, HT
+Trigger4 = EnemyNear(var(58)),MoveType != H
+Trigger4 = EnemyNear(var(58)),StateType = A
+Trigger4 =!EnemyNear(var(58)),Ctrl
+Trigger4 = EnemyNear(var(58)),Facing = Facing
+Trigger4 = P2BodyDist X >= 40
+
+[State 走路]
+Type = ChangeState
+Value = 22
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = StateNo != 22
+TriggerAll = EnemyNear(var(58)),StateNo != [2054,2060]
+TriggerAll = Ctrl || (StateNo = [20,22])
+Trigger1 = EnemyNear(var(58)),StateType = L
+
+[State 跑步]
+Type = ChangeState
+Value = 100
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateNo != 100
+TriggerAll = StateType != A
+TriggerAll = EnemyNear(var(58)),StateType != A
+TriggerAll = EnemyNear(var(58)),StateType != L
+TriggerAll = Abs(EnemyNear(var(58)),Pos X - Pos X) > 60
+TriggerAll =!InGuardDist
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149])
+Trigger1 = EnemyNear(var(58)),MoveType = H
+Trigger1 = EnemyNear(var(58)),StateNo != [120,159]
+
+[State 跑步]
+Type = ChangeState
+Value = 100
+TriggerAll = var(59)
+TriggerAll = StateNo != 100
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll =!InGuardDist
+TriggerAll = Ctrl || (StateNo = [20,22]) || (StateNo = [120,149]) 
+Trigger1 = P2BodyDist X >= 240 
+Trigger1 = Random <= 400
+Trigger2 = P2BodyDist X = [120,240]
+Trigger2 = Random <= 200
+Trigger3 = P2BodyDist X = [40,120]
+Trigger3 = Random <= 100
+
+[State 走路]
+Type = ChangeState
+Value = 21
+TriggerAll = var(59)
+TriggerAll = RoundState = 2
+TriggerAll = StateType != A
+TriggerAll = EnemyNear(var(58)),StateNo != [5120,5299]
+TriggerAll = EnemyNear(var(58)),StateType != L
+TriggerAll = EnemyNear(var(58)),StateType != A
+TriggerAll = StateNo != 21
+TriggerAll = Ctrl || (StateNo = [20,22])
+Trigger1 = P2BodyDist X <= 140
+Trigger1 =!InGuardDist || EnemyNear(var(58)),Facing = Facing
+Trigger2 = P2BodyDist X > 180
+
+[State 跑步]
+type = ChangeState
+value = 100
+Triggerall = var(59)
+triggerall = P2life > 0
+triggerall = p2movetype != A
+Triggerall = P2StateType = L
+triggerall = p2bodydist x > 200
+triggerall = Random <= 999
+trigger1 = statetype != A
+trigger1 = ctrl
+
+
+;防御
+[State 防御]
+Type = ChangeState
+Value = ifelse(life <= lifemax*.5,361,120)
+;TriggerAll = 0
+TriggerAll = var(59) > 0
+TriggerAll = StateNo != [120,159]
+TriggerAll = Ctrl|| (StateNo = [19,21]) || StateNo = 100
+TriggerAll = !EnemyNear,hitdefattr = SCA,AT,ST,NT ;对手不能出投技
+TriggerAll = StateType != A
+Trigger1 = inguarddist
+Trigger1 = facing !=EnemyNear,facing
+Trigger2 = P2BodyDist X < 0 && EnemyNear,MoveType = A
+Trigger3 = inguarddist
+Trigger3 = enemy,numproj > 0
+Trigger4 = NumHelper(35002)
+Trigger4 = Helper(35002),InGuardDist;用身后的helper来检测inguarddist,防止百合折之类的攻击
+;---------------------------------------------------------------------------
+[State -3,空防]
+Type = ChangeState
+Value = 132	;空防StateNo
+TriggerAll = var(59) > 0
+TriggerAll = Ctrl && StateType = A ;自身在空中
+Trigger1 = inguarddist
+Trigger2 = P2BodyDist X < 0 && EnemyNear,MoveType = A ;同上
+;=========================================================
+[State ]
+type = changestate
+value = 2100
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = life <= lifemax*.2
+triggerall = power >= 4000
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 1000 && movehit
+trigger2 = stateno = 1100 && movehit
+trigger3 = stateno = 1500 && movehit
+
+[State ]
+type = changestate
+value = 1000
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 241 && movehit && time = 20
+triggerall = life <= lifemax*.2
+trigger2 = stateno = 363 && movehit
+trigger3 = stateno = 1500 && movehit
+
+[State ]
+type = changestate
+value = 1100
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 420 && movehit
+triggerall = life <= lifemax*.2
+trigger2 = stateno = 1000 && movehit
+
+[State ]
+type = changestate
+value = 1500
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 1100 && movehit
+triggerall = life <= lifemax*.2
+
+[State ]
+type = changestate
+value = 400
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 215 && movehit
+trigger2 = stateno = 410 && movehit
+
+[State ]
+type = changestate
+value = ifelse(random <=500,225,420)
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 400 && movehit
+
+[State ]
+type = changestate
+value = ifelse(random <=500,225,215)
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 205 && movehit
+
+[State ]
+type = changestate
+value = 241
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 225 && movehit
+
+[State ]
+type = changestate
+value = 2500
+triggerall = var(59)
+triggerall = power >= 3000
+triggerall = random <= 300
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 420&& movehit
+
+[State ]
+type = changestate
+value = 2003
+triggerall = var(59)
+triggerall = power >= 2000
+triggerall = random <= 300
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 241 && movehit && time = 20
+
+[State ]
+type = changestate
+value = 2000
+triggerall = var(59)
+triggerall = power >= 1000
+triggerall = random <= 300
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 241 && movehit && time = 20
+
+[State ]
+type = changestate
+value = 1000
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 241 && movehit && time = 20
+trigger1 = random <= 650
+trigger2 = stateno = 363 && movehit
+
+[State ]
+type = changestate
+value = 1100
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 420 && movehit
+trigger1 = random <= 650
+trigger2 = stateno = 1000 && movehit
+
+[State ]
+type = changestate
+value = ifelse(random <= 500,2300,2400)
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = random <= 200
+triggerall = power >= 1000
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 1000 && movehit
+trigger2 = stateno = 1100 && movehit 
+
+
+[State ]
+type = changestate
+value = 2100
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = random <= 300 || power >= 4000
+triggerall = power >= 2000
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 1000 && movehit
+
+[State ]
+type = changestate
+value = 1500
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 241 && movehit && time = 20
+trigger2 = stateno = 420 && movehit
+
+[State ]
+type = changestate
+value = 1400
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype = A
+trigger1 = stateno = 1502 && prevstateno = 1501 && animtime = 0
+
+[State ]
+type = changestate
+value = 1410
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype = A
+trigger1 = stateno = 1502 && prevstateno = 15010&& animtime = 0
+
+
+
+[State ]
+type = changestate
+value = 1305
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype = A
+trigger1 = stateno = 1100 && movehit && time = 20
+
+[State ]
+type = changestate
+value = 1205
+triggerall = var(59)
+triggerall = statetype = A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype = A
+trigger1 = stateno = 1306 && movehit
+trigger1 = stateno = 14150&& movehit
+
+[State ]
+type = changestate
+value = 1410
+triggerall = var(59)
+triggerall = statetype = A
+triggerall = enemynear,movetype = H
+triggerall = enemynear,statetype = A
+trigger1 = stateno = 13060 && movehit
+
+
+[State 连段]
+Type = ChangeState
+Value = 1205
+TriggerAll = var(59)
+TriggerAll = RoundState = 2 
+TriggerAll = StateType != A
+TriggerAll = EnemyNear(var(58)),StateType = A
+TriggerAll = EnemyNear(var(58)),StateType != L
+TriggerAll = EnemyNear(var(58)),MoveType = H
+TriggerAll = P2BodyDist X = [-30,50]
+triggerall = stateno != 1202
+TriggerAll = P2BodyDist Y = [-20-floor(15*(EnemyNear(var(58)),Vel Y)+(15*(15+1)/2)*fvar(20)),0-floor(6*(EnemyNear(var(58)),Vel Y)+(6*(6+1)/2)*fvar(20))]
+Trigger1 = Ctrl || (StateNo = [20,22]) || (StateNo = [100,101]) || (StateNo = [120,149])
+
+[State 连段]
+Type = ChangeState
+Value = 2300
+TriggerAll = var(59)
+TriggerAll = RoundState = 2 
+TriggerAll = StateType != A
+TriggerAll = EnemyNear(var(58)),StateType = A
+TriggerAll = EnemyNear(var(58)),StateType != L
+TriggerAll = EnemyNear(var(58)),MoveType = H
+TriggerAll = P2BodyDist X = [-30,50]
+triggerall = prevstateno = 12060
+trigger1 = stateno = 1202 && ctrl 
+trigger2 = stateno = 1202 && animtime = 0
+triggerall = power >= 1000
+
+
+[State ]
+type = changestate
+value = 2003
+triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = power >= 2000
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 2105 &&  time = 12
+
+
+
+[State ]
+type = changestate
+value = 2500
+;triggerall = var(59)
+triggerall = statetype != A
+triggerall = enemynear,movetype = H
+triggerall = power >= 2000
+triggerall = enemynear,statetype != A
+trigger1 = stateno = 2103 &&  time = 75

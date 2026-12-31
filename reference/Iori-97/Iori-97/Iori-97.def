@@ -1,0 +1,32 @@
+[Info]
+Name         ="Iori-97"
+DisplayName  ="Iori Yagami"
+versiondate  =13/12/2011
+mugenversion =1.0
+Author       ="Zelgadis"
+Pal.Defaults =4,2,3,1,5,6
+
+[Files]
+Cmd      =Cmd-Air\Iori-97.cmd
+Cns      =Cns\Iori-97.cns
+St       =Cns\Iori-97.cns
+StCommon =common1.cns
+Sprite   =Sff-Snd\Iori-97.sff
+Anim     =Cmd-Air\Iori-97.air
+Sound    =Sff-Snd\Iori-97.snd
+pal1=paletas\Iori-97-1.act
+pal2=paletas\Iori-97-2.act
+pal3=paletas\Iori-97-3.act
+pal4=paletas\Iori-97-Original.act
+pal5=paletas\Iori-97-5.act
+pal6=paletas\Iori-97-6.act
+st1=Cns\Iori-97-N.cns
+st2=Cns\Iori-97-S.cns
+st3=Cns\Iori-97-H.cns
+st4=Cns\Iori-97-2.cns
+st5=Cns\Iori-97-3_AI.cns
+
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

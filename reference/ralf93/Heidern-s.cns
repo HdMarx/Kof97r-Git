@@ -1,0 +1,1018 @@
+;---------------------------------------------------------
+;Heidern correndo
+[Statedef 350]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 350
+juggle  = 1
+
+
+
+[State 500, Override]
+type = HitOverride
+trigger1 = Time = 0
+attr = SCA, AA, AP, AT
+slot = 0
+stateno = 359
+time = -1
+
+[State 310, 2]
+type = HitDef
+trigger1 = time = 0
+attr = S, NA
+damage    = 0
+guardflag = MA
+;priority = 4
+pausetime = 4,6
+sparkno = S9011
+guard.sparkno = S9014
+sparkxy = 16,-69
+hitsound   = S5,4
+guardsound = S5,7
+animtype = Hard
+ground.type = Low
+ground.slidetime = 7
+ground.hittime  = 15
+ground.velocity = 3.1
+guard.velocity = 8
+air.velocity = 1,-1
+fall = 0
+fall.recover = 0
+
+
+[State 106, 3]
+type = VelAdd
+trigger1 = AnimElem = 1
+trigger2 = AnimElem = 2
+trigger3 = AnimElem = 3
+trigger4 = AnimElem = 4
+trigger5 = AnimElem = 5
+trigger6 = AnimElem = 6
+trigger7 = AnimElem = 7
+x = 1.5
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 1
+trigger2 = AnimElem = 2
+trigger3 = AnimElem = 3
+trigger4 = AnimElem = 4
+trigger5 = AnimElem = 5
+trigger6 = AnimElem = 6
+trigger7 = AnimElem = 7
+x = 4.5
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 8
+x = 0
+
+
+[State 3045, 12]
+type = ChangeState
+trigger1 = MoveHit
+value = 352
+
+
+[State 3045, 14]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 367
+
+;-------------------------------------------------------
+;Heidern combo
+[Statedef 352]
+type    = S
+movetype= A
+physics = S
+velset = 0,0
+ctrl = 0
+anim = 352
+Sprpriority = 2
+juggle  = 1
+
+
+[State 3000, HIT]
+type = EnvColor
+trigger1 = MoveHit
+ignorehitpause = 1
+persistent = 0
+time = 1
+value = 255,255,255
+under = 1
+
+[State 3000, ex]
+type = EnvColor
+trigger1 = AnimElem = 26
+ignorehitpause = 1
+persistent = 0
+time = 1
+value = 255,255,255
+under = 1
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 28
+x = 6.5
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 29
+x = 3
+
+
+[State 350, voz];chute
+type = PlaySnd
+trigger1 = AnimElem = 15
+value = 2, 4
+
+[State 350, FX];Lv1
+type = PlaySnd
+trigger1 = AnimElem = 26
+value = 5, 15
+
+[State 350, FX];EX
+type = PlaySnd
+trigger1 = AnimElem = 29
+value = 5, 23
+
+[State 1850, LV1];front
+type = Explod
+trigger1 = AnimElem = 26
+anim = 9037
+pos = -38,-120
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+
+[State 1850, Fire hand]
+type = Explod
+trigger1 = AnimElem = 26
+anim = 355
+pos = -43,-82
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, Fire hit]
+type = Explod
+trigger1 = AnimElem = 29
+anim = 356
+pos = 59,-52
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 6
+trigger2 = AnimElem = 7
+trigger3 = AnimElem = 8
+trigger4 = AnimElem = 9
+x = 1.2
+
+[State 211, 2]
+type = HitDef
+trigger1 = AnimElem = 7
+attr = S, NA
+animtype  = Medium
+damage    = 12
+pausetime = 6,20
+sparkno =S9038
+sparkxy = 10,-15
+hitsound   = S5,9
+ground.type = low
+ground.slidetime = 0
+ground.hittime  = 15
+ground.velocity = 5
+air.velocity = 2.5
+
+[State 211, 2]
+type = HitDef
+trigger1 = AnimElem = 9
+attr = S, NA
+animtype  = Hard
+damage    = 15
+guardflag = MA
+pausetime = 8,30
+sparkno =S9038
+sparkxy = 10,-45
+hitsound   = S5,9
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = 3
+air.velocity = 0.5,-1
+
+
+[State 211, 2]
+type = HitDef
+trigger1 = AnimElem = 18
+attr = S, NA
+animtype  = Medium
+damage    = 12
+pausetime = 7,10
+sparkno =S9011
+sparkxy = 10,-100
+hitsound   = S5,5
+ground.type = High
+ground.slidetime = 0
+ground.hittime  = 15
+ground.velocity = -2
+air.velocity = -1.5
+
+
+[State 211, 2]
+type = HitDef
+trigger1 = AnimElem = 19
+attr = S, NA
+animtype  = Hard
+damage    = 15
+guardflag = MA
+pausetime = 7,55
+sparkno =S9011
+sparkxy = 10,-50
+hitsound   = S5,5
+ground.type = Low
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -3
+air.velocity = -3
+
+
+[State 800, 1]
+type = HitDef
+Trigger1 =  AnimElem = 29
+attr = S, NA
+hitflag = MA          ;Affect only ground people who are not being hit
+priority = 1, Miss    ;Throw has low priority, must be miss or dodge type.
+sparkno = -1          ;No spark
+hitsound   = S6,3
+p1facing = ifelse (command = "holdfwd", -1, 1) ;Turn if holding forwards
+p2facing = 1          ;Force p2 to face KFM
+p1stateno = 353       ;On success, KFM changes to state 810
+p2stateno = 357       ;If hit, p2 changes to state 820 in KFM's cns
+guard.dist = 0        ;This prevents p2 from going into a guard state if close
+fall = 1              ;Force p2 into falling down
+fall.recover = 0
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 14
+trigger2 = AnimElem = 15
+x = 2.1
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 21
+x = 0
+
+
+[State 3045, 14]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 354
+ctrl = 0
+
+;-------------------------------------------------------
+;Heidern EX
+[Statedef 353]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 353
+sprpriority = 1
+juggle  = 1
+
+
+[State 810, 0];tela não mexer
+type = ScreenBound
+trigger1 = 1
+value = 1
+movecamera = 0,0
+
+[State 710, 3]
+type = EnvShake
+trigger1 = AnimElem = 3
+time = 30
+ampl = -6
+freq = 90
+phase = 90
+
+[State 3000, EX]
+type = EnvColor
+trigger1 = AnimElem = 3
+ignorehitpause = 1
+persistent = 0
+time = 2
+value = 255,255,255
+under = 1
+
+[State 350, voz];EX
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 2, 0
+
+[State 350, FX];explosão
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 5, 34
+
+
+[State 1850, blood2]
+type = Explod
+trigger1 = AnimElem = 1
+anim =9039
+pos = 68,-64
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, blood2]
+type = Explod
+trigger1 = time = 30
+anim =9039
+pos = 68,-64
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+
+[State 1850, Explosão];front
+type = Explod
+trigger1 = time = 65
+anim = 9016
+pos = 40,-95
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, Explosão2];front
+type = Explod
+trigger1 = AnimElem = 3
+anim = 9016
+pos = 65,-70
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+
+[State 1850, Explosão3];front
+type = Explod
+trigger1 = AnimElem = 3
+anim = 9045
+pos = 70,-37
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, Explosão4];front
+type = Explod
+trigger1 = AnimElem = 3
+anim = 9045
+pos = 54,-50
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, Explosão4];front
+type = Explod
+trigger1 = time = 60
+trigger2 = time = 70
+trigger3 = time = 80
+trigger4 = time = 100
+trigger5 = time = 130
+anim = 9015
+pos = 54,-20
+postype = p2
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, Explosão4];front
+type = Explod
+trigger1 = time = 85
+trigger2 = time = 105
+trigger3 = time = 120
+trigger4 = time = 130
+trigger5 = time = 149
+anim = 9017
+pos = -20,-30
+postype = p2
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 1850, Explosão4];front
+type = Explod
+trigger1 = time = 70
+trigger2 = time = 90
+trigger3 = time = 110
+anim = 9045
+pos = -40,20
+postype = p2
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 2 
+trigger2 = AnimElem = 3 
+pos = 75,-85
+
+
+[State 3045, 14]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 354
+
+;-------------------------------------------------------
+;Heidern Sair
+[Statedef 354]
+type    = S
+movetype= A
+physics = S
+velset = 0,0
+ctrl = 0
+anim = 354
+
+[State 180, 1]
+type = VarRandom
+trigger1 = 1
+v = 7
+range = 1,12
+
+[State 180, 8];SUMIR
+type = ChangeState
+trigger1 = Var(7) = [1,6]
+value = 344
+
+[State 180, 9];PULAR
+type = ChangeState
+trigger1 = Var(7) = [7,12]
+value = 345
+
+
+;-------------------------------------------------------
+;Heidern Ex p2
+[Statedef 357]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+
+[State 800, 0];tela não mexer
+type = ScreenBound
+trigger1 = 1
+value = 1
+movecamera = 0,0
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 357
+
+[State 3056,PALETA]
+type = palfx
+trigger1 = AnimElem = 3
+time = 90
+add = 210,10,-200
+mul = 200,200,200
+sinadd = 60,40,50,20
+color = 0
+invertall = 1
+
+
+[State 820, 11]
+type = LifeAdd
+trigger1 = AnimElem = 3
+value = -110
+
+[State 820, 12]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 358
+
+
+;---------------------------------------------------------------------------
+;EX p2 final
+[Statedef 358]
+type    = A
+movetype= H
+physics = N
+velset = -3,-8
+poweradd = 0
+
+[State 5050, 1]
+type = ChangeAnim2
+trigger1 = time = 0
+value = 3057
+
+
+[State 821, 1]
+type = VelAdd
+Trigger1 = time > 0
+y = .39
+
+[State 821, 4]
+type = SelfState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
+
+--------------------------------------------------
+;Heidern levando Hit 
+[Statedef 359]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+anim = 358
+velset = 0,0
+
+[State 350, voz]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 2, 6
+
+[State 506, 1]
+type = changestate
+trigger1 = hitshakeover
+value = 360
+
+;---------------------------------------------
+;Caindo
+[Statedef 360]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+anim = 359
+facep2 = 1
+velset = 0
+
+
+[State 507, 1]
+type = VelAdd;Gravity
+trigger1 = 1
+y = .5
+
+[State 507, 2]
+type = VelSet
+trigger1 = Time = 0
+x = -2
+y = -6
+
+[State 507, Hitgrnd]
+type = changestate
+trigger1 = pos y >= 0 && vel y > 0
+value = 362
+
+;--------------------------------------------
+;No chão
+[Statedef 362]
+type = L
+movetype = H
+physics = N
+ctrl = 0
+anim = 360
+velset = 0,0
+
+[State 350, FX]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 5,24
+
+[State 508, 1] 
+type = posset 
+trigger1 = Time = 0
+y = 0
+
+[State 508, 2]
+type = GameMakeAnim
+trigger1 = Time = 0
+value = 61
+pos = 0, 0
+under = SysVar(1) <= 10
+
+
+[State 508, 3]
+type = changestate
+trigger1 = animtime = 0
+value = 363
+
+;---------------------------------------------
+;Hit caido  
+[Statedef 364]
+type = L
+movetype = H
+physics = N
+ctrl = 0
+anim = 359
+velset = -3,-2.7
+
+[State 509, 1]
+type = veladd
+trigger1 = time >= 0
+y = .5
+
+[State 509, 2]
+type = changestate
+trigger1 = pos y >= 0 && vel y > 0
+value = 360
+
+;--------------------------------------------
+;Levantando
+[Statedef 363]
+type = L
+movetype = I
+physics = N
+ctrl = 0
+anim = 361
+velset = 0,0
+
+[State 510, 1] 
+type = posset 
+trigger1 = Time = 0
+y = 0
+
+[State 510, 2]
+type = GameMakeAnim
+trigger1 = Time = 0
+value = 61
+pos = 0, 0
+under = SysVar(1) <= 10
+
+[State 510, 3]
+type = changestate
+trigger1 = animtime = 0
+value = 354
+;-----------------------------------------------------
+;Heidern Intro
+[Statedef 366]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 362
+juggle  = 1
+
+
+[State 106, 3]
+type = VelMul
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 3
+trigger3 = AnimElem = 4
+trigger5 = AnimElem = 5
+x = -1.2
+y = -1.2
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 2
+trigger2 = AnimElem = 3
+trigger3 = AnimElem = 4
+trigger4 = AnimElem = 5
+x = -8.5
+y =-4.7
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 6
+x = 0
+y = 0
+
+[State 1305, done]
+type = DestroySelf
+trigger1 = AnimElem = 6
+
+
+;---------------------------------------------------------
+;Heidern STorm start
+[Statedef 367]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 378
+juggle  = 1
+
+
+[State 820, 3]
+type = PosAdd
+trigger1 = time = 0
+x = 5
+
+
+[State 800, 1]
+type = HitDef
+Trigger1 =  AnimElem = 1
+attr = S, NA
+hitflag = MA          ;Affect only ground people who are not being hit
+priority = 1, Miss    ;Throw has low priority, must be miss or dodge type.
+sparkno = -1          ;No spark
+hitsound   = S5,16
+p1facing = ifelse (command = "holdfwd", -1, 1) ;Turn if holding forwards
+p2facing = 1          ;Force p2 to face KFM
+p1stateno = 340       ;On success, KFM changes to state 810
+p2stateno = 341      ;If hit, p2 changes to state 820 in KFM's cns
+guard.dist = 0        ;This prevents p2 from going into a guard state if close
+fall = 1              ;Force p2 into falling down
+fall.recover = 0
+
+
+;--------------------------------
+; HEIDERN Storm
+;--------------------------------
+[Statedef 340]
+type    = S
+movetype= A
+physics = N
+velset = 0,0
+ctrl = 0
+anim = 351
+sprpriority = 1
+juggle  = 1
+
+[State 810, 0];tela não mexer
+type = ScreenBound
+trigger1 = 1
+value = 1
+movecamera = 0,0
+
+[State 3000, VOZ]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 2,1 
+
+[State 1040, FX];lv1
+type = PlaySnd
+trigger1 = time = 25
+value = 5, 15
+
+[State 1040, FX];storm
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 5, 20
+
+[State 1040, FX];storm end
+type = PlaySnd
+trigger1 = AnimElem = 16
+value = 5, 22
+
+
+[State 1850, LV1];front
+type = Explod
+trigger1 = Time = 25
+anim = 9037
+pos = 42,-97
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+
+[State 3000, FX]
+type = EnvColor
+trigger1 = Time = 25
+ignorehitpause = 1
+persistent = 0
+time = 1
+value = 255,255,255
+under = 1
+
+[State 3000, STORM]
+type = EnvColor
+trigger1 = AnimElem = 6
+ignorehitpause = 1
+persistent = 0
+time = 1
+value = 255,255,255
+under = 1
+
+[State 3000, STORM]
+type = EnvColor
+trigger1 = AnimElem = 12
+ignorehitpause = 1
+persistent = 0
+time = 1
+value = 255,255,255
+under = 1
+
+[State 3000, STORM]
+type = EnvColor
+trigger1 = AnimElem = 16
+ignorehitpause = 1
+persistent = 0
+time = 1
+value = 255,255,255
+under = 1
+
+
+[State 1850, TROWN];front
+type = Explod
+trigger1 = AnimElem = 1
+anim = 9040
+pos = 42,-97
+postype = p1
+sprpriority = 5
+supermove = 1
+ontop = 1
+bindtime = 1
+
+[State 1850, ELETRIC]
+type = Explod
+trigger1 = AnimElem = 4
+removetime = 65
+anim = 9041
+pos = 0,0
+postype = p1
+sprpriority = -1
+bindtime = 1
+
+[State 1850, blood]
+type = Explod
+trigger1 = AnimElem = 16
+removetime = -2
+anim = 9039
+pos = 35,-51
+postype = p1
+sprpriority = 5
+bindtime = 1
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 1 
+pos = 40,0
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 2 
+pos = 48,-3
+
+[State 810, começo]
+type = TargetBind
+trigger1 = AnimElem = 3 
+pos = 48,-3
+
+[State 3045, 14]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 354
+
+;--------------------------------
+; HEIDERN STORM p2
+;--------------------------------
+[Statedef 341]
+type    = S
+movetype= H
+physics = N
+velset = 0,0
+sprpriority = -1
+
+
+[State 800, 0];tela não mexer
+type = ScreenBound
+trigger1 = 1
+value = 1
+movecamera = 0,0
+
+[State 820, 1]
+type = ChangeAnim2
+Trigger1 = Time = 0
+value = 379
+
+
+[State 820, 11]
+type = LifeAdd
+trigger1 = AnimElem = 3
+value = -178
+
+
+;[State 350, 12];EX
+;type = PlaySnd
+;trigger1 = AnimElem = 6
+;value = 8,15
+
+
+[State 820, 12]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 342
+
+;----------------------------
+;segura p2 final
+[Statedef 342]
+type    = A
+movetype= H
+physics = N
+velset = -3,-9.6
+poweradd = 0
+ctrl = 0
+
+[State 5050, 1]
+type = ChangeAnim2
+trigger1 = time = 0
+value = 3057
+
+[State 821, 1]
+type = VelAdd
+Trigger1 = time > 0
+y = .39
+
+[State 821, 4]
+type = SelfState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
+
+;-------------------------------------------------------
+;Heidern Sair sumir
+[Statedef 344]
+type    = S
+movetype= A
+physics = S
+velset = 0,0
+ctrl = 0
+anim = 354
+sprpriority = -1
+
+[State 350, voz]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 2, 2
+
+
+[State 1305, done]
+type = DestroySelf
+trigger1 = AnimElem = 8
+
+;-------------------------------------------------------
+;Heidern Sair pular
+[Statedef 345]
+type    = S
+movetype= A
+physics = S
+velset = 0,0
+ctrl = 0
+anim = 377
+sprpriority = -1
+
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 4
+trigger3 = AnimElem = 5
+trigger4 = AnimElem = 5
+trigger5 = AnimElem = 7
+trigger6 = AnimElem = 8
+trigger7 = AnimElem = 9
+trigger8 = AnimElem = 10
+trigger9 = AnimElem = 11
+trigger10 = AnimElem = 12
+trigger11 = AnimElem = 13
+x = 10.2
+y =-8.3
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 14
+x = 0
+y = 0
+
+[State 350, voz]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 2,5
+
+
+[State 7602, 1]
+type = VelSet
+trigger1 = AnimElem = 12
+x = 0
+y = 0
+
+
+[State 1305, done]
+type = DestroySelf
+trigger1 = AnimElem = 12

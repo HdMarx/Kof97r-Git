@@ -1,0 +1,46 @@
+;----------------------------
+;http://119way.blog.163.com/
+;----------------------------
+;Special thanks to...
+;1. Oscar12345,大部分图片制作
+;2. Poo,人物声音
+;3. Jin,声效&部分特效图
+[Info]
+Name="Shingo After School"
+DisplayName="Shingo-AS"
+versiondate=03,20,2010
+;mugenversion=04,14,2002
+Author="119way"
+Pal.Defaults=1,2,3,4
+mugenversion = 1.0
+localcoord   = 320,240
+;----------------------------
+;http://119way.blog.163.com/
+;----------------------------
+[Files]
+cmd=ShingoAS2.cmd
+cns=ShingoAS2.cns
+St=ShingoAS2.cns
+st1=ShingoAS2S.cns
+st2=ShingoAS2H.cns
+st3=kyo.cns
+StCommon=common1.cns
+Sprite=ShingoAS2.sff
+Anim=ShingoAS2.air
+Sound=ShingoAS2.snd
+pal1=Paletas/shingo1.act
+pal2=Paletas/shingo2.act
+pal3=Paletas/shingo3.act
+pal4=Paletas/shingo_orochi.act
+pal5=Paletas/shingo5.act
+pal6=Paletas/shingo6.act
+pal7=Paletas/shingo4.act
+;----------------------------
+;http://119way.blog.163.com/
+;----------------------------
+[Arcade]
+intro.storyboard=
+ending.storyboard=
+;----------------------------
+;http://119way.blog.163.com/
+;----------------------------

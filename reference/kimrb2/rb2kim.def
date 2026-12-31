@@ -1,0 +1,27 @@
+[Info]
+name="Kim Kaphwanrb2"
+displayname="Kim Kaphwan"
+versiondate=2009/11/18
+mugenversion=04,14,2001
+author="tora"
+pal.defaults=1,2,3,4,5
+[Files]
+sprite=rb2kim.sff
+sound=rb2kim.snd
+anim=rb2kim.air
+cmd=rb2kim.cmd
+cns=rb2kim.cns
+st=rb2kim.cns
+stcommon=common1.cns
+pal1=rb2kim1.act
+pal2=rb2kim2.act
+pal3=rb2kim3.act
+pal4=rb2kim4.act
+pal5=rb2kim5.act
+st1=rb2kim2.cns
+st2=rb2kimS.cns
+st3=rb2kimH.cns
+[Arcade]
+;intro.storyboard=
+ending.storyboard=ED.def
+intro.storyboard=

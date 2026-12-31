@@ -1,0 +1,164 @@
+;---------------------------------------------------------------------------
+; Stand
+[Statedef 0]
+type = S
+physics = N
+sprpriority = 0
+velset = 0,0
+;movetype = A
+
+[State 800, VarSet]
+type = VarSet
+trigger1 = !time
+var(4) = 0
+;----------------------------------------
+;Scramble
+[State 0, CtrlSet]
+type = CtrlSet
+trigger1 = AILevel
+trigger1 = var(42) = 1
+value = 0
+;----------------------------------------
+
+[State 0, 1]
+type = HitBy
+trigger1 = 1
+value = SCA,AA,AT,AP
+
+[State -3,STOP]
+type = StopSnd
+trigger1 = prevstateno = [191,194]
+trigger1 = roundstate = 2
+channel = 0
+
+[State -3,STOP]
+type = StopSnd
+trigger1 = prevstateno = [191,194]
+trigger1 = roundstate = 2
+channel = 1
+
+[State 0, 4] ;Are you dead?
+type = ChangeState
+trigger1 = roundstate < 3
+trigger1 = var(42) = 2
+trigger1 = prevstateno = 8001
+value = 8001
+[State 0, 4] ;Are you dead?
+type = ChangeState
+trigger1 = !alive
+value = 5050
+
+;================================================================================
+; Scramble Overrides
+;================================================================================
+;----------------------------------------
+;Turning
+[State 1300, ChangeAnim]
+type = ChangeAnim
+triggerall = AILevel
+triggerall = var(42) = 1
+trigger1 = anim != 5
+trigger1 = P2Dist X < 0 
+value = 5
+[State 1300, Turn]
+type = Turn
+triggerall = AILevel
+triggerall = var(42) = 1
+trigger1 = anim = 5
+trigger1 = animelem = 1
+;----------------------------------------
+;Jumping
+[State 0, 4] ;Are you dead?
+type = ChangeState
+trigger1 = AILevel && var(42) = 1
+trigger1 = partner,command = "holdup";(helper(10371),sysvar(1))&16
+value = 40
+;----------------------------------------
+;Walking
+[State 0, 4] ;Are you dead?
+type = ChangeState
+triggerall = AILevel && var(42) = 1
+trigger1 = (helper(10371),sysvar(1))&2
+trigger2 = (helper(10371),sysvar(1))&4
+value = 22
+;----------------------------------------
+;Crouching
+[State 0, 4] ;Are you dead?
+type = ChangeState
+trigger1 = AILevel && var(42) = 1
+trigger1 = partner,command = "holddown";(helper(10371),sysvar(1))&8
+value = 10
+
+[State -2, Change if Intro is Skipped]
+type = ChangeState
+triggerall = teammode = simul
+triggerall = var(42) = 2
+trigger1 = roundstate < 3
+value = 8001
+
+[State 0, 1]
+type = ChangeAnim
+trigger1 = var(42)
+trigger1 = roundstate = 3
+trigger1 = prevstateno = 8001
+value = 1
+
+[State 0, 1]
+type = ChangeAnim
+trigger1 = Anim != 0+cond(var(10),var(10)+1,0) && Anim != 5 && Anim != 1 
+trigger2 = Anim = 5 && AnimTime = 0 ;Turn anim over
+value = 0+cond(var(10),var(10)+1,0)
+
+[State 8001, PosSet]
+type = PosSet
+trigger1 = var(42)
+trigger1 = roundstate = 3
+trigger1 = prevstateno = 8001
+x = (Screenpos X)-48
+y = 0
+
+[State 195, Go to winpose, moron. This better not work] ;IT DID
+type = CtrlSet
+trigger1 = prevstateno = 8001
+trigger2 = roundstate = 3
+value = 1
+
+[State 181, ScreenBound] ;Might Remove 
+type = ScreenBound
+trigger1 = var(42)
+trigger1 = roundstate = 3
+trigger1 = prevstateno = 8001
+value = 0
+movecamera = 0,0
+
+;Partner switch
+[Statedef 8101]
+type = S
+ctrl = 0
+velset = 0,0
+movetype = I
+physics = S
+sprpriority = 2
+
+[State 191, 1]
+type = ChangeAnim
+trigger1 = !time
+value = 8100
+
+[State 200, Punch Attempt Sound]
+type = Playsnd
+trigger1 = !var(10)
+trigger1 = animelem = 2
+value = 1300,0
+channel = 0
+[State 200, Punch Attempt Sound]
+type = Playsnd
+trigger1 = var(10)
+trigger1 = animelem = 2
+value = 195,0
+channel = 0
+
+[State 195, 2]
+type = Changestate
+trigger1 = AnimTime = 0
+value = 8102

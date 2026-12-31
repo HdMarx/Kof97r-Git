@@ -1,0 +1,44 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name ="Shingo"
+displayname ="Shingo"
+versiondate =03,09,2010
+mugenversion =1.0
+author ="Juanxoc"
+pal.defaults =1
+
+[Files]
+sprite =Archivos\Kyo.sff
+anim =Archivos\Kyo.air
+sound =Archivos\Kyo.snd
+cmd =Archivos\Kyo.cmd
+cns =Constantes\Kyo.cns
+stcommon =common1.cns
+st =Constantes\Kyo.cns
+pal1=Paletas\Shingo01.act
+pal2=Paletas\Shingo02.act
+pal3=Paletas\Shingo03.act
+pal4=Paletas\Shingo04.act
+pal5=Paletas\Shingo05.act
+pal6=Paletas\Shingo06.act
+st1=Constantes\Kyo-N.cns
+st2=Constantes\Kyo-Super.cns
+st3=Constantes\Kyo-2-3.cns
+st4=Constantes\Kyo-5000.cns
+st5=Constantes/slide.cns
+
+[Palette Keymap]
+x = 1 ;Press button X to select palette 1, etc.
+y = 2
+b = 3
+a = 4
+z = 5
+c = 6
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard = 

@@ -1,0 +1,5650 @@
+;==============================================================================:
+; REJY2505 AUTHOR CLOSED SOURCE  -  /www.mugenimperiolatino.com/  - KOF 2002 UM
+;==============================================================================:
+;==============================================================================:
+;                                 MAX-ON
+;==============================================================================:
+
+[Statedef 772002]
+type = A
+ctrl = 0
+anim = 1000099
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[state 0, CAMBIO DE ESTADO]
+type = changestate
+triggerall = ROOT,movetype != H
+trigger1   = ROOT,var(20) = 900
+value      = 782002
+IGNOREHITPAUSE = 1
+
+[Statedef 782002]
+type = A
+ctrl = 0
+anim = 1000099
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 899
+
+[state 0,BARRA DE FONDO]
+type = Explod
+triggerall = RoundState <= 2
+triggerALL = Facing = 1
+trigger1 = numexplod(772002) = 0
+anim = 772002
+id = 772002
+postype = BACK
+bindtime = -1
+pos = 56,221
+sprpriority = 995
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 0,BARRA DE FONDO]
+type = Explod
+triggerall = RoundState <= 2
+triggerALL = Facing = -1
+trigger1 = numexplod(772002) = 0
+anim = 782002
+id = 772002
+postype = BACK
+bindtime = -1
+pos = 56,221
+sprpriority = 995
+removetime = -1
+ownpal = 1
+facing = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 1,BARRA VERDE]
+type = Explod
+triggerALL = RoundState <= 2
+triggerALL = Facing = 1
+trigger1 = numexplod(792002) = 0
+anim = 792002
+id = 792002
+postype = LEFT
+bindtime = -1
+pos = 56,221
+sprpriority = 999
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 1,BARRA VERDE]
+type = Explod
+triggerALL = RoundState <= 2
+triggerALL = Facing = -1
+trigger1 = numexplod(792002) = 0
+anim = 792002
+id = 792002
+postype = RIGTH
+bindtime = -1
+pos = -56,221
+sprpriority = 999
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = 1
+ID = 792002
+scale = root,var(20) * 0.001112,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = removeexplod
+trigger1 = RoundState > 2
+ID = 792002
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = removeexplod
+trigger1 = root,var(20) = 0
+ID = 772002
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = removeexplod
+trigger1 = root,var(20) = 0
+ID = 792002
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 0
+ID = 772002
+scale = 1,0.0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 2
+ID = 772002
+scale = 1,0.2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 4
+ID = 772002
+scale = 1,0.4
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 6
+ID = 772002
+scale = 1,0.6
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 8
+ID = 772002
+scale = 1,0.8
+IGNOREHITPAUSE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 10
+ID = 772002
+scale = 1,0.8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 12
+ID = 772002
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 20
+ID = 772002
+scale = 1,0.8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 22
+ID = 772002
+scale = 1,0.6
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 24
+ID = 772002
+scale = 1,0.4
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 26
+ID = 772002
+scale = 1,0.2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 28
+ID = 772002
+scale = 1,0.0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 30
+ID = 772002
+scale = 1,0.2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 32
+ID = 772002
+scale = 1,0.4
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 34
+ID = 772002
+scale = 1,0.6
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 36
+ID = 772002
+scale = 1,0.8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 38
+ID = 772002
+scale = 1,0.8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = ModifyExplod
+trigger1 = time = 40
+ID = 772002
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 2, MODIFICACION]
+type = removeexplod
+trigger1 = RoundState > 2
+ID = 772002
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state 3, CAMBIO DE ESTADO]
+type = changestate
+trigger1 = root,var(20) = 0
+value = 772002
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+;======================================================
+;      FONDO UM  BY VANS  -  EDICION REJY2505
+;======================================================
+[Statedef 40001]
+anim = 9999
+
+[STATE 1,JESUS/HENRY25]
+type = AssertSpecial
+trigger1 = 1
+flag = noBG
+flag2 = noFG
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15600)
+trigger1 = !time
+anim = 15600
+ID = 15600
+pos = 0,0
+postype = left
+removetime = -1
+pausemovetime = -1
+supermovetime = -1
+scale = 1,1
+sprpriority = -50
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+bindtime = -1
+persistent = 0
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15610)
+trigger1 = !time
+anim = 15601
+ID = 15610
+pos = 0,0
+postype = left
+removetime = -1
+pausemovetime = -1
+supermovetime = -1
+scale = 1,1
+sprpriority = -50
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+persistent = 0
+bindtime = -1
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15620)
+trigger1 = !time
+anim = 15602
+ID = 15620
+pos = 0,0
+postype = left
+removetime = -1
+pausemovetime = -1
+supermovetime = -1
+scale = 1,1
+sprpriority = -50
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+persistent = 0
+bindtime = -1
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15630)
+trigger1 = !time
+anim = 15603
+ID = 15630
+pos = 0,0
+postype = left
+removetime = -1
+pausemovetime = -1
+supermovetime = -1
+scale = 1,1
+sprpriority = -50
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+persistent = 0
+bindtime = -1
+
+
+[State 40001, Glass Break]
+type = ChangeState
+trigger1 = root, stateno != [3000,3500]
+value = 40002
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[Statedef 40002]
+anim = 9999
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15600
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15601
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15610
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15611
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15620
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15621
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15630
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = RemoveExplod
+trigger1 = !time
+id = 15631
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = PlaySnd
+trigger1 = !time
+value = S8518,0
+volume = 255
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15640)
+trigger1 = !time
+anim = 15604
+ID = 15640
+pos = 0,0
+postype = left
+pausemovetime = -1
+supermovetime = -1
+removetime = -2
+scale = 1,1
+sprpriority = -50
+ownpal = 1
+bindtime = -1
+ignorehitpause = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = DestroySelf
+trigger1 = time = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[Statedef 40003]
+anim = 9999
+
+[STATE 1,JESUS/HENRY25]
+type = VarSet
+triggerall = enemy, numhelper(40003)
+triggerall = !enemy, numhelper(40004)
+trigger1 = enemy, authorname = "REJY2505"
+var(0) = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = VarSet
+triggerall = teamside = 2
+triggerall = enemy, numhelper(40004)
+triggerall = enemy, numhelper(40003)
+triggerall = !enemy, numhelper(40004)
+trigger1 = enemy, authorname = "REJY2505"
+var(0) = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15650)
+triggerall = teamside = 1
+trigger1 = !time
+anim = 15605
+ID = 15650
+pos = 0,abs((240*var(0))-81)
+postype = left
+pausemovetime = -1
+supermovetime = -1
+removetime = -2
+bindtime = -1
+scale = 1,1
+sprpriority = -46
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15651)
+triggerall = teamside = 2
+trigger1 = !time
+anim = 15606
+ID = 15651
+pos = 0,abs((240*var(0))-81)
+postype = right
+pausemovetime = -1
+supermovetime = -1
+removetime = -2
+bindtime = -1
+scale = 1,1
+facing = -1
+sprpriority = -46
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15660)
+triggerall = teamside = 1
+trigger1 = !time
+anim = 15607
+ID = 15660
+pos = 0,abs((240*var(0))-81)
+postype = left
+pausemovetime = -1
+supermovetime = -1
+removetime = -2
+bindtime = -1
+scale = 1,1
+sprpriority = -45
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = Explod
+triggerall = !numexplod(15661)
+triggerall = teamside = 2
+trigger1 = !time
+anim = 15607
+ID = 15661
+pos = 0,abs((240*var(0))-81)
+postype = right
+pausemovetime = -1
+supermovetime = -1
+removetime = -2
+bindtime = -1
+scale = 1,1
+facing = -1
+sprpriority = -45
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 2
+ID = 15650
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 4
+ID = 15650
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 6
+ID = 15650
+scale = 1,0.77
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 8
+ID = 15650
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 56
+ID = 15650
+scale = 1,0.77
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 57
+ID = 15650
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 58
+ID = 15650
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 59
+ID = 15650
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 2
+ID = 15651
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 4
+ID = 15651
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 6
+ID = 15651
+scale = 1,0.77
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 8
+ID = 15651
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 56
+ID = 15651
+scale = 1,0.77
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 57
+ID = 15651
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 58
+ID = 15651
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 59
+ID = 15651
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 2
+ID = 15660
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 4
+ID = 15660
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 6
+ID = 15660
+scale = 1,0.77
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 8
+ID = 15660
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 56
+ID = 15660
+scale = 1,0.77
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 57
+ID = 15660
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 58
+ID = 15660
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 59
+ID = 15660
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 2
+ID = 15661
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 4
+ID = 15661
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 6
+ID = 15661
+scale = 1,0.77
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 8
+ID = 15661
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 56
+ID = 15661
+scale = 1,0.77
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 57
+ID = 15661
+scale = 1,0.54
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 58
+ID = 15661
+scale = 1,0.3
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = time = 59
+ID = 15661
+scale = 1,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = DestroySelf
+trigger1 = time = 60
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[Statedef 40004]
+anim = 9999
+
+[STATE 1,JESUS/HENRY25]
+type = DestroySelf
+trigger1 = time = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[Statedef 555555]
+type = S
+ctrl = 0
+anim = 800099
+velset = 0,0
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(79705) = 0
+anim = 7970
+id = 79705
+postype = back
+bindtime = -1
+pos = 145,13
+sprpriority = 99
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(79705) = 0
+anim = 7970
+id = 79705
+postype = back
+bindtime = -1
+pos = 146,13
+sprpriority = 99
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 79705
+scale = root,LIFE * 0.001112,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+ID = 79705
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+;==============================================================================:
+;                           BARRA DE VIDA
+;==============================================================================:
+
+[Statedef 7900]
+type = A
+ctrl = 0
+anim = 800099
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7803) = 0
+anim = 7803
+id = 7803
+postype = back
+bindtime = -1
+pos = 146,14
+sprpriority = 82
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[STATE 1,JESUS/HENRY25]
+type = ModifyExplod
+trigger1 = parent, time = 10
+ID = 7803
+scale = root, LIFE * 0.001112,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a] ; AMARILLO
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7950) = 0
+anim = 7950
+id = 7950
+postype = back
+bindtime = -1
+pos = 145,14
+sprpriority = 83
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a] ; AMARILLO
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7950) = 0
+anim = 7950
+id = 7950
+postype = back
+bindtime = -1
+pos = 146,14
+sprpriority = 83
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a] ; NARANJA
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7955) = 0
+anim = 7955
+id = 7955
+postype = back
+bindtime = -1
+pos = 145,14
+sprpriority = 85
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]  ; NARANJA
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7955) = 0
+anim = 7955
+id = 7955
+postype = back
+bindtime = -1
+pos = 146,14
+sprpriority = 85
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = ROOT, LIFE = [0,300]
+trigger2 = root, numhelper(36002008) = 1
+id = 7950
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = ROOT, LIFE = [301,9999]
+trigger2 = root, numhelper(36002008) = 1
+id = 7955
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7960) = 0
+anim = 7960
+id = 7960
+postype = back
+bindtime = -1
+pos = -25,4
+SCALE = 0.5,0.5
+sprpriority = 81
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7900) = 0
+anim = 7900
+id = 7900
+postype = back
+bindtime = -1
+pos = 18,12
+sprpriority = 79
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7901) = 0
+anim = 7901
+id = 7901
+postype = back
+bindtime = -1
+pos = 18,12
+sprpriority = 79
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7902) = 0
+anim = 7902
+id = 7902
+scale=0.55,0.6
+postype = back
+bindtime = -1
+pos = 5,5
+sprpriority = 80
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7803) = 0
+anim = 7803
+id = 7803
+postype = back
+bindtime = -1
+pos = 145,14
+sprpriority = 82
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7900) = 0
+anim = 7900
+id = 7900
+postype = back
+bindtime = -1
+pos = 19,12
+sprpriority = 79
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7901) = 0
+anim = 7901
+id = 7901
+postype = back
+bindtime = -1
+pos = 19,12
+sprpriority = 79
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall  = RoundState <= 2
+trigger1    =   Facing = -1
+trigger1 = numexplod(7902) = 0
+anim = 7902
+id = 7902
+scale=0.57,0.6
+postype = back
+bindtime = -1
+pos =5,5
+sprpriority = 80
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7961) = 0
+anim = 7961
+id = 7961
+postype = back
+bindtime = -1
+pos = -25,4
+SCALE = 0.5,0.5
+sprpriority = 81
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 7950
+scale = root, LIFE * 0.001112,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 7955
+scale = root,LIFE * 0.001112,1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7990) = 0
+anim = 7990
+id = 7990
+scale=0.5,0.5
+postype = back
+bindtime = -1
+pos = 45,26
+sprpriority = 105
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+trigger1 = Facing = 1
+trigger1 = numexplod(9090) = 0
+anim = 9090
+id = 9090
+postype = back
+bindtime = -1
+pos = 18,12
+sprpriority = 150
+removetime = -1
+ownpal = 1
+trans = addalpha
+alpha = 250,130
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(9050) = 0
+anim = 9050
+id = 9050
+postype = back
+bindtime = -1
+pos = 18,12
+sprpriority = 9999
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7990) = 0
+anim = 7990
+id = 7990
+scale=0.5,0.5
+postype = back
+bindtime = -1
+pos = 59,26
+sprpriority = 105
+removetime = -1
+ownpal = 1
+FACING = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+trigger1 = Facing = -1
+trigger1 = numexplod(9090) = 0
+anim = 9090
+id = 9090
+postype = back
+bindtime = -1
+pos = 19,12
+sprpriority = 150
+removetime = -1
+ownpal = 1
+trans = addalpha
+alpha = 250,130
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+trigger1 = ROOT, NUMHELPER(36002000)=0
+trigger1 = Facing = -1
+trigger1 = numexplod(9090) = 0
+anim = 9090
+id = 9090
+postype = back
+bindtime = -1
+pos = 19,12
+sprpriority = 150
+removetime = -1
+ONTOP = 1
+ownpal = 1
+trans = addalpha
+alpha = 250,130
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(9050) = 0
+anim = 9050
+id = 9050
+postype = back
+bindtime = -1
+pos = 19,12
+sprpriority = 9999
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 9090
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 9050
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7900
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7901
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7902
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7803
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7960
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7961
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7750
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7955
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7970
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7751
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7990
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7950
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 9090
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+;==============================================================================:
+;                               BARRA DE PODER
+;==============================================================================:
+
+[Statedef 7500]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[state a]
+type = null
+trigger1 = 1
+trans = addalpha
+alpha = 256, 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+IGNOREHITPAUSE = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7501) = 0
+anim = 7501
+id = 7501
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7501) = 0
+anim = 7501
+id = 7501
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+facing = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = numexplod(7502) = 0
+anim = 7502
+id = 7502
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+trans = addalpha
+alpha = 250,130
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = numexplod(7502) = 0
+anim = 7502
+id = 7502
+postype = back
+bindtime = -1
+pos = 36,230
+sprpriority = 98
+removetime = -1
+ownpal = 1
+facing = 1
+trans = addalpha
+alpha = 250,130
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State -2, REJY2505]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7501
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State -2, REJY2505]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7502
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 0
+trigger1 = power < 1000
+trigger1 = numexplod(7510) = 0
+anim = 7510
+id = 7510
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 99
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 0
+trigger1 = power < 1000
+trigger1 = numexplod(7510) = 0
+anim = 7510
+id = 7510
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 99
+facing = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 1000
+trigger1 = power < 2000
+trigger1 = numexplod(7511) = 0
+anim = 7511
+id = 7511
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 99
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 1000
+trigger1 = power < 2000
+trigger1 = numexplod(7511) = 0
+anim = 7511
+id = 7511
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 99
+facing = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 2000
+trigger1 = power < 3000
+trigger1 = numexplod(7512) = 0
+anim = 7512
+id = 7512
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 99
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 2000
+trigger1 = power < 3000
+trigger1 = numexplod(7512) = 0
+anim = 7512
+id = 7512
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 99
+facing = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 3000
+trigger1 = power < 4000
+trigger1 = numexplod(7513) = 0
+anim = 7513
+id = 7513
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 99
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 3000
+trigger1 = power < 4000
+trigger1 = numexplod(7513) = 0
+anim = 7513
+id = 7513
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 99
+facing = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 4000
+trigger1 = power < 5000
+trigger1 = numexplod(7514) = 0
+anim = 7514
+id = 7514
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 99
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 4000
+trigger1 = power < 5000
+trigger1 = numexplod(7514) = 0
+anim = 7514
+id = 7514
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 99
+facing = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 5000
+trigger1 = power < 6000
+trigger1 = numexplod(7515) = 0
+anim = 7515
+id = 7515
+postype = back
+bindtime = -1
+pos = 17,230
+sprpriority = 99
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 5000
+trigger1 = power < 6000
+trigger1 = numexplod(7515) = 0
+anim = 7515
+id = 7515
+postype = back
+bindtime = -1
+pos = 16,230
+sprpriority = 99
+facing = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 1000
+trigger3 = root, numhelper(36002008) = 1
+id = 7510
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 2000
+trigger3 = power < 1000
+trigger4 = root, numhelper(36002008) = 1
+id = 7511
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 3000
+trigger3 = power < 2000
+trigger4 = root, numhelper(36002008) = 1
+id = 7512
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 4000
+trigger3 = power < 3000
+trigger4 = root, numhelper(36002008) = 1
+id = 7513
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 5000
+trigger3 = power < 4000
+trigger4 = root, numhelper(36002008) = 1
+id = 7514
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = power >= 6000
+trigger3 = power < 5000
+trigger4 = root, numhelper(36002008) = 1
+id = 7515
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power < 5000
+anim = 7520+floor(power*0.001)
+id = 7520
+postype = left
+bindtime = -1
+pos = 36,230
+sprpriority = 99
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power < 5000
+anim = 7520+ floor(power*0.001)
+id = 7520
+postype = right
+bindtime = -1
+pos = -36,230
+sprpriority = 99
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7520
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+trigger1 = power >= 5000
+trigger1 = numexplod(7525) = 0
+anim = 7525
+id = 7525
+postype = left
+bindtime = -1
+pos = 36,230
+sprpriority = 99
+removetime = -1
+ownpal = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+trigger1 = power >= 5000
+trigger1 = numexplod(7525) = 0
+anim = 7526
+id = 7525
+postype = right
+bindtime = -1
+pos = -36,230
+sprpriority = 99
+removetime = -1
+ownpal = 1
+facing = -1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 7520
+scale = power * 0.001 - floor(power*0.001),1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = power < 5000
+trigger2 = root, numhelper(36002008) = 1
+id = 7525
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 7525
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+id = 7501
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+id = 7502
+
+;==============================================================================:
+;                                  FIGTH
+;==============================================================================:
+[Statedef 36002000]
+type = S
+ctrl = 0
+anim = 9999
+velset = 0,0
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = invisible
+
+[state a]
+type = AssertSpecial
+trigger1 = time = [0,145]
+flag = nobardisplay
+
+
+[state -2,a]; ROUND
+type = Explod
+triggerall = ROUNDNO <= 5
+triggerALL = facing = 1
+trigger1 = time = 20
+anim = 322002
+ID = 5556
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 97,95
+sprpriority = 81
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+[state -2,a]
+type = Explod
+triggerall = ROUNDNO >= 6
+triggerALL = facing = 1
+trigger1 = time = 20
+anim = 3220026
+ID = 5556
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 36,95
+sprpriority = 81
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+
+[State 191, voz]
+type = PlaySnd
+triggerall = ROUNDNO >= 6
+triggerALL = facing = 1
+trigger1 = time = 20
+value = S8508,0
+
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 70
+SCALE = 0.5,0.4
+ID = 5556
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 72
+SCALE = 0.5,0.3
+ID = 5556
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 74
+SCALE = 0.5,0.2
+ID = 5556
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 76
+SCALE = 0.5,0.1
+ID = 5556
+
+
+;XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+[state -2,a]
+type = Explod
+triggerall = ROUNDNO = 1
+triggerALL = facing = 1
+trigger1 = time = 20
+anim = 3220021
+ID = 5555
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 150,115
+sprpriority = 81
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+
+[State 191, voz]
+type = PlaySnd
+triggerall = ROUNDNO = 1
+triggerALL = facing = 1
+trigger1 = time = 20
+value = S8516,0
+
+;ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+
+[state -2,a]
+type = Explod
+triggerall = ROUNDNO = 2
+triggerALL = facing = 1
+trigger1 = time = 20
+anim = 3220022
+ID = 5555
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 140,115
+sprpriority = 81
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+
+[State 191, voz]
+type = PlaySnd
+triggerall = ROUNDNO = 2
+triggerALL = facing = 1
+trigger1 = time = 20
+value = S8515,0
+
+;ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+
+[state -2,a]
+type = Explod
+triggerall = ROUNDNO = 3
+triggerALL = facing = 1
+trigger1 = time = 20
+anim = 3220023
+ID = 5555
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 140,115
+sprpriority = 81
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+
+[State 191, voz]
+type = PlaySnd
+triggerall = ROUNDNO = 3
+triggerALL = facing = 1
+trigger1 = time = 20
+value = S8514,0
+
+;ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+
+[state -2,a]
+type = Explod
+triggerall = ROUNDNO = 4
+triggerALL = facing = 1
+trigger1 = time = 20
+anim = 3220024
+ID = 5555
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 140,115
+sprpriority = 81
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+
+[State 191, voz]
+type = PlaySnd
+triggerall = ROUNDNO = 4
+triggerALL = facing = 1
+trigger1 = time = 20
+value = S8513,0
+
+;ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+
+[state -2,a]
+type = Explod
+triggerall = ROUNDNO = 5
+triggerALL = facing = 1
+trigger1 = time = 20
+anim = 3220025
+ID = 5555
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 140,115
+sprpriority = 81
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+
+[State 191, voz]
+type = PlaySnd
+triggerall = ROUNDNO = 5
+triggerALL = facing = 1
+trigger1 = time = 20
+value = S8512,0
+
+;ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+;==============================================================================:
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 70
+SCALE = 0.5,0.4
+ID = 5555
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 72
+SCALE = 0.5,0.3
+ID = 5555
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 74
+SCALE = 0.5,0.2
+ID = 5555
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 76
+SCALE = 0.5,0.1
+ID = 5555
+
+;XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+[state -2,a]
+type = Explod
+triggerALL = facing = 1
+trigger1 = time = 40
+anim = 322003
+postype = back
+bindtime = -1
+SCALE = 0.5,0.5
+pos = 33,100
+sprpriority = 999
+SUPERMOVE = 1
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+[state -2,a]
+type = Explod
+triggerALL = facing = 1
+trigger1 = time = 158
+anim = 322004
+postype = back
+bindtime = -1
+SCALE = 1,1
+pos = 33,100
+sprpriority = 9999
+SUPERMOVE = 1
+ownpal = 1
+ontop = 1
+IGNOREHITPAUSE = 1
+
+[state -2,a]
+type = Explod
+triggerALL = facing = 1
+trigger1 = time = 122
+anim = 76002002
+id = 76002002
+anim = 7602
+sprpriority = 999
+postype = p1
+bindtime = 1
+ontop = 1
+scale = 9999,9999
+pos = -1000,-1000
+supermovetime = 9999999999999
+pausemovetime = 999999999999
+ownpal = 1
+
+[State 191, voz]
+type = PlaySnd
+triggerALL = facing = 1
+trigger1 = time = 100
+value = S8517,0
+
+[state a]
+type = DESTROYSELF
+trigger1 = TIME = 185
+
+;==============================================================================:
+;                        EVITAR QUE SAQUEN EL INTRO
+;==============================================================================:
+
+[Statedef 36002008]
+anim = 9999
+
+[state a]
+type = DESTROYSELF
+trigger1 = TIME > 134
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+;==============================================================================:
+;                        EVITAR QUE SAQUEN EL EINNER FINAL
+;==============================================================================:
+
+[Statedef 35002003]
+type = S
+ctrl = 0
+anim = 80009955
+velset = 0,0
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+flag2 = invisible
+
+[State -2, REJY2505]
+type = Helper
+triggerALL = ROOT, VAR(59) = 0
+triggerALL = !numHELPER(8500)
+trigger1 = TIME = 320
+ID = 8500
+stateno = 8500
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerALL = ROOT, VAR(59) = 1
+triggerALL = !numHELPER(8500)
+trigger1 = TIME = 320
+ID = 8500
+stateno = 85007171
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+;==============================================================================:
+;                                PUNTAJE
+;==============================================================================:
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE = [999,9999]
+ID = 8560
+stateno = 8560
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [999,9999]
+trigger1 = ROOT, LIFE = [901,998]
+ID = 8561
+stateno = 8561
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [901,9999]
+trigger1 = ROOT, LIFE = [801,900]
+ID = 8562
+stateno = 8562
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [851,9999]
+trigger1 = ROOT, LIFE = [701,800]
+ID = 8563
+stateno = 8563
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [701,9999]
+trigger1 = ROOT, LIFE = [601,700]
+ID = 8564
+stateno = 8564
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [601,9999]
+trigger1 = ROOT, LIFE = [501,600]
+ID = 8565
+stateno = 8565
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [501,9999]
+trigger1 = ROOT, LIFE = [401,500]
+ID = 8566
+stateno = 8566
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [401,9999]
+trigger1 = ROOT, LIFE = [301,400]
+ID = 8567
+stateno = 8567
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [301,9999]
+trigger1 = ROOT, LIFE = [201,300]
+ID = 8568
+stateno = 8568
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [201,9999]
+trigger1 = ROOT, LIFE = [101,200]
+ID = 8569
+stateno = 8569
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TIME = 320
+triggerall = !NumHelper(8560)
+triggerALL = ROOT, VAR(59) = 0
+trigger1 = ROOT, LIFE != [101,9999]
+trigger1 = ROOT, LIFE = [0,100]
+ID = 8570
+stateno = 8570
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+
+;==============================================================================:
+;                        EVITAR QUE SAQUEN EL TIME OVER
+;==============================================================================:
+
+[Statedef 35002001]
+type = S
+ctrl = 0
+anim = 0
+velset = 0,0
+
+[State -2, REJY2505]
+type = Helper
+Triggerall = TeamMode = turns || TeamMode = single
+triggerall = !winko
+triggerall = !loseko
+trigger1 = TIME = 2
+triggerALL = !numHELPER(8500)
+triggerALL = !numHELPER(3500033)
+ID = 3500033
+stateno = 3500033
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+[State -2, REJY2505]
+type = Helper
+Triggerall = TeamMode = turns || TeamMode = single
+triggerALL = WIN && MATCHOVER = 1
+trigger1 = !numHELPER(35002003)
+ID = 35002003
+stateno = 35002003
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[State 180, 2]
+type = ChangeState
+trigger1 = TIME > 50
+value = IFELSE(WIN,35002002,170)
+CTRL = 0
+
+;==============================================================================:
+;                        EVITAR QUE SAQUEN EL K.O. DRAW
+;==============================================================================:
+
+[Statedef 35002000]
+type    = A
+movetype= H
+physics = N
+velset = 0,0
+;......................................................
+[STATE -1,JESUS/HENRY25]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+;......................................................
+[STATE 1,JESUS/HENRY25]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = GetHitVar(animtype) != [3,5]
+value = ifelse((GetHitVar(airtype) = 1),5000,5010) + GetHitVar(animtype)
+;......................................................
+[STATE 2,JESUS/HENRY25]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = GetHitVar(animtype) = [3,5]
+value = 5012
+;......................................................
+[STATE 3,JESUS/HENRY25]
+type = ChangeAnim
+trigger1 = Time = 0
+trigger1 = (GetHitVar(animtype) = [4,5]) && (SelfAnimExist(5047 + GetHitVar(animtype)))
+value = 5047 + GetHitVar(animtype)
+;......................................................
+[STATE 4,JESUS/HENRY25]
+type = ChangeAnim
+trigger1 = Time > 0
+value = anim
+;......................................................
+[STATE 5,JESUS/HENRY25]
+type = ChangeState
+trigger1 = TIME = 3
+value = 350020001
+ctrl = 0
+
+;00000000000000000000000000000000000000000000000000000000000000
+
+[Statedef 350020001]
+type    = A
+movetype= H
+physics = N
+ctrl = 0
+;......................................................
+[STATE -1,JESUS/HENRY25]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+;......................................................
+[STATE 1,JESUS/HENRY25]
+type = ChangeAnim
+trigger1 = ANIMEXIST(50301)
+trigger1 = Time = 0
+value = 50301
+;......................................................
+[STATE 1,JESUS/HENRY25]
+type = ChangeAnim
+trigger1 = !ANIMEXIST(50301)
+trigger1 = Time = 0
+value = 5030
+;......................................................
+[STATE 2,JESUS/HENRY25]
+type = VelAdd
+trigger1 = TIME > 5
+y = .8
+;......................................................
+[STATE 3,JESUS/HENRY25]
+type = VelSet
+trigger1 = Time = 0
+x = -6
+y = -4
+;......................................................
+[State 1005, 4]
+type = changestate
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value =  350020002
+CTRL = 0
+
+[Statedef 350020002]
+type    = A
+movetype= H
+physics = N
+CTRL = 0
+
+[State -2, REJY2505]
+type = Afterimage
+trigger1 = 1
+
+[State -2, REJY2505]
+type = ChangeAnim
+trigger1 = AnimTime = 0
+trigger1 = Anim = 5035
+trigger2 = Time = 0
+trigger2 = Anim != 5035
+trigger2 = (Anim != [5051, 5059]) && (Anim != [5061, 5069])
+trigger2 = Anim != 5090
+value = 5050
+
+[State -2, REJY2505]
+type = ChangeAnim
+trigger1 = anim = [5050,5059]
+trigger1 = Vel Y >= ifelse(anim = 5050, 1, -2)
+trigger1 = SelfAnimExist(anim+10)
+value = anim+10
+persistent = 0
+
+[State -2, REJY2505]
+type = VelAdd
+trigger1 = 1
+y = GetHitVar(yaccel)
+
+[State 5050, 6]
+type = ChangeState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= ifelse((anim = [5051,5059]) || (anim = [5061,5069]), 0, 25)
+value = 350020003
+
+[Statedef 350020003]
+type    = L
+movetype= H
+physics = N
+CTRL = 0
+
+[State -2, REJY2505]
+type = Explod
+trigger1 = PREVSTATENO = 505099
+trigger1 = time = 0
+anim = 600799
+postype = p1
+sprpriority = -3
+ownpal = 1
+facing = -1
+pos = 0, 0
+
+[State -2, REJY2505]
+type = PlaySnd
+trigger1 = PREVSTATENO = 505099
+trigger1 = time = 0
+value = s700,399
+
+[State -2, REJY2505]
+type = Explod
+triggerall = time = 0
+trigger1 = (anim != [5051,5059]) && (anim != [5061,5069])
+trigger2 = !SelfAnimExist(5100 + (anim % 10))
+anim = 600399
+postype = p1
+sprpriority = -3
+ownpal = 1
+pos = 0, 0
+
+[State -2, REJY2505]
+type = PlaySnd
+triggerall = time = 0
+trigger1 = (anim != [5051,5059]) && (anim != [5061,5069])
+trigger2 = !SelfAnimExist(5100 + (anim % 10))
+value = s700,99
+
+[State -2, REJY2505]
+type = Explod
+triggerall = (anim = [5051,5059]) || (anim = [5061,5069])
+triggerall = SelfAnimExist(5100 + (anim % 10))
+trigger1 = time = 0
+anim = 600499
+sprpriority = -4
+postype = p1
+pos = -5,0
+bindtime = 1
+ownpal = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = (anim = [5051,5059]) || (anim = [5061,5069])
+triggerall = SelfAnimExist(5100 + (anim % 10))
+trigger1 = time = 0
+anim = 600599
+sprpriority = 4
+postype = p1
+pos = -5,0
+bindtime = 1
+ownpal = 1
+
+[State -2, REJY2505]
+type = PlaySnd
+triggerall = (anim = [5051,5059]) || (anim = [5061,5069])
+triggerall = SelfAnimExist(5100 + (anim % 10))
+trigger1 = time = 0
+value = s700,199
+
+[State -2, REJY2505]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = GetHitVar(fall.yvel) = 0
+trigger1 = vel x > 1
+x = 1
+
+[State -2, REJY2505]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = floor(vel y)
+
+[State -2, REJY2505]
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = (anim != [5051,5059]) && (anim != [5061,5069])
+trigger2 = !SelfAnimExist(5100 + (anim % 10))
+value = 5100
+
+[State -2, REJY2505]
+type = ChangeAnim
+trigger1 = time = 0
+trigger1 = (anim = [5051,5059]) || (anim = [5061,5069])
+trigger1 = SelfAnimExist(5100 + (anim % 10))
+value = 5100 + (anim % 10)
+
+[State -2, REJY2505]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State -2, REJY2505]
+type = VelSet
+trigger1 = Time = 0
+y = 0
+
+[State -2, REJY2505]
+type = VelMul
+trigger1 = Time = 0
+x = 0.75
+
+[State -2, REJY2505]
+type = HitFallDamage
+trigger1 = Time = 3
+
+[State -2, REJY2505]
+type = PosFreeze
+trigger1 = 1
+
+[State -2, REJY2505]
+type = SELFState
+trigger1 = AnimTime = 0
+value = 350020004
+CTRL = 0
+
+[State -2, REJY2505]
+type = ForceFeedback
+trigger1 = Time = 0
+waveform = sinesquare
+ampl = 128,-3,-.2,.005
+time = 20
+
+[Statedef 350020004]
+type    = L
+movetype= H
+physics = N
+CTRL = 0
+
+[State -2, REJY2505]
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = anim != [5101,5109]
+trigger2 = !SelfAnimExist(5160 + (anim % 10))
+value = 5160
+
+[State -2, REJY2505]
+type = ChangeAnim
+triggerall = time = 0
+trigger1 = anim = [5101,5109]
+trigger1 = SelfAnimExist(5160 + (anim % 10))
+value = 5160 + (anim % 10)
+
+[State -2, REJY2505]
+type = HitFallVel
+trigger1 = Time = 0
+
+[State -2, REJY2505]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State -2, REJY2505]
+type = VelAdd
+trigger1 = 1
+y = .46
+
+[State -2, REJY2505]
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+type = ChangeState
+value = 350020005
+CTRL = 0
+
+
+[Statedef 350020005]
+type    = L
+movetype= H
+physics = N
+CTRL = 0
+
+[State -2, REJY2505]
+type = Explod
+trigger1 = Time = 0
+anim = 600699
+postype = p1
+sprpriority = 3
+ownpal = 1
+pos = 0, 0
+
+[State -2, REJY2505]
+type = Explod
+trigger1 = Time = 0
+anim = 600399
+postype = p1
+sprpriority = -3
+ownpal = 1
+pos = 0, 0
+
+[State -2, REJY2505]
+type = PlaySnd
+Trigger1 = Time = 0
+value = s700,99
+
+[State -2, REJY2505]
+type = EnvShake
+trigger1 = Time = 0
+time = 9
+freq = 240
+ampl = -3
+
+[State -2, REJY2505]
+type = ChangeAnim
+persistent = 0
+trigger1 = SelfAnimExist(5110 + (anim % 10))
+trigger1 = anim = [5081,5089]
+value = 5110 + (anim % 10)
+
+[State -2, REJY2505]
+type = ChangeAnim
+triggerall = time = 0
+triggerall = anim != [5110,5119]
+trigger1 = anim != [5161,5169]
+trigger2 = !SelfAnimExist(5170 + (anim % 10))
+value = 5170
+
+[State -2, REJY2505]
+type = ChangeAnim
+triggerall = time = 0
+triggerall = anim != [5110,5119]
+trigger1 = anim = [5161,5169]
+trigger1 = SelfAnimExist(5170 + (anim % 10))
+value = 5170 + (anim % 10)
+
+[State -2, REJY2505]
+type = HitFallDamage
+trigger1 = Time = 0
+
+[State -2, REJY2505]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State -2, REJY2505]
+type = VarSet
+trigger1 = Time = 0
+trigger1 = GetHitVar(fall.yvel) != 0
+sysvar(1) = floor(vel y)
+
+[State 5110, 8]
+type = VelSet
+trigger1 = Time = 0
+y = 0
+
+[State -2, REJY2505]
+type = ChangeAnim
+persistent = 0
+triggerall = anim = [5171,5179]
+triggerall = SelfAnimExist(5110 + (anim % 10))
+trigger1 = AnimTime = 0
+trigger2 = SysVar(0)
+value = 5110 + (anim % 10)
+
+[State -2, REJY2505]
+type = ChangeAnim
+persistent = 0
+triggerall = Anim != [5111,5119]
+trigger1 = AnimTime = 0
+trigger2 = SysVar(0)
+value = 5110
+
+[State -2, REJY2505]
+type = ChangeState
+trigger1 = TIME = 250
+value = 180
+CTRL = 1
+
+[State -2, REJY2505]
+type = VarSet
+trigger1 = SysVar(0)
+trigger1 = Time = 0
+sysvar(0) = 0
+
+[State -2, REJY2505]
+type = VelMul
+trigger1 = 1
+x = 0.85
+
+[State -2, REJY2505]
+type = ForceFeedback
+trigger1 = alive
+trigger1 = Time = 0
+time = 8
+ampl = 240
+waveform = sine
+
+[State -2, REJY2505]
+type = ForceFeedback
+trigger1 = !alive
+trigger1 = Time = 0
+ampl = 200, 7, -.467
+time = 30
+waveform = sine
+
+;==============================================================================:
+;                        EVITAR QUE SAQUEN EL WINNER
+;==============================================================================:
+[Statedef 35002002]
+type = S
+ctrl = 0
+anim = 0
+velset = 0,0
+
+[State -2, REJY2505]
+type = Helper
+Triggerall = TeamMode = turns || TeamMode = single
+triggerALL = PREVSTATENO = 35002001
+trigger1 = !numHELPER(35001)
+ID = 35001
+stateno = 3500188
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+
+[state KOF XIII,REJY2505]
+type = changestate
+Triggerall = TeamMode != turns
+Triggerall = TeamMode != single
+trigger1 = 1
+value = 180
+ctrl = 1
+
+[state KOF XIII,REJY2505]
+type = changestate
+Triggerall = TeamMode = turns || TeamMode = single
+trigger1 = numhelper(8500) = 0
+trigger1 = numhelper(35001) = 1
+value = 181
+ctrl = 0
+
+[State 180, 2]
+type = ChangeState
+Triggerall = TeamMode = turns || TeamMode = single
+trigger1 = time = 650
+value = 0
+CTRL = 1
+
+
+;==============================================================================:
+
+[Statedef 35002004]
+type = S
+ctrl = 0
+velset = 0,0
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+
+
+[State 180, 2]
+type = ChangeState
+trigger1 = Time = 140
+value = 175
+ctrl = 1
+
+;==============================================================================:
+;                                 WINNER FINAL
+;==============================================================================:
+
+[Statedef 8500]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = nobardisplay
+flag2 = invisible
+
+
+[State 3520, 2002]
+type = Explod
+trigger1 = Time = 0
+anim = 7602
+id = 7602
+sprpriority = -47
+postype = p1
+bindtime = 1
+scale = 9999,9999
+pos = -1000,-1000
+supermove = 1
+ignorehitpause = 1
+supermovetime = 9999999999
+pausemovetime = 9999999999
+ownpal = 1
+
+[State 9520, 51]
+type = EnvColor
+trigger1 = TIME = 35
+value = 255,255,255
+time = 150
+
+[State 3520, 2002]
+type = removeExplod
+trigger1 = Time > 50
+id = 7602
+
+[state a]
+type = bindtoroot
+trigger1 = 1
+pos = 0,0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];
+type = PlaySnd
+trigger1 = time = 75
+value = 8501,0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];
+type = PlaySnd
+trigger1 = time = 325
+value = 8500, 0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = time = [0,600]
+flag = noshadow
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = nobardisplay
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State 181, 4]
+type = AssertSpecial
+trigger1 = time = [0,600]
+flag = roundnotover
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = time >= 32
+flag = nomusic
+flag2 = nofg
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = null
+trigger1 = time  = 32
+time = 230
+movetime = 230
+darken = 0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time <= 32
+trigger2 = time >= 172
+trigger2 = time < 204
+v = 1
+value = 8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varset
+trigger1 = time = 32
+v = 1
+value = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varset
+trigger1 = time = 172
+v = 1
+value = -256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time >= 108
+trigger1 = time < 172
+v = 1
+value = -8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = AllPalfx
+trigger1 = time <= 32
+trigger2 = time >= 140
+trigger2 = time < 204
+time = 1
+add = var(1),var(1),var(1)
+invertall = 0
+color = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];
+type = Explod
+trigger1 = time = 32
+anim = 8500
+id = 8500
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+scale = 9999,9999
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];------------------------------------------------ REJY2505
+type = Explod
+trigger1 = time = 64
+ANIM = 8501
+id = 8500
+sprpriority = 3
+postype = left
+pos = 84,118
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+[state a]
+type = removeexplod
+trigger1 = time = 172
+id = 8500
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8508
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8504
+id = 8504
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = time = 238
+id = 8504
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8502
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8503
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,42
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,46
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,50
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,54
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 8507
+id = 8507
+sprpriority = 3
+postype = left
+pos = 0,208
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time >= 252
+trigger1 = time < 259
+v = 2
+value = 14
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 8507
+scale = 999999,var(2)*0.01
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 8505
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];------------------------------------------------ REJY2505
+type = Explod
+trigger1 = time = 250
+anim = 8506
+sprpriority = 3
+postype = left
+pos = 0,-1
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 270
+anim = 8509
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];------------------------------------------------ REJY2505
+type = Explod
+trigger1 = time = 200
+anim = 8511
+sprpriority = 5
+postype = left
+pos = 55,-5
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 8510
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varset
+trigger1 = time = 269
+v = 1
+value = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time >= 271
+trigger1 = time < 335
+v = 1
+value = -4
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = AllPalfx
+trigger1 = time >= 272
+trigger1 = time < 335
+time = 1
+add = var(1),var(1),var(1)
+invertall = 0
+color = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 8520
+sprpriority = 990
+postype = left
+pos = -10,120;44
+bindtime = -1
+under = -1
+ownpal = 1
+scale = 0.33,0.35
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = teamside = 1
+trigger1 = time = 230
+anim = 8540
+sprpriority = 991
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = teamside = 2
+trigger1 = time = 230
+anim = 8545
+sprpriority = 991
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 340
+anim = 8550
+sprpriority = 992
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+;==============================================================================:
+;                                 WINNER FINAL
+;==============================================================================:
+
+[Statedef 85007171]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[State 3520, 2002]
+type = Explod
+trigger1 = Time = 0
+anim = 7602
+id = 7602
+sprpriority = -47
+postype = p1
+bindtime = 1
+scale = 9999,9999
+pos = -1000,-1000
+supermove = 1
+ignorehitpause = 1
+supermovetime = 9999999999
+pausemovetime = 9999999999
+ownpal = 1
+
+[State 9520, 51]
+type = EnvColor
+trigger1 = TIME = 35
+value = 255,255,255
+time = 150
+
+[State 3520, 2002]
+type = removeExplod
+trigger1 = Time > 50
+id = 7602
+
+[state a]
+type = bindtoroot
+trigger1 = 1
+pos = 0,0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];
+type = PlaySnd
+trigger1 = time = 75
+value = 8501,0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];
+type = PlaySnd
+trigger1 = time = 325
+value = 8500, 0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = time = [0,600]
+flag = noshadow
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = nobardisplay
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State 181, 4]
+type = AssertSpecial
+trigger1 = time = [0,600]
+flag = roundnotover
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = AssertSpecial
+trigger1 = time >= 32
+flag = nomusic
+flag2 = nofg
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = null
+trigger1 = time  = 32
+time = 230
+movetime = 230
+darken = 0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time <= 32
+trigger2 = time >= 172
+trigger2 = time < 204
+v = 1
+value = 8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varset
+trigger1 = time = 32
+v = 1
+value = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varset
+trigger1 = time = 172
+v = 1
+value = -256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time >= 108
+trigger1 = time < 172
+v = 1
+value = -8
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = AllPalfx
+trigger1 = time <= 32
+trigger2 = time >= 140
+trigger2 = time < 204
+time = 1
+add = var(1),var(1),var(1)
+invertall = 0
+color = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];
+type = Explod
+trigger1 = time = 32
+anim = 8500
+id = 8500
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+scale = 9999,9999
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];------------------------------------------------ REJY2505
+type = Explod
+trigger1 = time = 64
+ANIM = 850177
+id = 8500
+sprpriority = 3
+postype = left
+pos = 84,118
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+[state a]
+type = removeexplod
+trigger1 = time = 172
+id = 8500
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8508
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8504
+id = 8504
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = removeexplod
+trigger1 = time = 238
+id = 8504
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8502
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 172
+anim = 8503
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,42
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,46
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,50
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,192
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 238
+anim = 8504
+sprpriority = 3
+postype = left
+pos = 0,54
+vel = 0,12
+bindtime = 1
+under = 0
+ownpal = 1
+removetime = 30
+pausemovetime = 99999
+supermovetime = 99999
+scale = 999999,999999
+ontop = 1
+trans = addalpha
+alpha = 255,0
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 850777
+id = 8507
+sprpriority = 3
+postype = left
+pos = 0,208
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999
+supermovetime = 99999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time >= 252
+trigger1 = time < 259
+v = 2
+value = 14
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 8507
+scale = 999999,var(2)*0.01
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 8505
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a];------------------------------------------------ REJY2505
+type = Explod
+trigger1 = time = 250
+anim = 850677
+sprpriority = 3
+postype = left
+pos = 0,-1
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 270
+anim = 8509
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 200
+anim = 8511
+sprpriority = -500
+postype = left
+pos = 0,-5
+bindtime = -1
+under = 0
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 8510
+sprpriority = 3
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varset
+trigger1 = time = 269
+v = 1
+value = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state a]
+type = varadd
+trigger1 = time >= 271
+trigger1 = time < 335
+v = 1
+value = -4
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = AllPalfx
+trigger1 = time >= 272
+trigger1 = time < 335
+time = 1
+add = var(1),var(1),var(1)
+invertall = 0
+color = 256
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State a]
+type = Explod
+trigger1 = time = 250
+anim = 852077
+sprpriority = 990
+postype = left
+pos = -10,120;44
+bindtime = -1
+under = -1
+ownpal = 1
+scale = 0.33,0.35
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+;==============================================================================:
+;                                 PUNTAJE
+;==============================================================================:
+
+[Statedef 8560]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8560
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8561]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8561
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8562]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8562
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8563]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8563
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8564]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8564
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8565]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8565
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8566]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8566
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8567]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8567
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8568]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8568
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8569]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8569
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+[Statedef 8570]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 77
+
+
+[State a]
+type = Explod
+trigger1 = time = 450
+anim = 8570
+sprpriority = 995
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+postype = left
+pos = 0,0
+bindtime = -1
+under = -1
+ownpal = 1
+removetime = -1
+pausemovetime = 99999999
+supermovetime = 99999999
+ontop = 1
+
+;==============================================================================:
+;                               DOBLE   K.O.
+;==============================================================================:
+
+[Statedef 3500077]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 50, 3]
+type = PlaySnd
+triggerall = TEAMSIDE = 1
+trigger1 = time = 77
+value = s8507,0
+volume = 1000
+channel = 2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = TEAMSIDE = 1
+triggerALL = !numHELPER(3500177)
+trigger1 = TIME > 250
+ID = 3500177
+stateno = 3500177
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[state -2,a]
+type = Explod
+triggerall = TEAMSIDE = 1
+trigger1 = numexplod(35000) = 0
+anim = 35000
+id = 35000
+pos = 85,97
+scale = 0.5,0.5
+postype = left
+removetime = -2
+sprpriority = 999
+bindtime = -1
+ontop = 0
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = Explod
+triggerall = TEAMSIDE = 1
+trigger1 = numexplod(35011) = 0
+trigger1 = TIME = 120
+anim = 35011
+id = 35011
+postype = back
+bindtime = -1
+pos = 0,73
+scale = 0.5,0.5
+sprpriority = 9999
+removetime=-1
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+
+[state -2,a]
+type = Explod
+triggerall = TEAMSIDE = 1
+trigger1 = numexplod(35022) = 0
+trigger1 = TIME = 190
+anim = 35022
+id = 35022
+postype = back
+bindtime = -1
+pos = 0,0
+sprpriority = 9999
+removetime=-1
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time = 1500
+id = 35001
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time = 1500
+id = 35011
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time =  1500
+id = 35000
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time =  1500
+id = 35035
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time =  1500
+id = 35022
+supermove = 1
+ignorehitpause = 1
+
+[State -3, 23: Running Sound Stop]
+type = StopSnd
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+channel = 2
+supermove = 1
+ignorehitpause = 1
+
+;==============================================================================:
+;                                  DRAW
+;==============================================================================:
+
+[Statedef 3500177]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 50, 3]
+type = PlaySnd
+triggerall = FACING = 1
+trigger1 = time = 25
+value = s8505,0
+volume = 1000
+channel = 2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = FACING = 1
+trigger1 = time = 20
+trigger1 = numexplod(35005) = 0
+anim = 35005
+id = 35005
+pos = 88,80
+postype = left
+removetime = -1
+sprpriority = 999
+bindtime = -1
+ontop = 1
+scale = 0.5,0.5
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+
+
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 80
+SCALE = 0.5,0.4
+ID = 35005
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 82
+SCALE = 0.5,0.3
+ID = 35005
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 84
+SCALE = 0.5,0.2
+ID = 35005
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 86
+SCALE = 0.5,0.1
+ID = 35005
+
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 88
+SCALE = 1,1
+ID = 35005
+
+;==============================================================================:
+;                                  DRAW  2
+;==============================================================================:
+
+[Statedef 35001772]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 50, 3]
+type = PlaySnd
+triggerall = FACING = 1
+trigger1 = time = 105
+value = s8505,0
+volume = 1000
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[state -2,a]
+type = Explod
+triggerall = FACING = 1
+trigger1 = time = 100
+triggerALL = numexplod(3500577) = 0
+anim = 35005
+id = 3500577
+pos = 88,80
+postype = left
+removetime = -2
+sprpriority = 999
+bindtime = -1
+ontop = 1
+scale = 0.5,0.5
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 160
+SCALE = 0.5,0.4
+ID = 3500577
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 162
+SCALE = 0.5,0.3
+ID = 3500577
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 164
+SCALE = 0.5,0.2
+ID = 3500577
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 166
+SCALE = 0.5,0.1
+ID = 3500577
+
+[state -2,a]
+type = MODIFYExplod
+trigger1 = time = 168
+SCALE = 1,1
+ID = 3500577
+
+;==============================================================================:
+;                                  TIME OVER
+;==============================================================================:
+
+[Statedef 3500033]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 50, 3]
+type = PlaySnd
+triggerall = TEAMSIDE = 1
+trigger1 = time = 2
+value = s8506,0
+volume = 1000
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+channel = 7
+
+[state -2,a]
+type = Explod
+triggerall = TEAMSIDE = 1
+trigger1 = time = 0
+triggerALL = numexplod(3500033) = 0
+anim =  3500033
+id = 3500033
+pos = 25,80
+postype = left
+removetime = -2
+sprpriority = 999
+bindtime = -1
+ontop = 1
+scale = 0.5,0.5
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = Explod
+triggerall = TEAMSIDE = 1
+trigger1 = time = 70
+triggerALL = numexplod(3500133) = 0
+anim =  3500133
+id = 3500133
+pos = 25,80
+postype = left
+removetime = -2
+sprpriority = 999
+bindtime = -1
+ontop = 1
+scale = 0.5,0.5
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = Explod
+triggerall = TEAMSIDE = 1
+trigger1 = time = 70
+triggerALL = numexplod(3500233) = 0
+anim =  3500233
+id = 3500233
+pos = 25,80
+postype = left
+removetime = -2
+sprpriority = 999
+bindtime = -1
+ontop = 1
+scale = 0.5,0.5
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+
+;==============================================================================:
+;                       K.O.   -   WINAAAAAAAAAAAAAA
+;==============================================================================:
+
+[Statedef 35000]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 50, 3]
+type = PlaySnd
+trigger1 = time = 90
+value = s8504,0
+volume = 1000
+channel = 2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+[State -2, REJY2505]
+type = Helper
+triggerall = !numHELPER(3500077)
+triggerALL = !numHELPER(3500177)
+triggerALL = !numHELPER(35001)
+trigger1 = TIME = 210
+ID = 35001
+stateno = 35001
+postype = left
+pos = 0,0
+pausemovetime = 9999
+ignorehitpause = 1
+
+[state -2,a]
+type = Explod
+trigger1 = numexplod(35000) = 0
+anim = 35000
+id = 35000
+pos = 85,97
+scale = 0.5,0.5
+postype = left
+removetime = -2
+sprpriority = 999
+bindtime = -1
+ontop = 0
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = Explod
+trigger1 = numexplod(35011) = 0
+trigger1 = TIME = 120
+anim = 35011
+id = 35011
+postype = back
+bindtime = -1
+pos = 0,73
+scale = 0.5,0.5
+sprpriority = 9999
+removetime=-1
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+
+[state -2,a]
+type = Explod
+trigger1 = numexplod(35022) = 0
+trigger1 = TIME = 190
+anim = 35022
+id = 35022
+postype = back
+bindtime = -1
+pos = 0,0
+sprpriority = 9999
+removetime=-1
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = modifyexplod
+trigger1 = time = 999999
+SCALE = 1,1
+id = 35000
+supermove = 1
+ignorehitpause = 1
+
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time = 1500
+trigger5 = numHELPER(3500177) = 1
+trigger6 = numHELPER(3500077) = 1
+id = 35001
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time = 1500
+trigger5 = numHELPER(3500177) = 1
+trigger6 = numHELPER(3500077) = 1
+id = 35011
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time =  1500
+trigger5 = numHELPER(3500177) = 1
+trigger6 = numHELPER(3500077) = 1
+id = 35000
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time =  1500
+trigger5 = numHELPER(3500177) = 1
+trigger6 = numHELPER(3500077) = 1
+id = 35035
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time =  1500
+trigger5 = numHELPER(3500177) = 1
+trigger6 = numHELPER(3500077) = 1
+id = 35022
+supermove = 1
+ignorehitpause = 1
+
+[State -3, 23: Running Sound Stop]
+type = StopSnd
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = numHELPER(3500177) = 1
+trigger5 = numHELPER(3500077) = 1
+channel = 2
+supermove = 1
+ignorehitpause = 1
+
+;==============================================================================:
+;                         WINAAAAAAAAAAAAAA
+;==============================================================================:
+
+[Statedef 35001]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 50, 3]
+type = PlaySnd
+trigger1 = root, var(59) = 0
+trigger1 = time = 5
+value = s8503,0
+volume = 1000
+channel = 2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+[state -2,a]
+type = Explod
+triggerall = teamside = 1
+trigger1 = time= 0
+trigger1 = numexplod(35001) = 0
+anim = 35001
+id = 35001
+pos = -5,40
+postype = left
+sprpriority = 999
+bindtime = -1
+ontop = 0
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = Explod
+triggerall = teamside = 2
+trigger1 = time= 0
+trigger1 = numexplod(35001) = 0
+anim = 3500199
+id = 35001
+pos = 150,40
+postype = left
+sprpriority = 999
+bindtime = -1
+ontop = 0
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+
+[state -2,a]
+type = changestate
+triggerall = !numHELPER(8500)
+trigger1 = root, life = 1000
+trigger1 = time > 1
+trigger1 = numexplod(35001) = 0
+value = 35002
+
+[state a]
+type = removeexplod
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+trigger4 = time = 1500
+id = 35001
+supermove = 1
+ignorehitpause = 1
+
+
+[State -3, 23: Running Sound Stop]
+type = StopSnd
+trigger1 = STATENO = 8500
+trigger2 = numHELPER(8500) = 1
+trigger3 = MATCHOVER = 1
+channel = 2
+supermove = 1
+ignorehitpause = 1
+
+;==============================================================================:
+;                         WINAAAAAAAAAAAAAA   2
+;==============================================================================:
+
+[Statedef 3500188]
+type = A
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+[State 50, 3]
+type = PlaySnd
+trigger1 = root, var(59) = 0
+trigger1 = time = 5
+value = s8503,0
+volume = 1000
+channel = 2
+IGNOREHITPAUSE = 1
+SUPERMOVE = 1
+
+
+[state -2,a]
+type = Explod
+triggerall = teamside = 1
+trigger1 = time= 0
+trigger1 = numexplod(35001) = 0
+anim = 35001
+id = 35001
+pos = -5,40
+postype = left
+sprpriority = 999
+bindtime = -1
+ontop = 0
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = Explod
+triggerall = teamside = 2
+trigger1 = time= 0
+trigger1 = numexplod(35001) = 0
+anim = 3500199
+id = 35001
+pos = 150,40
+postype = left
+sprpriority = 999
+bindtime = -1
+ontop = 0
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[state -2,a]
+type = changestate
+trigger1 = root, life = 1000
+trigger1 = time > 1
+trigger1 = numexplod(35001) = 0
+value = 35002
+
+;==============================================================================:
+;                            PERFECT!!!!!!!!
+;==============================================================================:
+
+[Statedef 35002]
+type = A
+ctrl = 0
+anim = 9999
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 10
+
+
+[state -2,a]
+type = Explod
+trigger1 = numexplod(35002) = 0
+anim = 35002
+id = 35002
+postype = LEFT
+bindtime = -1
+pos = 24,38
+sprpriority = 9999
+removetime= -1
+ownpal = 1
+facing = 1
+supermove = 1
+ignorehitpause = 1
+
+ [State 3200, 15]
+type = PlaySnd
+trigger1 = time = 5
+value = s8502,0
+channel = 2
+persistent = 0
+supermove = 1
+ignorehitpause = 1
+
+;==============================================================================:
+;                         GUARD CRASH!!!!
+;==============================================================================:
+
+[Statedef 775055]
+type = S
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 9999999
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+[State 3200, 15]
+type = changestate
+trigger1 = root, var(57) = 900
+value = 775056
+
+;----------------------------------------------------------
+
+[Statedef 775056]
+type = S
+ctrl = 0
+anim = 80009955
+velset = 0,0
+movetype = I
+physics = N
+sprpriority = 9999999
+
+[state a]
+type = AssertSpecial
+trigger1 = 1
+flag = noshadow
+flag2 = invisible
+
+;==============================================================================:
+;                                LETRA GUARD
+;==============================================================================:
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+triggerall = facing = 1
+triggerall = numexplod(79002002) = 0
+anim = 79756
+facing = 1
+id = 79002002
+postype = left
+bindtime = -1
+SCALE = 0.5,0.6
+pos = 150,28
+sprpriority = 999
+;----------------------------------------------
+trigger1 = P2NAME = "KYO 2002 UM"
+trigger2 = P2NAME = "DAIMON 2002 UM"
+trigger3 = P2NAME = "BENIMARU 2002 UM"
+;----------------------------------------------
+trigger4 = P2NAME = "IORI 2002 UM"
+trigger5 = P2NAME = "MATURE 2002 UM"
+trigger6 = P2NAME = "VICE 2002 UM"
+;----------------------------------------------
+trigger7 = P2NAME = "K 2002 UM"
+trigger8 = P2NAME = "MAXIMA 2002 UM"
+trigger9 = P2NAME = "WHIP 2002 UM"
+;----------------------------------------------
+trigger10 = P2NAME = "RYO 2002 UM"
+trigger11 = P2NAME = "ROBERT 2002 UM"
+trigger12 = P2NAME = "YURI 2002 UM"
+;----------------------------------------------
+trigger13 = P2NAME = "HINAKO 2002 UM"
+trigger14 = P2NAME = "MAI 2002 UM"
+trigger15 = P2NAME = "MAY LEE 2002 UM"
+;----------------------------------------------
+trigger16 = P2NAME = "KENSOU 2002 UM"
+trigger17 = P2NAME = "ATHENA 2002 UM"
+trigger18 = P2NAME = "BAO 2002 UM"
+;----------------------------------------------
+trigger19 = P2NAME = "JOE 2002 UM"
+trigger20 = P2NAME = "ANDY 2002 UM"
+trigger21 = P2NAME = "TERRY 2002 UM"
+;----------------------------------------------
+trigger22 = P2NAME = "SHERMIE 2002 UM"
+trigger23 = P2NAME = "CHRIS 2002 UM"
+trigger24 = P2NAME = "YASHIRO 2002 UM"
+;----------------------------------------------
+trigger25 = P2NAME = "RAMON 2002 UM"
+trigger26 = P2NAME = "VANESSA 2002 UM"
+trigger27 = P2NAME = "SETH 2002 UM"
+;----------------------------------------------
+trigger28 = P2NAME = "FOXY 2002 UM"
+trigger29 = P2NAME = "KULA 2002 UM"
+trigger30 = P2NAME = "ANGEL 2002 UM"
+;----------------------------------------------
+trigger31 = P2NAME = "KIM 2002 UM"
+trigger32 = P2NAME = "CHANG 2002 UM"
+trigger33 = P2NAME = "CHOI 2002 UM"
+;----------------------------------------------
+trigger34 = P2NAME = "RALF 2002 UM"
+trigger35 = P2NAME = "LEONA 2002 UM"
+trigger36 = P2NAME = "CLARK 2002 UM"
+;----------------------------------------------
+trigger37 = P2NAME = "BILLY 2002 UM"
+trigger38 = P2NAME = "MARY 2002 UM"
+trigger39 = P2NAME = "YAMAZAKI 2002 UM"
+;----------------------------------------------
+trigger40 = P2NAME = "KYO-1 2002 UM"
+trigger41 = P2NAME = "KUSANAGI 2002 UM"
+trigger42 = P2NAME = "KYO-2 2002 UM"
+;----------------------------------------------
+trigger43 = P2NAME = "SHINGO 2002 UM"
+trigger44 = P2NAME = "JHUN 2002 UM"
+trigger45 = P2NAME = "LIN 2002 UM"
+;----------------------------------------------
+trigger46 = P2NAME = "KASUMI 2002"
+trigger47 = P2NAME = "XIANGFEI 2002"
+trigger48 = P2NAME = "KING 2002"
+;----------------------------------------------
+trigger49 = P2NAME = "HEIDERN 2002"
+trigger50 = P2NAME = "TAKUMA 2002"
+trigger51 = P2NAME = "CHIN 2002"
+;----------------------------------------------
+trigger49 = P2NAME = "NAMELESS 2002"
+trigger50 = P2NAME = "C-ZERO 2002"
+trigger51 = P2NAME = "O-ZERO 2002"
+;----------------------------------------------
+trigger52 = P2NAME = "KRIZALID 2002"
+trigger53 = P2NAME = "RUGAL 2002"
+trigger54 = P2NAME = "IGNIZ 2002"
+;----------------------------------------------
+trigger55 = P2NAME = "GOENITZ 2002"
+trigger56 = P2NAME = "GEESE 2002"
+;----------------------------------------------
+
+
+ownpal = 1
+IGNOREHITPAUSE = 1
+supermove = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 79002002
+IGNOREHITPAUSE = 1
+supermove = 1
+;----------------------------------------------------------
+;dddddddddddddddddddddddddddddddddddddddddddddd
+
+[State -2, REJY2505]
+type = Explod
+triggerALL = numexplod(30000) = 0 && TEAMSIDE = 2
+trigger1 =  root, var(57) < 200
+id = 30000
+bindtime = -1
+sprpriority = 995
+ownpal = 1
+facing = -1
+pos = 177,29
+anim = 30000
+postype = LEFT
+ignorehitpause = 1
+
+
+[State -2, REJY2505]
+type = REMOVEExplod
+trigger1 = root, var(57)< 0
+trigger2 = root, var(57) = 0
+trigger3 = root, numhelper(36002008) = 1
+id = 30000
+
+;dddddddddddddddddddddddddddddddddddddddddddddd
+
+[State -2, REJY2505]
+type = Explod
+triggerALL = numexplod(30001) = 0 && TEAMSIDE = 1
+trigger1 =  root, var(57) < 200
+id = 30001
+bindtime = -1
+sprpriority = 995
+ownpal = 1
+facing = -1
+pos = 142,29
+anim = 30001
+postype = LEFT
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = REMOVEExplod
+trigger1 = root, var(57)< 0
+trigger2 = root, var(57) = 0
+trigger3 = root, numhelper(36002008) = 1
+id = 30001
+
+;dddddddddddddddddddddddddddddddddddddddddddddd
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = numexplod(31000) = 0 && teamside = 2
+anim = 31000
+pos = 175,29
+id = 31000
+postype = LEFT
+bindtime = -1
+sprpriority = 999
+removetime = -1
+ownpal = 1
+facing = -1
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = numexplod(31001) = 0 && teamside = 1
+anim = 31001
+pos = 144,29
+id = 31001
+postype = LEFT
+bindtime = -1
+sprpriority = 999
+removetime = -1
+ownpal = 1
+facing = -1
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = numexplod(32000) = 0 && teamside = 2
+pos = 239,28
+anim = 32000
+id = 32000
+postype = LEFT
+bindtime = -1
+sprpriority = 990
+ownpal = 1
+facing = -1
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = numexplod(32001) = 0 && teamside = 1
+pos = 80,28
+anim = 32001
+id = 32001
+postype = LEFT
+anim = 32001
+id = 32001
+bindtime = -1
+sprpriority = 990
+ownpal = 1
+facing = -1
+ignorehitpause = 1
+
+;gggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+
+[State -2, REJY2505]]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 32000
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = REMOVEEXPLOD
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+ID = 31001
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 32001
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 30001
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = REMOVEEXPLOD
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+ID = 31000
+ignorehitpause = 1
+
+[State -2, REJY2505]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 30000
+ignorehitpause = 1
+
+
+
+;----------------------------------------------------------
+
+[state -2,a]
+type = Explod
+triggerall = RoundState <= 2
+trigger1 = Facing = -1
+triggerall = numexplod(33000) = 0
+anim = 33000
+pos = 177,29
+id = 33000
+postype = LEFT
+bindtime = -1
+sprpriority = 999
+ownpal = 1
+facing = -1
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 33000
+scale = root, var(57) * 0.001112,1
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 33000
+supermove = 1
+ignorehitpause = 1
+;--------------------------------------------------------------------
+[state -2,a]
+type = Explod
+triggerall = numexplod(33001) = 0
+triggerall = RoundState <= 2
+trigger1 = Facing = 1
+anim = 33001
+pos = 142,29
+id = 33001
+postype = LEFT
+bindtime = -1
+sprpriority = 999
+ownpal = 1
+facing = -1
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = ModifyExplod
+trigger1 = 1
+ID = 33001
+scale = root, var(57) * 0.001112,1
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = removeexplod
+trigger1 = RoundState > 2
+trigger2 = root, numhelper(36002008) = 1
+id = 33001
+supermove = 1
+ignorehitpause = 1
+
+;===========================================================================
+;                         GUARD CRASH  BY JESUS/HENRY25         2DA PARTE
+;===========================================================================
+
+
+[Statedef 900011]
+type    = S
+physics = S
+anim = 5757
+ctrl = 0
+
+[state a]
+type = varset
+trigger1 = time = 0
+v = 57
+value = 0
+supermove = 1
+ignorehitpause = 1
+
+[state a]
+type = varset
+trigger1 = time = 1
+v = 57
+value = 900
+supermove = 1
+ignorehitpause = 1
+
+[State 3800, 3]
+type = PlaySnd
+trigger1 = time = 0
+value = s7878,3
+supermove = 1
+ignorehitpause = 1
+
+
+
+[state -2,a]
+type = Explod
+Triggerall = TeamMode = turns || TeamMode = single
+triggerall = numexplod(58) = 0 && teamside = 2
+trigger1 = TIME = 0
+anim = 37000
+pos = 200,32
+id = 58
+postype = LEFT
+bindtime = -1
+sprpriority = 999
+removetime = 20
+ownpal = 1
+ontop = 1
+facing = -1
+supermove = 1
+ignorehitpause = 1
+
+[state -2,a]
+type = Explod
+Triggerall = TeamMode = turns || TeamMode = single
+triggerall = numexplod(59) = 0 && teamside = 1
+trigger1 = TIME = 0
+anim = 37001
+pos = 110,29
+id = 59
+postype = LEFT
+bindtime = -1
+sprpriority = 999
+removetime = 20
+ownpal = 1
+ontop = 1
+facing = -1
+supermove = 1
+ignorehitpause = 1
+
+[State -2, Explod]
+type = Explod
+triggerall = numexplod(25000) = 0 && teamside = 2
+trigger1 = time = 0
+anim = 25000
+pos = 2,106+4
+postype = left
+removetime = -2
+supermove = 1
+sprpriority = 20
+id = 25000
+bindtime = -1
+ontop = 1
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+pausemovetime = -1
+
+[State -2, Explod]
+type = Explod
+triggerall = numexplod(25001) = 0 && teamside = 1
+trigger1 = time = 0
+anim = 25001
+pos = -69,106+4
+postype = right
+removetime = -2
+supermove = 1
+sprpriority = 20
+id = 25001
+bindtime = -1
+ontop = 1
+ownpal = 1
+ignorehitpause = 1
+supermove = 1
+ignorehitpause = 1
+
+[State 9000, 1]
+type = PlaySnd
+trigger1 = time = 0
+value = s5000,1
+supermove = 1
+ignorehitpause = 1
+
+[State 9000, 2]
+type = Pause
+trigger1 = Time = 0
+time = 3
+movetime = 3
+supermove = 1
+ignorehitpause = 1
+
+
+[State 9000, 7]
+type = Velset
+trigger1 = Animelem = 2
+x = -7
+supermove = 1
+ignorehitpause = 1
+
+[State 9000, 8]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+supermove = 1
+ignorehitpause = 1
+
+
+
+
+
+

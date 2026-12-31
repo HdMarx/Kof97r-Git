@@ -1,0 +1,23 @@
+[Info]
+name = "Kim Kaphwan" 
+displayname = "Kim"
+versiondate = 10,29,2001
+mugenversion = 04,14,2001
+author = "Misamu K Young"
+;check the lateset vision go here :http://kyoung.yeah.net
+
+
+[Files]
+cmd     = kimm.cmd
+cns     = kimm.cns   
+st      = kimm.cns    
+stcommon = common1.cns   
+sound   = kimm.snd
+sprite  = kimm.sff
+anim    = kimm.air
+pal1    = 00.act
+pal2    = p1.act
+pal3    = p2.act
+pal4    = p3.act
+pal5    = p4.act
+pal6    = p5.act

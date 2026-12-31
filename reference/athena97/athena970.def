@@ -1,0 +1,35 @@
+; Definition file for Player
+; Contains all the filenames needed for the character
+; Template player 9X-08-11
+
+; Character information
+[Info]
+displayname = "Athena Asamiya"
+name    = "Athena97"
+
+; Files for the character
+[Files]
+cmd     = athena97.cmd     ;Command set
+cns     = athena97.cns     ;Constants
+st      = athena97.cns     ;States
+st1     = athena97-1.cns     ;States
+st2     = athena97-2.cns     ;States
+st3     = athena97-s.cns     ;Striker code
+st4     = s-kensou.cns       ;Kensou
+st5     = s-chin.cns         ;Chin
+st6     = s-kaoru.cns        ;Kaoru
+stcommon = common1.cns   ;Common states
+sprite  = athena97.sff     ;Sprite
+anim    = athena97.air     ;Animation
+sound   = athena97.snd
+pal1    = athena97.act     ;Palettes
+pal2    = red.act     ;98»ö
+pal3    = blue.act     ;³ë¶õ»ö
+pal4    = dblue.act     ;³ì»ö
+pal5    = pink.act     ;³ì»ö
+pal6    = vir.act     ;³ì»ö
+pal7    = black.act
+
+[Arcade]
+intro.storyboard = D:\MUGEN\extrastuff\add-ons\Intros&Endings\kof97intro/kof97intro.def
+ending.storyboard = end/97pstending.def

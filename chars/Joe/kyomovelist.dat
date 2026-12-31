@@ -1,0 +1,77 @@
+<#f0f000>CHECK LIST</>
+
+System Standard Commands:
+
+-Neutral Dodge                                                                                ^A+^B
+_!Foward                                                                                 _F....
+_!Back                                                                                   _B....
+_!Strike After Neutral                                                       ^Aor^Bor^Cor^D      
+_!Cauge Dodge                                                                    (defense)^A+^B
+
+-CD Strike                                                                               _^C+^D
+_!Cauge Strike                                                                  (defense)_^C+^D
+
+
+<#f0f000>Basic Moves</>
+
+Front Kick                                                                                      _F^B
+Double Kick                                                                                _DF^D
+Punish Beat                                                                            (air) _D^C
+
+
+<#f0f000>Special Moves</>
+
+-114 Shiki: Ara Kami 				                        _D_DF_F (^A)
+_! >>amendment op(1) - 1 				                        _D_DF_F (^Aor^C)
+_! >>amendment op(1) - 2 				                        _D_DB_B (^Aor^C)
+
+_! >>amendment op(2) - 1 				                        _F (^Aor^C)
+_! >>amendment op(2) - 1 				                        _F (^Bor^D)
+_! >>amendment op(2) - 2 				                        _D_DB_B (^Aor^C)
+
+_! >>amendment op(3) - 1 				                        _D (^Aor^C)
+_! >>amendment op(3) - 1 				                        _F (^Bor^D)
+_! >>amendment op(3) - 2 				                        _F (^Bor^D)
+_! >>amendment op(3) - 2 				                        _D_DB_B (^Bor^D)
+ 
+
+-115 Shiki Doku Kami 				                        _D_DF_F (^A)
+_! >>amendment op(1) - 1 				                        _D_DB_B (^Aor^C)
+_! >>amendment op(1) - 2 				                        _F (^Aor^C)
+_! >>amendment op(1) - 3 				                        _F_QDF (^Aor^C)
+
+
+_EX-108 Kusanagi no Shiki Yami Barai        		                        _D_DF_F (^A+^C)[MaxOK] 
+
+
+
+-100 Shiki Oniyaki				                        _F_QDF (^Aor^C)
+_EX-100 Shiki Oniyaki         		                                _F_QDF (^A+^C) [MaxOK] 
+
+-910 Shiki Nue Tumi (reversal attack)				                        _D_DB_B (^Aor^C)
+_EX-910 Shiki No Yuuhimatsu (reversal attack)         		                                _D_DB_B (^A+^C)[MaxOK]  
+
+-75 Shiki Kai				                   _D_DF_F(^Bor^D)
+_EX-Triple 75 Shiki Kai				           _D_DF_F(^B+^D)
+_! Extra Kick				           _F(^Bor^D)
+
+-202 Shiki Kotu Tsuki You				                           _F_DF_D_DB_B (^Aor^C)
+_EX-202 Shiki Kotu Tsuki You				                           _F_DF_D_DB_B (^A+^C)[MaxOK]
+
+-707 Shiki Kooma Ho Furi                                             _B_QDB (^Bor^D)
+_Ex-707 Shiki Kooma Ho Furi                                     _B_QDB (^B+^D)[MaxOK]
+
+
+<#f0f000>Super Moves [POW (1)+]</>
+Ura 108 Shiki Orochi Nagi <#bebebe> </>		        _QDB_QDF^Aor^C
+182 Shiki Kusanagi no Ken <#bebebe></>		_QDF_QDF^Aor^C
+Kin 720 Shiki Kaikirai <#bebebe></>		_QDF_QDF^Bor^D
+
+<#f0f000>Ex Super Moves [POW (1)+ & MaxOk]</>
+Double - Ura 108 Shiki Orochi Nagi <#bebebe> </>		        _QDB_QDF^A+^C
+182 Shiki Kusanagi no Mu <#bebebe></>		_QDF_QDF^A+^C
+ShinSaishuu Kessen Ougi “Mu Shiki” <#bebebe></>		_QDF_QDF^B+^D
+
+
+<#f0f000>Desperate Move [POW (2) & MaxOk]</>
+Mukatsukku Kakugoshiro! <#bebebe></>		        _QDB_QDF^C+^D
