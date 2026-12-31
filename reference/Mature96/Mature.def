@@ -1,0 +1,31 @@
+[Info]
+name = "Mature96"
+displayname = "Mature96"
+versiondate = 06,14,2008
+mugenversion = 04,14,2002
+author = "Juke Kisaragi"
+pal.defaults = 6,3,4,2
+
+; Files for the player
+[Files]
+cmd     = mature.cmd
+cns     = mature.cns
+st      = mature.cns
+st2     = mature_S.cns
+st3     = mature_H.cns
+stcommon = common.cns
+sprite  = mature.sff
+anim    = mature.air
+sound   = mature.snd
+
+pal1=paletas\1.act
+pal2=paletas\2.act
+pal3=paletas\3.act
+pal4=paletas\4.act
+pal5=paletas\5.act
+pal6=paletas\6.act
+pal7=paletas\7.act
+
+;[Arcade]
+;intro.storyboard = intro.def
+;ending.storyboard = ending.def

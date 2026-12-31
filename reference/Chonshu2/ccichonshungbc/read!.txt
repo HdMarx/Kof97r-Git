@@ -1,0 +1,363 @@
+JIN CHONSHU
+Neogeo Battle Coliseum
+By CCIRocky aka Ironmugen aka David D.
+Sprites ripped by Misamu.
+http://deltapark.i-xcell.com
+
+dedicated to the Burger lover
+
+Update: 07/11/2006
+Update: Same date, some hours after
+Release: 02/02/2006
+
+
+
+INDEX:
+
+1- What's done
+2- Random notes
+3- System
+4- Movelist
+5- Who?
+6- Thnx and fvx
+
+
+-------------------------------------------------------------------------------
+1- What's done?
+-------------------------------------------------------------------------------
+
+* 1 basic Intro
+* 1 win pose
+* Basics + requireds
+* Some combos
+* All specials from RB1
+* Teio Rojin Ken RB1 style
+* Teio Shukumyoken
+* Teio Kairyushorin
+* Teio Genkidama
+
+
+Update:
+
+* Fixed both SDM could be done in air and caused bugs.
+* Fixed the ShiGan (weak kick) rolling animation and the flying bug.
+* Fixed the C -> C -> C combo which was too fast and could be done 2 times in a row.
+* Fixed the fast that holding forward when pressing weak kick did nothing.
+
+
+Update:
+
+* Added time over animation.
+* Added dizzy animation.
+* Fixed recovery.
+* Fixed stuff in hitdef in basic attacks.
+* Changed the small portrait.
+* Added 1st round win pose.
+
+
+Update:
+------
+
+* Zipped character support thing.
+* Linux bug fixed (slash in def file).
+* Added turn team mode intro.
+* Fixed stuff in the basic attacks for during a counter.
+
+-------------------------------------------------------------------------------
+2- Random notes
+-------------------------------------------------------------------------------
+
+WARNING:
+-------
+
+This character is a big update of the previous Fatal fury 3 version of CCI Chonshu.
+So it may have some bugs. Repport if you find any.
+Thank you.
+
+
+Beta test NOTE:
+--------------
+
+-
+
+
+
+-------------------------------------------------------------------------------
+3- System
+-------------------------------------------------------------------------------
+
+Basic moves:
+-----------
+
+
+It works like KOF.
+Unlike the Fatal fury 3 version, Chonshu can "run" now.
+Jumps are like in KOF, press down or dash before jumping for long jump.
+
+Chonshu can roll forward or backward, press weak punch and kick together while holding the direction you want to go to.
+He can recover too after some moves, press the same buttons as the roll.
+For a knock down attack, press both strong attacks.
+
+
+Emergency:
+---------
+
+Emergency roll: when blocking an attack, press both weak attacks + hold the direction you want to go to.
+Counter: when blocking, press both strong attacks.
+
+Break Shot: When blocking, do the Break shot command (see movelist) - after the attack, you may be able to juggle.
+
+
+Note: All emergency moves requires 1 power bar.
+
+
+Hypers attacks:
+--------------
+
+A Hyper attack requires 1 Power bar.
+A stress shot requires 2 Power bars.
+
+And the desperation moves requires low life, and can be done once a round.
+
+
+Counter hit system:
+------------------
+
+Works like in KOF - obvious, I stole the coding (with permission) from Sander :P
+
+
+-------------------------------------------------------------------------------
+4- Movelist
+-------------------------------------------------------------------------------
+
+X Y Z   start
+A B C
+
+I'll use the Arcade language for the movelist. So:
+A = weak punch (X in Mugen)
+B = weak kick (A in Mugen)
+C = strong punch (Y in Mugen)
+D = strong kick (B in Mugen)
+
+
+Command moves:
+-------------
+
+- No command move in this version.
+
+
+Custom combos:
+-------------
+
+Standing combos
+- A -> A -> C/fwd C
+- A/B -> B -> C/fwd C
+- close C -> C -> C
+- A -> C (after 2nd hit) -> D  *cancel into special/hyper only after 1st hit of D*
+
+Crouching combos
+- A/B -> C/D
+- A -> A -> C/D
+-> A/B -> B -> C/D
+
+
+Special attacks:
+---------------
+
+Teio Tengan Ken:
+
+| \ -O + A/C
+O  O
+
+
+Teio Tenji Ken (Breackshot available):
+
+-O | \  + A/C
+   O  O
+
+
+Teio JinSoku Ken:
+
+O- / | \ -O + A/C
+  O  O  O
+
+
+Teio ShiGan Ken (Stay):
+
+|  / O- + A
+O O
+
+
+Teio ShiGan Ken (Enemy's Back):
+
+|  / O- + C
+O O
+
+
+Teio ShiGan Ken (Air):
+
+|  / O- + B
+O O
+
+
+Tei ShiGan KouRaku: During Teio ShiGan Ken (Air), press any button
+
+
+Hyper attack:
+------------
+
+Teio Rojin Ken:
+
+|  / O- -O + A/C
+O O
+
+
+Stress attack:
+-------------
+
+Teio SyukuKyo Ken:
+
+(-O \  |  / O-) x2 + A+C
+     O O O
+
+
+Teio Kairyushorin:
+
+-O O- / | \ -O + A+C
+     O  O  O
+
+
+Desperation move:
+----------------
+
+Teio Genkidama:
+
+A, C, |  O  C
+      O  |
+
+
+
+Note: Hold Forward or Back to move during Teio ShiGan Ken (Air)
+
+
+
+-------------------------------------------------------------------------------
+5- Who?
+-------------------------------------------------------------------------------
+
+
+- Who is Chonshu? (not 100% official though)
+
+ Chonshu and Chonrei are from the Jin family, a powerfull family since 2500 years.
+The Jin twins were seeking for the sacred scrolls of immortality, those scrolls may give the owner a
+very great strengh capable of owning the world until the end of the time.
+
+ During the Fatal fury 3 story line, both twins had them, and so they had great power, enough to kick
+Terry Bogard 's ass easily. But during their battle against Terry, Geese came and stole the scrolls,
+that's how both Jins got their power decreasing.
+
+ In Real Bout 1, when Terry was fighting the powerfull Geese, both Jins came and took back what they
+wanted and so, Geese was beaten by Terry. Terry did his Super Desperation move "Triple Geizer" to send
+Geese out of his tower. Terry tried to save him, but Geese prefered to die.
+ After the fight, Terry saw the Jins with the scrolls. And Chonshu said that the world will be theirs.
+But fortunaly, the older brother, Chonrei, took the scroll and riped them apart. Then he said he would
+live a peacefull life like normal kids instead of living like demons.
+
+ After that story, it seams like Chonrei has gone with master Tung Fu Rue to train like Luke Skywalker,
+and Chonshu became a pro of Taekwondo with Kim Kaph Hwan.
+
+
+
+- Official Bio (taken from Senio "Akuma" Rotondi 's RBS:DM faq)
+
+
+  Fighting Style:  Teiou Ken (Emperor's Fist)
+  Nationality:     Chinese
+  Occupation:      Has none
+  Birthdate:       6 / 6 1980
+  Age:             18 years old (Ironote: 18 in Real bout 2, almost 26 today)
+  Height:          170 cm
+  Weight:          Unknown
+  Blood Type:      Unknown
+  Hobby:           Travelling
+  Favorite Food:   Anything spicy
+  Dislikes:        Deep-sea fish (thinks their faces are frightening)
+  Most Important:  His older twin brother
+  Best Sport:      Likes anything that doesn't use a ball
+  Favorite Music:  Anime theme songs (Ironote: Might listen to DB songs?)
+  Special Skill:   Sarcasm (although he means no ill will towards whom he's talking to)
+
+
+
+- Games appearence
+
+
+Fatal fury 3: Road to the final victory - he was the sub-boss here.
+Real Bout Fatal fury 1
+Real Bout Fatal fury Special
+Real Bout Fatal fury 2: the new comers
+Real Bout Fatal fury Special: Dominated Mind (PSX only)
+Neogeo Battle Coliseum
+
+The King of Fighters 2002 - appears in the Chinesse level, round 2
+
+
+
+- Fun facts
+
+
+Heh, Chonshu 's family story is older than the Orochi one O_o China VS Japan lol
+
+In Fatal fury 3, when you pick Hon-fu, Chonshu says something like he would let Hon go, but after explaining
+everything, he says he has to kill him because he told him everything OMG
+
+Chonshu has a VERY ugly big portrait in RBS.... Though in most of the others (including the small portrait of
+RBS, he looks like a girl).
+
+Who said "Chonshu is hot"? O_o
+
+I bet it's Ryouga, once again...
+
+No, Chonshu doesn't eat burgers... IMO
+
+Why the hell Chonshu isn't in MOTW :P Could have been the 3rd Taekwondo-ka >:(
+
+I think there was an official art (not by Shinkiro) where Chonshu really looked like a girl. bleh.
+
+
+-------------------------------------------------------------------------------
+6- Thnx and fvx
+-------------------------------------------------------------------------------
+
+
+Special Thanks:
+--------------
+
+(in Mugenguild) Maria-Azul, Ken34, batman2004 for bug repport.
+
+Misamu for ripping the sprites.
+BaoJJ for sprite edits of time over, dizzy and win pose.
+
+Winane.
+Dark Saviour for his usefull progs.
+Neogouki (his Joe made me like MUGEN)
+Sander for the counter hit code.
+Big Eli King for hosting my MUGEN site
+Orochi KOf97 for helping out on timings years ago.
+Rumiko for the Andy review which was helpfull.
+Chloe and Smogon for unknown reasons.
+Shin Dio, Walter, UltraJP/Kami, Dadou, Fervicante.
+Ryouga for supporting the project, and for beeing the "Mezase Tenkaichi fan" of Chonshu.
+
+Sion for installing my new UG forum.
+
+SNK for the wonderfull Fatal fury 3 and the Real bout serie.
+Playmore or whatever, thanks for putting the twins in the latest game (NGBC).
+Akira Toriyama for the GENKIDAMA >:-P
+Elecbyte for Mugen.
+
+Special Fucks:
+-------------
+
+Pacific Angra.
+AznMystik.

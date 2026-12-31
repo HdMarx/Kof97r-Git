@@ -1,0 +1,40 @@
+[Info]
+Name         ="Chonshu"
+DisplayName  ="Chonshu"
+VersionDate  =03,09,2010
+MugenVersion =1.0
+Author       ="Juanxoc"
+Pal.Defaults =1
+
+[Files]
+Cmd      =Archivos/Chonshu.cmd
+Cns      =Constantes/Chonshu.cns
+St       =Constantes/Chonshu.cns
+StCommon =common1.cns
+Sprite   =Archivos/Chonshu.sff
+Anim     =Archivos/Chonshu.air
+Sound    =Archivos/Chonshu.snd
+pal1=Paletas/Chonshu01.act
+pal2=Paletas/Chonshu02.act
+pal3=Paletas/Chonshu03.act
+pal4=Paletas/Chonshu04.act
+pal5=Paletas/Chonshu05.act
+pal6=Paletas/Chonshu06.act
+st1=Constantes/Chonshu-N.cns
+st2=Constantes/Chonshu-Super.cns
+st3=Constantes/Chonshu-2-3.cns
+st4=Constantes/Chonshu-5000.cns
+;-----------------------------
+
+
+[Palette Keymap]
+x = 1 ;Press button X to select palette 1, etc.
+y = 2
+b = 3
+a = 4
+z = 5
+c = 6
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

@@ -1,0 +1,35 @@
+[Info]
+name = "yuri2003"
+displayname = "yuri"
+versiondate = 02,19,2004
+mugenversion = 04,14,2001
+author = "Juke kisaragi, Modified by Brazombie ( kof cub 2017 )"
+pal.defaults = 1
+
+[Files]
+cmd     = yuri.cmd
+cns     = yuri.cns
+st      = yuri.cns
+st2     = yuri_S.cns
+st3     = yuri_H.cns
+st4     = command.cns
+stcommon = common1.cns
+sprite  = yuri.sff
+anim    = yuri.air
+sound   = yuri.snd
+pal1    = act/yuri1.act
+pal2    = act/yuri2.act
+pal3    = act/yuri5.act
+pal4    = act/yuri3.act
+pal5    = act/yuri4.act
+pal6    = act/yuri6.act
+pal7    = act/yuri-shadow.act
+pal8    = act/yuri-blue.act
+pal9    = act/yuri-red.act
+pal10   = act/yuri-t-hada.act
+pal11   = act/yuri-t-hada2.act
+pal12   = act/yuri-gold.act
+
+;[Arcade]
+;intro.storyboard = intro.def
+;ending.storyboard = ending.def

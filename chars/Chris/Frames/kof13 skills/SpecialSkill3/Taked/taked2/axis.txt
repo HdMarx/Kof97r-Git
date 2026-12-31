@@ -1,0 +1,2 @@
+X axis: 76
+Y axis: 128

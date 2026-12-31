@@ -1,0 +1,32 @@
+; Character information
+[Info]
+displayname = "Athena Asamiya"
+name    = "Athena97"
+VersionDate=09,15,2000
+MugenVersion=07,31,2000
+Author="Conversion Wolrd - J.Lee"
+Pal.Defaults=1
+
+; Files for the character
+[Files]
+cmd     = athena97.cmd     ;Command set
+cns     = athena97.cns     ;Constants
+st      = athena97.cns     ;States
+st1     = athena97-1.cns   ;States
+st2     = athena97-2.cns   ;States
+st3     = athena97-s.cns   ;Striker code
+st4     = s-kensou.cns     ;Kensou
+st5     = s-chin.cns       ;Chin
+st6     = s-bao.cns        ;Bao
+st7     = s-kaoru.cns      ;Kaoru
+stcommon = common1.cns     ;Common states
+sprite  = athena97.sff     ;Sprite
+anim    = athena97.air     ;Animation
+sound   = athena97.snd
+pal1    = athena97.act     ;Palettes
+pal2    = red.act          ;98색
+pal3    = blue.act         ;파란색
+pal4    = dblue.act        ;짙은파란색
+pal5    = pink.act         ;분홍색
+pal6    = vir.act          ;보라색
+pal7    = black.act        ;검은색

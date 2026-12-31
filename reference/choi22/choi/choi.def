@@ -1,0 +1,22 @@
+;Ver. 1.041
+[Info]
+name    = "CHOI2222"
+displayname = "CHOI"
+author = "HÅh"
+pal.defaults = 1
+
+[Files]
+cmd     = choi.cmd
+cns     = choi-N.cns
+st      = choi-N.cns
+st1     = choi-S.cns
+st2     = choi-H.cns
+st3     = SNK-common.cns
+stcommon = common1.cns
+sprite  = choi.sff
+anim    = choi.air
+sound   = choi.snd
+pal1    = act/choi01.act
+pal2    = act/choi02.act
+pal4    = act/choi03.act
+pal5    = act/choi04.act

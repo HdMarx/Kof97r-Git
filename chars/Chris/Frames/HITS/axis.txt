@@ -1,0 +1,2 @@
+X axis: 95
+Y axis: 64

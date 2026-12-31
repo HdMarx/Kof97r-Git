@@ -1,0 +1,1890 @@
+;사이코 실드 약
+[Statedef 900]
+type    = S
+movetype= A
+physics = S
+poweradd= 100
+ctrl = 0
+velset = 0,0
+anim = 900
+
+; how lame, reversal dosent block projectiles....or it seems...
+[State 900, ProjectileSuck]
+type = HitDef
+trigger1 = time >= 0
+attr = S, SA                     ;Attribute: Standing, Normal Attack
+hitflag = P                    ;Flags of conditions that move can hit
+priority = 7, Hit                ;Attack priority: 0 (least) to 7 (most), 4 defa
+ult
+           			 ;Hit/Miss/Dodge type (Def: Hit)
+p1stateno = 906
+
+[State 1005, 4]
+type = Projectile
+trigger1 = AnimElem = 2
+projanim = 910
+projID = 910
+projhitanim = 911
+projremanim = 911
+projremovetime = 33
+projshadow = -1
+offset = 58, -75
+attr = S, SP
+damage   = 36,4
+animtype = Medium
+guardflag = MA
+pausetime = 5,9
+sparkno = 2
+sparkxy =  20, 0
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = Low
+ground.slidetime = 14
+ground.hittime  = 16
+ground.velocity = -4.5, -3
+air.animtype = Back
+air.velocity = -2.5,-5
+air.juggle = 3
+fall= 1
+fall.recover = 0
+
+[State 900, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0, 7
+
+[State 1100, 2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3,1
+channel = 0
+
+[State 1100, 5.1]
+type = Varset
+trigger1 = time = 0
+var(2) = 0
+
+[State 1100, 5.2]
+type = Varset
+trigger1 = projhit(910) = 1
+var(2) = 1
+
+[State 1100, e]
+type = ChangeState
+trigger1 = var(2) = 1
+value = 901
+
+[State 1100, e]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;사이코 실드 히트시 멈춤
+[Statedef 901]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+anim = 901
+
+[State 1100, e]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;사이코 실드 강
+[Statedef 905]
+type    = S
+movetype= A
+physics = S
+poweradd= 100
+ctrl = 0
+velset = 0,0
+anim = 905
+
+; how lame, reversal dosent block projectiles....or it seems...
+[State 900, ProjectileSuck]
+type = HitDef
+trigger1 = time >= 0
+attr = S, SA                     ;Attribute: Standing, Normal Attack
+hitflag = P                    ;Flags of conditions that move can hit
+priority = 7, Hit                ;Attack priority: 0 (least) to 7 (most), 4 defa
+ult
+           			 ;Hit/Miss/Dodge type (Def: Hit)
+p1stateno = 906
+
+[State 1005, 4]
+type = Projectile
+trigger1 = AnimElem = 2
+projanim = 910
+projID = 910
+projhitanim = 911
+projremanim = 911
+projremovetime = 52
+projshadow = -1
+offset = 58, -75
+attr = S, SP
+damage   = 36,4
+animtype = Medium
+guardflag = MA
+pausetime = 5,9
+sparkno = 2
+sparkxy =  20, 0
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = Low
+ground.slidetime = 14
+ground.hittime  = 16
+ground.velocity = -4.5, -3
+air.animtype = Back
+air.velocity = -2.5,-5
+air.juggle = 3
+fall= 1
+fall.recover = 0
+
+[State 900, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0, 7
+
+[State 1100, 2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3,1
+channel = 0
+
+[State 1100, 5.1]
+type = Varset
+trigger1 = time = 0
+var(2) = 0
+
+[State 1100, 5.2]
+type = Varset
+trigger1 = projhit(910) = 1
+var(2) = 1
+
+[State 1100, e]
+type = ChangeState
+trigger1 = var(2) = 1
+value = 901
+
+[State 1100, e]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;사이코 실드 반사
+[Statedef 906]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+
+[State 906, 2]
+type = Projectile
+trigger1 = Time = 0
+projanim = 1502
+projhitanim = 1006
+projsparkxy =  0, 0
+offset = 20, -73
+velocity = 8, 0
+projremovetime = -1
+projshadow = -1
+; HitDef part of projectile info
+attr = A, SP
+animtype  = up
+getpower = 0,0
+givepower = 20,10
+damage    = 80,9
+guardflag = MA
+hitflag = MAF
+pausetime = 0,6
+sparkxy =  20, -13
+sparkno = 3
+hitsound   = 5,4
+guardsound = 6,0
+ground.type = Hight
+ground.slidetime = 15
+ground.hittime  = 20
+ground.Velocity = -3,-8
+Air.Velocity = -2,-7
+air.juggle = 3
+fall = 1
+fall.recover = 0
+
+[State 906, e]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;사이코볼 -약-
+[Statedef 1000]
+type    = S
+movetype= A
+physics = S
+poweradd= 100
+ctrl = 0
+velset = 0,0
+anim = 1000
+
+[State 1000, 1]
+type = PlaySnd
+trigger1 = animelem = 4
+value = 0, 5
+
+[State 1000, voice]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3,0
+channel = 0
+
+[State 1000, 3]
+type = Projectile
+trigger1 = AnimElem = 5, -1
+projanim = 1005
+projhitanim = 1006
+projshadow = -1
+offset = 23, -58
+velocity = 5
+; HitDef part of projectile info
+attr = S, SP
+damage   = 36,4
+animtype = Medium
+guardflag = MA
+pausetime = 0,9
+sparkno = 3
+sparkxy =  20, 0
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = Low
+ground.slidetime = 14
+ground.hittime  = 16
+ground.velocity = -8
+air.animtype = Back
+air.velocity = -2.5,-5
+air.juggle = 3
+
+[State 1000, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;사이코볼 -강-
+[Statedef 1005]
+type    = S
+movetype= A
+physics = S
+poweradd= 100
+velset = 0,0
+ctrl = 0
+anim = 1000
+
+[State 1005, 1]
+type = VelSet
+trigger1 = Time = 0
+trigger1 = Vel X > 0
+x = 0
+
+[State 1005, 2]
+type = PlaySnd
+trigger1 = animelem = 4
+value = 0, 5
+
+[State 1005, voice]
+type = PlaySnd
+trigger1 = Time = 1
+value = 3,0
+channel = 0
+
+[State 1005, 4]
+type = Projectile
+trigger1 = AnimElem = 5, -1
+projanim = 1005
+projhitanim = 1006
+projshadow = -1
+offset = 23, -58
+velocity = 6.5
+; HitDef part of projectile info
+attr = S, SP
+damage   = 36,4
+animtype = Medium
+guardflag = MA
+pausetime = 0,9
+sparkno = 3
+sparkxy =  20, 0
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = Low
+ground.slidetime = 14
+ground.hittime  = 16
+ground.velocity = -8
+air.animtype = Back
+air.velocity = -2.5,-5
+air.juggle = 3
+
+[State 1005, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;υ사이코 실드
+[Statedef 1100]
+type    = S
+movetype= A
+physics = S
+poweradd= 100
+ctrl = 0
+anim = 1100
+
+; how lame, reversal dosent block projectiles....or it seems...
+[State 1750, ProjectileSuck]
+type = HitDef
+trigger1 = time >= 0
+attr = S, SA                     ;Attribute: Standing, Normal Attack
+hitflag = P                    ;Flags of conditions that move can hit
+priority = 7, Hit                ;Attack priority: 0 (least) to 7 (most), 4 defa
+ult
+           			 ;Hit/Miss/Dodge type (Def: Hit)
+p1stateno = 1101
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 1
+anim = 1110
+id = 1110
+pos = 25,-58
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 3
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 2
+anim = 1111
+id = 1110
+pos = 23,-50
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 3
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 3
+anim = 1110
+id = 1110
+pos = 22,-73
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 3
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 4
+anim = 1111
+id = 1110
+pos = -25,-98
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 2
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 5
+anim = 1110
+id = 1110
+pos = -30,-80
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 2
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 6
+anim = 1111
+id = 1110
+pos = -25,-98
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 2
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 7
+anim = 1210
+id = 1111
+pos = 47,-60
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+
+[State 1100, 1]
+type = Explod
+trigger1 = animelem = 7
+anim = 1211
+id = 1111
+pos = 47,-60
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+
+[State 1100, 4]
+type = HitDef
+trigger1 = AnimElem = 7
+trigger2 = AnimElem = 9
+trigger3 = AnimElem = 11
+attr = A, NA
+damage   = 30
+guardflag = HA
+pausetime = 5,10
+sparkxy =  -5,-70
+sparkno = 3
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 65
+ground.velocity = -8.5
+air.velocity = -8.7,-3.5
+airguard.velocity = -3.4,-2.6
+fall = 1
+
+[State 1100, 5]
+type = HitDef
+trigger1 = AnimElem = 13
+attr = A, NA
+damage   = 40
+guardflag = HA
+pausetime = 4,4
+sparkxy =  -5,-70
+sparkno = 3
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -8.5,-3.5
+air.type = Low
+air.velocity = -5.3,-4
+guard.velocity = -4
+airguard.velocity = -4.5, -3
+fall = 1
+
+[State 1100, 1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0, 3
+
+[State 1100, 2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3,1
+channel = 0
+
+[State 1100, 3]
+type = HitDef
+trigger1 = AnimElem = 6
+attr = A, NA
+damage   = 80
+guardflag = HA
+pausetime = 15,15
+sparkxy =  -5,-70
+sparkno = 3
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -6,-4
+air.type = Low
+air.velocity = -6,-3.5
+guard.velocity = -9
+airguard.velocity = -4.5, -3
+fall = 1
+
+[State 1016, 1]
+type = Playsnd
+trigger1 = animelem = 7
+value = 52, 0
+
+[State 1100, 3]
+type = VelSet
+trigger1 = Time = [9, 15]
+x = 5
+
+[State 1100, 3]
+type = VelSet
+trigger1 = time >= 16
+x = 0
+
+[State 1100, 5];slow down after hit
+type = Pause
+trigger1 = Var(2) = 1
+trigger1 = timemod = 3,0
+trigger1 = time <= 48
+time = 1
+movetime = 0
+
+[State 1100, 5.1]
+type = Varset
+trigger1 = time = 0
+var(2) = 0
+
+[State 1100, 5.2]
+type = Varset
+trigger1 = MoveHit
+var(2) = 1
+
+[State 1100, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+;υ사이코 실드 반사
+[Statedef 1101]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+
+[State 1101, 2]
+type = Projectile
+trigger1 = Time = 0
+projanim = 1502
+projhitanim = 1006
+projsparkxy =  0, 0
+offset = 20, -53
+velocity = 8, 0
+projremovetime = -1
+; HitDef part of projectile info
+attr = A, SP
+animtype  = up
+getpower = 0,0
+givepower = 20,10
+damage    = 90,9
+guardflag = MA
+hitflag = MAF
+pausetime = 0,6
+sparkxy =  20, -13
+sparkno = 3
+hitsound   = 5,4
+guardsound = 6,0
+ground.type = Hight
+ground.slidetime = 15
+ground.hittime  = 20
+Ground.Velocity = 0,-10
+Air.Velocity = -3,-9
+air.juggle = 3
+fall = 1
+fall.recover = 0
+
+[State 1100, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;υ사이코 실드.proj
+[Statedef 1200]
+type    = S
+movetype= I
+physics = S
+poweradd= 100
+ctrl = 0
+anim = 1200
+
+[State 1016, 1]
+type = Explod
+trigger1 = animelem = 1
+anim = 1110
+id = 1111
+pos = 25,-58
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 3
+
+[State 1016, 1]
+type = Explod
+trigger1 = animelem = 2
+anim = 1111
+id = 1110
+pos = 23,-50
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 3
+
+[State 1016, 1]
+type = Explod
+trigger1 = animelem = 3
+anim = 1111
+id = 1110
+pos = 22,-73
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 3
+
+[State 1200, 3]
+type = ChangeState
+trigger1 = Animtime = 0
+value = 1201
+
+;υ사이코 실드
+[Statedef 1201]
+type    = A
+movetype= A
+physics = N
+velset = 7,-5
+ctrl = 0
+anim = 1201
+
+[State 1201, 1]
+type = Explod
+trigger1 = animelem = 1
+anim = 1110
+id = 1111
+pos = -25,-98
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 7
+
+[State 1201, 1]
+type = Explod
+trigger1 = animelem = 2
+anim = 1110
+id = 1111
+pos = -30,-80
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = 4
+
+[State 1201, 1]
+type = Explod
+trigger1 = animelem = 3
+anim = 1110
+id = 1111
+pos = -25,-98
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+removetime = -1
+
+[State 1201, 3]
+type = Gravity
+trigger1 = 1
+
+[State 1201, 3]
+type = RemoveExplod
+trigger1 = pos y >= 0
+trigger1 = vel y > 0
+id = 1111
+
+[State 1201, 1]
+type = Playsnd
+trigger1 = time = 0
+value = 3, 1
+
+[State 1201, 6]
+type = ChangeState
+trigger1 = pos y >= 0
+trigger1 = vel y > 0
+value = 1202
+
+υ사이코 실드
+[Statedef 1202]
+type    = S
+movetype= A
+physics = S
+velset = 0,0
+anim = 1202
+
+[State 1202, 1]
+type = Explod
+trigger1 = time = 0
+anim = 1211
+id = 1111
+pos = 47,-60
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+
+[State 1202, 1]
+type = Explod
+trigger1 = time = 0
+anim = 1210
+id = 1111
+pos = 47,-60
+ontop = 1
+ignorehitpause = 0
+bindtime = -1
+
+; how lame, reversal dosent block projectiles....or it seems...
+[State 1202, ProjectileSuck]
+type = HitDef
+trigger1 = time >= 0
+attr = S, SA                     ;Attribute: Standing, Normal Attack
+hitflag = P                    ;Flags of conditions that move can hit
+priority = 7, Hit                ;Attack priority: 0 (least) to 7 (most), 4 defa
+ult
+           			 ;Hit/Miss/Dodge type (Def: Hit)
+p1stateno = 1101
+
+[State 1202, 4]
+type = HitDef
+trigger1 = AnimElem = 1
+trigger2 = AnimElem = 3
+trigger3 = AnimElem = 6
+attr = A, NA
+damage   = 30
+guardflag = HA
+pausetime = 5,10
+sparkxy =  -5,-70
+sparkno = 3
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 55
+ground.velocity = -8
+air.velocity = -7.7,-3.5
+airguard.velocity = -3.4,-2.6
+fall = 1
+
+[State 1202, 5]
+type = HitDef
+trigger1 = AnimElem = 8
+attr = A, NA
+damage   = 40
+guardflag = HA
+pausetime = 4,4
+sparkxy =  -5,-70
+sparkno = 3
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 15
+ground.hittime  = 20
+ground.velocity = -8.5,-3.5
+air.type = Low
+air.velocity = -5.3,-4
+guard.velocity = -4
+airguard.velocity = -4.5, -3
+fall = 1
+
+[State 1202, 5];slow down after hit
+type = Pause
+trigger1 = Var(2) = 1
+trigger1 = timemod = 3,0
+trigger1 = time <= 48
+time = 1
+movetime = 0
+
+[State 1202, 5.1]
+type = Varset
+trigger1 = time = 0
+var(2) = 0
+
+[State 1202, 5.2]
+type = Varset
+trigger1 = MoveHit
+var(2) = 1
+
+[State 1202, 1]
+type = Playsnd
+trigger1 = time = 0
+value = 52, 0
+
+[State 1202, 1]
+type = Playsnd
+trigger1 = time = 0
+value = 0,7
+channel = 0
+
+[State 1202, 1]
+type = PosSet
+trigger1 = time >= 0
+y = 0
+
+[State 1202, 3]
+type = ChangeState
+trigger1 = Animtime = 0
+value = 0
+ctrl = 1
+
+;사이코 소드 약
+[Statedef 1300]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+ctrl = 0
+velset = 0, 0
+anim = 1300
+PowerAdd = 30
+
+[State 1300, 1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 3, 3
+channel = 0
+
+
+[State 1300, 2]
+type = PlaySnd
+trigger1 = time = 6
+value = 0, 4
+
+[state 1300, 3]
+type = nothitby
+trigger1 = Time = 0
+time = 10
+value = SA
+
+[State 1300, 4]
+type = HitDef
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 4
+trigger3 = AnimElem = 5
+trigger4 = AnimElem = 6
+trigger5 = AnimElem = 7
+attr = A, SA
+animtype = Hard
+damage = 20, 3
+guardflag = MA
+hitflag = MAF
+getpower  = 10,5
+givepower = 10,5
+pausetime = 3, 3
+sparkno = 3
+sparkxy = -20, -80
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = Hight
+guard.slidetime = 6
+ground.hittime  = 15
+ground.velocity = -2.3, -6
+air.velocity = -2.3, -7
+air.juggle  = 15
+fall = 1
+fall.recover = 0
+
+[State 1300, 5]
+type = PosAdd
+trigger1 = Time = [6, 15]
+x = 2
+
+[State 1300, 6]
+type = VelSet
+trigger1 = Time = 6
+y = -5.5
+
+[State 1300, 7]
+type = VelAdd
+trigger1 = Time >= 6
+trigger1 = Pos Y < -3
+y = .32
+
+[State 1300, 8]
+type = Projectile
+trigger1 = Time = 0
+projanim = 1305
+offset = -8, -87
+velocity = 0, 0
+projremovetime = 1
+
+[State 1300, 9]
+type = Projectile
+trigger1 = Time = 1
+projanim = 1305
+offset = -15, -92
+velocity = 0, 0
+projremovetime = 1
+
+[State 1300, 10]
+type = Projectile
+trigger1 = Time = 2
+projanim = 1305
+offset = 48, -19
+velocity = 0, 0
+projremovetime = 2
+
+[State 1300, 11]
+type = Projectile
+trigger1 = Time = 4
+projanim = 1305
+offset = 43, -30
+velocity = 0, 0
+projremovetime = 1
+
+[State 1300, 12]
+type = Projectile
+trigger1 = Time = 5
+projanim = 1305
+offset = 35, -110
+velocity = 0, 0
+projremovetime = 1
+
+[State 1300, 13]
+type = Projectile
+trigger1 = Time = 6
+projanim = 1306
+offset = 23, -115
+velocity = 2, -3
+projremovetime = 5
+
+[State 1300, 14]
+type = Projectile
+trigger1 = Time = 11
+projanim = 1307
+offset = 23, -115
+velocity = 2, -1
+projremovetime = 5
+
+[State 1300, 15]
+type = Projectile
+trigger1 = Time = 16
+trigger2 = Time = 21
+projanim = 1307
+offset = 23, -115
+velocity = 0, -0.3
+projremovetime = 5
+
+[State 1300, 16]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 1100, 0
+
+[State 1300, 17]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1100, 1
+
+[State 1300, 18]
+type = ChangeState
+trigger1 = Time > 10
+trigger1 = Vel Y > 0
+value = 1301
+
+;사이코 소드 강
+[Statedef 1310]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+ctrl = 0
+velset = 0, 0
+anim = 1310
+PowerAdd = 30
+
+[State 1310, 1]
+type = PlaySnd
+trigger1 = time = 6
+value = 0, 4
+
+
+[State 1310, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 3, 3
+channel = 0
+
+[state 1310, 3]
+type = nothitby
+trigger1 = Time = 0
+time = 10
+value = SA
+
+[State 1310, 4]
+type = HitDef
+trigger1 = AnimElem = 3
+trigger2 = AnimElem = 4
+trigger3 = AnimElem = 5
+trigger4 = AnimElem = 6
+trigger5 = AnimElem = 7
+trigger6 = AnimElem = 8
+trigger7 = time = 11
+trigger8 = time = 12
+attr = A, SA
+animtype = Hard
+damage = 20, 3
+guardflag = MA
+hitflag = MAF
+getpower  = 10,5
+givepower = 10,5
+pausetime = 3, 3
+sparkno = 3
+sparkxy = -20, -80
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = Hight
+guard.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -2, -10
+air.velocity = -3, -6
+air.juggle  = 15
+fall = 1
+fall.recover = 0
+
+[State 1310, 5]
+type = PosAdd
+trigger1 = Time = [6, 21]
+x = 2
+
+[State 1310, 6]
+type = PosAdd
+trigger1 = Time = [22, 31]
+x = 0.7
+
+[State 1310, 7]
+type = VelSet
+trigger1 = Time = 6
+y = -5.2
+
+[State 1310, 8]
+type = VelAdd
+trigger1 = Time >= 18
+trigger1 = Pos Y < -3
+y = .32
+
+[State 1310, 9]
+type = Projectile
+trigger1 = Time = 0
+projanim = 1305
+offset = -8, -87
+velocity = 0, 0
+projremovetime = 1
+
+[State 1310, 10]
+type = Projectile
+trigger1 = Time = 1
+projanim = 1305
+offset = -15, -92
+velocity = 0, 0
+projremovetime = 1
+
+[State 1310, 11]
+type = Projectile
+trigger1 = Time = 2
+projanim = 1305
+offset = 48, -19
+velocity = 0, 0
+projremovetime = 2
+
+[State 1310, 12]
+type = Projectile
+trigger1 = Time = 4
+projanim = 1305
+offset = 43, -30
+velocity = 0, 0
+projremovetime = 1
+
+[State 1310, 13]
+type = Projectile
+trigger1 = Time = 5
+projanim = 1305
+offset = 35, -110
+velocity = 0, 0
+projremovetime = 1
+
+[State 1310, 14]
+type = Projectile
+trigger1 = Time = 6
+projanim = 1306
+offset = 23, -115
+velocity = 2, -6
+projremovetime = 5
+
+[State 1310, 15]
+type = Projectile
+trigger1 = Time = 11
+trigger2 = Time = 16
+projanim = 1307
+offset = 23, -115
+velocity = 2, -3
+projremovetime = 5
+
+[State 1310, 16]
+type = Projectile
+trigger1 = Time = 21
+trigger2 = Time = 26
+projanim = 1307
+offset = 23, -115
+velocity = 0.3, -1.5
+projremovetime = 5
+
+[State 1310, 17]
+type = Projectile
+trigger1 = Time = 31
+trigger2 = Time = 36
+projanim = 1307
+offset = 23, -115
+velocity = 0, -1
+projremovetime = 5
+
+[State 1310, 18]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 1100, 0
+
+[State 1310, 19]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1100, 1
+
+[State 1310, 20]
+type = ChangeState
+trigger1 = Time > 10
+trigger1 = Vel Y > 0
+value = 1301
+
+;---------------------------------------------------------------------------
+;착지중
+[Statedef 1301]
+type    = A
+movetype= A
+physics = N
+juggle  = 0
+ctrl = 0
+velset = 0,0
+anim = 1301
+
+[State 1301, 1]
+type = Projectile
+trigger1 = Time = 0
+projanim = 1308
+offset = 23, -115
+velocity = 0, 0
+projremovetime = 26
+
+[State 1301, 2]
+type = VelAdd
+trigger1 = Pos Y < -5
+y = .3
+
+[State 1301, 3]
+type = VelSet
+trigger1 = Pos Y >= -5
+y = 0
+x = 0
+
+[State 1301, 4]
+type = PosSet
+trigger1 = Pos Y >= -5
+y = 0
+
+[State 1301, 5]
+type = ChangeState
+trigger1 = Pos Y = 0
+value = 1303
+
+;착지
+[Statedef 1303]
+type    = A
+movetype= A
+physics = N
+juggle  = 0
+ctrl = 0
+velset = 0,0
+anim = 1303
+
+[State 1303, 1]
+type = PosSet
+trigger1 = time = 0
+y = 0
+
+[State 1303, 2]
+type = ChangeState
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;피닉스 애로우
+[Statedef 1400]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+velset = 0, 0
+anim = 1400
+velset = 0, 0
+PowerAdd = 30
+
+[State 1400, 1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1200, 0
+
+[State 1400, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 3, 2
+channel = 0
+
+[State 1400, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1401
+
+;---------------------------------------------------------------------------
+;피닉스 애로우 하강중
+[Statedef 1401]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+anim = 1401
+velset = 0, 0
+
+
+[State 1401, 1]
+type = PlaySnd
+trigger1 = animelem = 1
+value = 0, 6
+
+[State 1401, 2]
+type = HitDef
+trigger1 = AnimElem= 1
+trigger2 = AnimElem= 2
+trigger3 = AnimElem= 3
+trigger4 = AnimElem= 4
+trigger5 = AnimElem= 5
+trigger6 = AnimElem= 6
+trigger7 = AnimElem= 7
+trigger8 = AnimElem= 8
+attr = A, SA
+animtype = hard
+damage = 30, 3
+guardflag = MA
+hitflag = MAF
+getpower  = 10,5
+givepower = 10,5
+pausetime = 3, 3
+sparkno = 3
+sparkxy = -20, -40
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = High
+guard.slidetime = 23
+ground.hittime  = 24
+ground.velocity = -1
+air.velocity = -1
+
+[State 1401, 3]
+type = Explod
+trigger1 = Time = 0
+anim = 1405
+ID = 1400
+pos = 0, 0
+postype = p1
+facing = 1
+bindtime = -1
+vel = 0, 0
+removetime = -1
+sprpriority = 0
+ontop = 0
+
+[State 1401, 4]
+type = PosAdd
+trigger1 = Time > 0
+x = 3
+
+[State 1401, 5]
+type = PosAdd
+trigger1 = Time > 0
+y = 7
+
+[State 1401, 6]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1400, 1
+
+[State 1401, 7]
+type = RemoveExplod
+trigger1 = Pos Y > 30
+ID = 1400
+
+[State 1401, 8]
+type = Explod
+trigger1 = Pos Y > 30
+anim = 1406
+ID = 1402
+pos = 0, 0
+postype = p1
+facing = 1
+vel = 0, 0
+removetime = -2
+sprpriority = 0
+ontop = 0
+
+[State 1401, 9]
+type = ChangeState
+trigger1 = Pos Y > 30
+value = 1402
+
+;---------------------------------------------------------------------------
+;피닉스 애로 착지
+[Statedef 1402]
+type    = C
+movetype= A
+physics = S
+anim = 1402
+velset = 8, 0
+
+[State 1402, 1]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1402, 2]
+type = VelAdd
+trigger1 = Vel X > 0.2
+x = -.25
+
+[State 1402, 3]
+type = VelSet
+trigger1 = Vel X <= 0.2
+x = 0
+
+[State 1402, 4]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 12
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;피닉스 애로 강
+[Statedef 1410]
+type    = A
+movetype= A
+physics = N
+ctrl = 0
+velset = 0, 0
+anim = 1410
+velset = 0, 0
+PowerAdd = 30
+
+[State 1400, 1]
+type = PlaySnd
+trigger1 = Time = 0
+value = 3, 2
+channel = 0
+
+[State 1410, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1200, 0
+
+[State 1410, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1411
+
+;---------------------------------------------------------------------------
+;하강중
+[Statedef 1411]
+type    = A
+movetype= A
+physics = N
+juggle  = 8
+anim = 1401
+velset = 0, 0
+
+
+[State 1411, 1]
+type = PlaySnd
+trigger1 = animelem = 1
+value = 0, 6
+
+[State 1411, 2]
+type = HitDef
+trigger1 = AnimElem= 1
+trigger2 = AnimElem= 2
+trigger3 = AnimElem= 3
+trigger4 = AnimElem= 4
+trigger5 = AnimElem= 5
+trigger6 = AnimElem= 6
+trigger7 = AnimElem= 7
+trigger8 = AnimElem= 8
+attr = A, SA
+animtype = Light
+damage = 30, 3
+guardflag = MA
+hitflag = MAF
+getpower  = 10,5
+givepower = 10,5
+pausetime = 3, 3
+sparkno = 2
+sparkxy = -20, -40
+hitsound   = 5,3
+guardsound = 6,0
+ground.type = Hight
+guard.slidetime = 24
+ground.hittime  = 24
+ground.velocity = -1
+air.velocity = -1
+
+[State 1411, 3]
+type = Explod
+trigger1 = Time = 0
+anim = 1405
+ID = 1400
+pos = 0, 0
+postype = p1
+facing = 1
+bindtime = -1
+vel = 0, 0
+removetime = -1
+sprpriority = 0
+ontop = 0
+
+[State 1411, 4]
+type = PosAdd
+trigger1 = Time > 0
+x = 6
+
+[State 1411, 5]
+type = PosAdd
+trigger1 = Time > 0
+y = 7
+
+[State 1411, 6]
+type = PlaySnd
+trigger1 = Time = 0
+value = 1200, 1
+
+[State 1411, 7]
+type = RemoveExplod
+trigger1 = Pos Y > 30
+ID = 1400
+
+[State 1411, 8]
+type = Explod
+trigger1 = Pos Y > 30
+anim = 1406
+ID = 1402
+pos = 0, 0
+postype = p1
+facing = 1
+vel = 0, 0
+removetime = -2
+sprpriority = 0
+ontop = 0
+
+[State 1411, 9]
+type = ChangeState
+trigger1 = Pos Y > 30
+value = 1412
+
+;---------------------------------------------------------------------------
+;착지
+[Statedef 1412]
+type    = C
+movetype= A
+physics = S
+anim = 1412
+velset = 8, 0
+facep2 = 1
+
+[State 1412, 1]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = C, SA
+animtype  = Hard
+damage = 60, 6
+guardflag = MA
+hitflag = MAF
+getpower  = 10,5
+givepower = 10,5
+pausetime = 3, 3
+sparkno = 2
+sparkxy = -20, -50
+hitsound   = 5,4
+guardsound = 6,0
+ground.type = Trip
+guard.slidetime = 12
+ground.hittime  = 24
+ground.velocity = -5.5,-3
+air.velocity = -5.5, -4
+fall = 1
+fall.recover = 0
+
+[State 1412, 2]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 1412, 3]
+type = VelAdd
+trigger1 = Vel X > 0.2
+x = -.1
+
+[State 1412, 4]
+type = VelSet
+trigger1 = Vel X <= 0.2
+x = 0
+
+[State 1412, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 12
+ctrl = 1
+
+
+;사이코 슛(약)
+[Statedef 1500]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+velset = 0, 0
+anim = 1500
+juggle = 4
+PowerAdd = 30
+
+[State 1500, 1]
+type = Projectile
+trigger1 = Time = 19
+projanim = 1501
+offset = 20, -65
+velocity = 0, 0
+projremovetime = 7
+
+[State 1500, 2]
+type = Projectile
+trigger1 = Time = 26
+projanim = 1502
+projhitanim = 1006
+projsparkxy =  0, 0
+offset = 20, -65
+velocity = 4, 0
+projremovetime = -1
+; HitDef part of projectile info
+attr = A, SP
+animtype  = Hard
+getpower = 0,0
+givepower = 20,10
+damage    = 90,9
+guardflag = MA
+hitflag = MAF
+pausetime = 0,6
+sparkxy =  20, -13
+sparkno = 3
+hitsound   = 5,4
+guardsound = 6,0
+ground.type = high
+ground.slidetime = 15
+ground.hittime  = 20
+Ground.Velocity = -2,-7
+Air.Velocity = -2,-6
+air.juggle = 7
+fall = 1
+fall.recover = 0
+
+[State 1500, 3]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3, 1
+channel = 0
+
+[State 1500, 4]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 0, 9
+
+[State 1500, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;사이코 슛 강
+[Statedef 1505]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+velset = 0, 0
+anim = 1505
+juggle = 4
+PowerAdd = 30
+
+[State 1505, 1]
+type = Projectile
+trigger1 = Time = 27
+projanim = 1501
+offset = 20, -65
+velocity = 0, 0
+projremovetime = 7
+
+[State 1505, 2]
+type = Projectile
+trigger1 = Time = 34
+projanim = 1502
+projhitanim = 1006
+offset = 20, -65
+velocity = 7, 0
+projremovetime = -1
+; HitDef part of projectile info
+attr = A, SP
+animtype  = Hard
+getpower = 0,0
+givepower = 20,10
+damage    = 90,9
+guardflag = MA
+hitflag = MAF
+pausetime = 0,6
+sparkxy =  20, -13
+sparkno = 3
+hitsound   = 5,4
+guardsound = 6,0
+ground.type = high
+ground.slidetime = 15
+ground.hittime  = 20
+Ground.Velocity = -2,-8
+Air.Velocity = -2,-7
+air.juggle = 7
+fall = 1
+fall.recover = 0
+
+[State 1505, 3]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 3, 1
+channel = 0
+
+[State 1505, 4]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 0, 9
+
+[State 1505, 5]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;사이킥 텔레포트
+;시작
+[Statedef 1600]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+velset = 0, 0
+anim = 1600
+
+[State 1600, 1]
+type = PlaySnd
+trigger1 = Time = 6
+value = 3, 4
+channel = 0
+
+[State 1300, 2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1602
+
+;---------------------------------------------------------------------------
+;대쉬
+[Statedef 1602]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+velset = 0, 0
+anim = 1603
+
+[State 1602, 4]
+type = NotHitBy
+trigger1 =  1
+value = , NT,ST,HT, SP, HP
+time = 2
+
+[State 1602, 1]
+type = Explod
+trigger1 = Time = 0
+anim = 1601
+ID = 1601
+pos = 0, 0
+postype = p1
+facing = 1
+vel = 0, 0
+removetime = -2
+sprpriority = 0
+ontop = 0
+
+[State 1602, 1]
+type = Explod
+trigger1 = Time = 1
+anim = 1601
+ID = 1602
+pos = 0, 0
+postype = p1
+facing = 1
+vel = 0, 0
+removetime = -2
+sprpriority = -1
+ontop = 0
+
+[State 1602, 2]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1602, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0, 10
+
+[State 1602, 3]
+type = AfterImage
+trigger1 = Time = 2
+length = 11
+PalBright   =   0,0,0
+PalContrast = 255,255,255
+PalAdd      =   0,  0,  0
+PalMul      =  1,1,1
+Time = 16
+
+
+[State 1602, 4]
+type = PosAdd
+trigger1 = Time = [2, 12]
+x = 13
+
+[State 1602, 5]
+type = ChangeAnim
+trigger1 = Time = 12
+value = 1604
+
+[State 1602, 6]
+type = ChangeState
+trigger1 = Anim = 1604
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+;시작
+[Statedef 1610]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+velset = 0, 0
+anim = 1600
+
+[State 1610, 1]
+type = PlaySnd
+trigger1 = Time = 6
+value = 3, 4
+channel = 0
+
+[State 1310, 2]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1612
+
+;---------------------------------------------------------------------------
+;대쉬
+[Statedef 1612]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+velset = 0, 0
+anim = 1603
+
+[State 1612, 4]
+type = NotHitBy
+trigger1 =  1
+value = , NT,ST,HT, SP, HP
+time = 2
+
+[State 1612, 1]
+type = Explod
+trigger1 = Time = 0
+anim = 1601
+ID = 1611
+pos = 0, 0
+postype = p1
+facing = 1
+vel = 0, 0
+removetime = -2
+sprpriority = 0
+ontop = 0
+
+[State 1612, 1]
+type = Explod
+trigger1 = Time = 1
+anim = 1601
+ID = 1612
+pos = 0, 0
+postype = p1
+facing = 1
+vel = 0, 0
+removetime = -2
+sprpriority = -1
+ontop = 0
+
+[State 1612, 2]
+type = PlaySnd
+trigger1 = Time = 0
+value = 0, 10
+
+[State 1612, 3]
+type = AfterImage
+trigger1 = Time = 2
+length = 11
+PalBright   =   0,0,0
+PalContrast = 255,255,255
+PalAdd      =   0,  0,  0
+PalMul      =  1,1,1
+Time = 22
+
+
+[State 1612, 2]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1612, 4]
+type = PosAdd
+trigger1 = Time = [2, 22]
+x = 13
+
+[State 1612, 5]
+type = ChangeAnim
+trigger1 = Time = 22
+value = 1604
+
+[State 1612, 6]
+type = ChangeState
+trigger1 = Anim = 1604
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+

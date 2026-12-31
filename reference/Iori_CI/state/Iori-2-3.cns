@@ -1,0 +1,4263 @@
+;-----------------------------------------------------------------------------
+[Statedef -2];忢帪娔帇僗僥乕僩(憡庤偵峴摦傪惂屼偝傟偰傕娭學柍偔忢偵幚峴偝傟傞)
+;-----------------------------------------------------------------------------
+;-----------------------------------------------------------------------------
+[State -2,人物模式设置]
+type = varset
+trigger1 = 1
+var(23) = 0          ;0 = 普通(P数对应狂暴1-5)，1-5对应所有P数统一固定暴走,等级(1-5);6-10对应普通狂暴之后统一转变位为固定对应等级的暴走,但不会固定暴走
+
+[State -2,暴走设置]
+type = varset
+trigger1 = 1
+var(24) = 0        ;0 =无，1=一败固定暴走    
+
+[State -2,BC颜色设置]
+type = varset
+trigger1 = 1
+var(55) = 1          ;1=红色Red,0= 蓝色Blue
+
+[State -2,高性能开关]
+type = varset
+trigger1 = 1
+var(34) = 0;2;0          ;level 1-4, 0 = off
+
+[State -2,受擊回氣]
+type = varset
+trigger1 = 1
+var(11) = 0          ;1=偏大,2=最大,0=正常
+
+[state -2,回气]
+type = Varset
+trigger1 = 1
+var(9) = 0            ; 1=缓慢回气,2=快速回气,3=满气,0=关闭
+
+[state -2,回血]
+type = Varset
+trigger1 = 1
+var(7) = 0           ;  1=缓慢回血,2=快速回血,0=关闭
+
+[state -2,底力]
+type = Varset
+trigger1 = 1
+var(12) = 1           ;  1=正常底力,2=超强底力,3=反底力,0=关闭
+
+[State -2,無敵]
+type = varset
+trigger1 = 1
+var(8) = 0          ;0-OFF(關閉),1-NA(普通(有後搖),2-AA(所有攻擊),>=3時離開攻擊狀態會增加設置數字-3的時間
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && (gethitvar(animtype) = [0,1])
+trigger1 = var(11) = 0 
+value = 45
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 2
+trigger1 = var(11) = 0
+value = 55
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 3
+trigger1 = var(11) = 0 
+value = 70
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 4
+trigger1 = var(11) = 0 
+value = 90
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 5
+trigger1 = var(11) = 0
+value = 105
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && (gethitvar(animtype) = [0,1])
+trigger1 = var(11) = 1
+value = 55
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 2
+trigger1 = var(11) = 1
+value = 70
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 3
+trigger1 = var(11) = 1
+value = 85
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 4
+trigger1 = var(11) = 1
+value = 100
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 5
+trigger1 = var(11) = 1
+value = 115
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && (gethitvar(animtype) = [0,1])
+trigger1 = var(11) = 2 
+value = 65
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 2
+trigger1 = var(11) = 2
+value = 80
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 3
+trigger1 = var(11) = 2
+value = 95
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 4
+trigger1 = var(11) = 2
+value = 115
+ignorehitpause = 1
+
+[State -2]
+type = poweradd
+triggerall = movetype = H
+triggerall = stateno != [120,159]
+trigger1 = time = 0 && gethitvar(animtype) = 5
+trigger1 = var(11) = 2
+value = 130
+ignorehitpause = 1
+;---------------------------------------------------------------------------------------------
+[State Not]
+type = NotHitBy
+trigger1 = var(8) >= 1 
+trigger1 = movetype = A
+value = SCA
+time = var(8)
+ignorehitpause = 1
+
+[State Not]
+type = NotHitBy
+trigger1 = var(21) >= 4 || (var(21) && palno >= 6)
+trigger1 = movetype = A
+value = SCA
+ignorehitpause = 1
+
+[State -2]
+type = defenceMulSet
+triggerall = life <= lifemax*.3
+trigger1 = var(12) = 1
+value = 0.39
+
+[State -2]
+type = defenceMulSet
+triggerall = life <= lifemax*.31
+trigger1 = var(12) = 2
+value = 0.2
+
+[State -2]
+type = defenceMulSet
+triggerall = life >= lifemax*.69
+trigger1 = var(12) = 3
+value = 0.39
+
+;夞寣
+[state -2,life]
+type = lifeadd
+triggerall = movetype != H
+trigger1 = var(7) = 1
+trigger1 = gametime%20 = 0
+value = 3
+
+[state -2,life]
+type = lifeadd
+triggerall = movetype != H
+trigger1 = var(7) = 2
+trigger1 = gametime%60 = 0
+value = 15
+
+;帺?夞焹/?焹
+[state -2,pw]
+type = poweradd
+trigger1 = var(9) = 1
+trigger1 = (gametime%3) = 0
+value = 2
+
+[state -2,pw]
+type = poweradd
+trigger1 = var(9) = 2
+value = 2
+
+[state -2,pw]
+type = powerset
+trigger1 = var(9) = 3
+value = powermax
+;-----------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+;斄數惢僉儍儔梡丗婯奿敾暿怣崋(壖)
+;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+[State -2, 擇恖栚偺僀儞僩儘];摿庩僀儞僩儘帩偪
+type = ChangeState             ;擇恖栚偱傕僀儞僩儘傪嶌傞
+value = 190                    ;僀儞僩儘傊
+triggerall = TeamMode = Turns  ;僞乕儞儌乕僪
+triggerall = stateno = 5900    ;5900斣
+triggerall = roundno > 1       ;2儔僂儞僪栚埲崀
+trigger1 = var(5) = 1
+
+[State -2, 擇恖栚偺僀儞僩儘]
+type = ChangeState             ;擇恖栚偱傕僀儞僩儘傪嶌傞
+value = 5903;5901              ;僀儞僩儘傊
+triggerall = TeamMode = Turns  ;僞乕儞儌乕僪
+triggerall = stateno = 5900    ;5900斣
+triggerall = roundno > 1       ;2儔僂儞僪栚埲崀
+trigger1 = RoundsExisted = 0   ;帺暘偑弶嶲愴帪
+;-----------------------------------------------------------------------------
+; 僷儚乕僎乕僕昞帵
+;-----------------------------------------------------------------------------
+[state -2, 僎乕僕]
+type = null ;Helper
+trigger1 = numhelper(7500) = 0
+id = 7500
+name = "g"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 7500
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+[state -2, 僎乕僕]
+type = null ;Helper
+trigger1 = numhelper(7600) = 0
+id = 7600
+name = "g"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 7600
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+;-----------------------------------------------------------------------------
+; 僷儚乕MAX
+;-----------------------------------------------------------------------------
+[state -2, MAX敪摦僎乕僕]
+type = Helper
+trigger1 = numhelper(7550) = 0
+id = 7550
+name = "MAX"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 7550
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+[State -2, MAX敪摦帪偺僷儚乕僙僢僩]
+type = VarSet
+trigger1 = var(40) = 900
+v = 39
+value = power
+
+[State -2, MAX僎乕僕尭彮]
+type = VarAdd
+trigger1 = var(40) > 0
+trigger1 = gametime%3 = 0
+v = 40
+value = -2
+ignorehitpause = 1
+
+;---|暴走用 |-----------------------------------------------------------------------------------------------------------
+[State -2,暴走記錄修正]
+type = Varset
+trigger1 = var(19) < 0
+v = 19
+value = 0
+ignorehitpause = 1
+
+[State -2,暴走記錄修正]
+type = Varset
+trigger1 = var(19) > 10000
+v = 19
+value = 10000
+ignorehitpause = 1
+
+[State -2, N不加傷害]
+type = VarSet
+trigger1 = var(21) = 0
+fv = 6
+value = 0
+
+[State -2, N等級一]
+type = VarSet
+trigger1 = var(21) = 1
+fv = 6
+value = .275
+
+[State -2, N等級二]
+type = VarSet
+trigger1 = var(21) = 2
+fv = 6
+value = .425
+
+[State -2,N等級三 ]
+type = VarSet
+trigger1 = var(21) = 3
+fv = 6
+value = .565
+
+[State -2,N等級四 ]
+type = VarSet
+trigger1 = var(21) = 4
+fv = 6
+value = .775
+
+[State -2,N等級五 ]
+type = VarSet
+trigger1 = var(21) = 5
+fv = 6
+value = .9
+
+[State -2, H不加傷害]
+type = VarSet
+trigger1 = var(21) = 0
+fv = 7
+value = 0
+
+[State -2, H等級一]
+type = VarSet
+trigger1 = var(21) = 1
+fv = 7
+value = .18
+
+[State -2,H等級二 ]
+type = VarSet
+trigger1 = var(21) = 2
+fv = 7
+value = .25
+
+[State -2,H等級三 ]
+type = VarSet
+trigger1 = var(21) = 3
+fv = 7
+value = .35
+
+[State -2,H等級四 ]
+type = VarSet
+trigger1 = var(21) = 4
+fv = 7
+value = .5
+
+[State -2,H等級五]
+type = VarSet
+trigger1 = var(21) = 5
+fv = 7
+value = .75
+
+[State 0, TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = var(21) = 1
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = -enemynear,lifemax*.005
+kill = 0
+absolute = 1 
+
+[State 0, TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = var(21) = 2
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = -enemynear,lifemax*.01
+kill = 0
+absolute = 1
+
+[State 0, TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = var(21) = 3
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = -enemynear,lifemax*.015
+kill = 0
+absolute = 1
+
+[State 0, TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = var(21) = 4 
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = -enemynear,lifemax*.021
+kill = 0
+absolute = 1
+
+[State 0, TargetLifeAdd]
+type = TargetLifeAdd
+trigger1 = var(21) = 5 
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = -enemynear,lifemax*.03
+kill = 0
+absolute = 1
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = var(21) = 1
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = lifemax*.005+lifemax*ifelse(var(22) < 1200,var(22)*0.000005,.008)
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = var(21) = 2
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = lifemax*.01+lifemax*ifelse(var(22) < 1200,var(22)*0.0000010,.015)
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = var(21) = 3
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = lifemax*.015+lifemax*ifelse(var(22) < 1200,var(22)*0.00015,.021)
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = var(21) = 4 
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = lifemax*.021+lifemax*ifelse(var(22) < 1200,var(22)*0.00025,.035)
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = var(21) = 5 
+trigger1 = enemynear,movetype = H
+trigger1 = numhelper(6710)
+trigger1 = helper(6710),time = 1
+trigger1 = movetype = A
+value = lifemax*.03+lifemax*ifelse(var(22) < 1200,var(22)*0.00038,.050)
+;------------------------------------------------------------
+[State 出招全程无敌]
+type = notHitBy
+triggerall = var(34) = 1
+triggerall = movetype != H
+trigger1 = (stateno = [200,899])
+trigger2 = (stateno = [1000,4999])
+value = SCA
+time = 2
+ignorehitpause = 1
+
+[State 倒地无敌]
+type = notHitBy
+triggerall = var(34) = 1
+trigger1 = statetype = L
+value = SCA
+time = 2
+ignorehitpause = 1
+
+[State 不吃挡身]
+type = selfState ;不吃挡身
+triggerall = var(34) = 1
+trigger1 = MoveReversed 
+trigger1 = stateno != 5960
+value = 5960
+ignorehitpause = 1
+
+[State 回血克制]
+type = varset 
+trigger1 = var(34) = 1
+value = enemynear,life
+v = 35
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 1
+trigger1 = roundstate <= 1
+value = enemynear,lifemax
+v = 36
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 1
+triggerall = roundstate > 1
+trigger1 = var(35) < var(36)
+value = var(35)
+v = 36
+ignorehitpause = 1
+
+[State numtarget]
+type = targetLifeAdd
+triggerall = var(34) = 1
+trigger1 = enemynear,life > var(36)
+value = var(36) - enemynear,life
+absolute = 1
+ignorehitpause = 1
+
+;---[Level 2]--------------------------------------------------------------------------
+[State 残血每帧回血(对于F1和某种伤害保持1血)]
+type = lifeAdd
+trigger1 = var(34) = 2
+trigger1 = life < lifemax*.3
+value = 1
+ignorehitpause = 1
+
+[State 出招全程无敌]
+type = notHitBy
+triggerall = var(34) = 2
+triggerall = movetype != H
+trigger1 = (stateno = [200,899])
+trigger2 = (stateno = [1000,4999])
+value = SCA
+time = 2
+ignorehitpause = 1
+
+[State 不出招几率无敌]
+type = notHitBy
+triggerall = var(34) = 2
+triggerall = random%50 = 1
+trigger1 = (stateno != [200,899])
+trigger1 = (stateno != [1000,4999])
+value = SCA
+time = 2
+ignorehitpause = 1
+
+[State 不吃挡身]
+type = selfState ;不吃挡身
+triggerall = var(34) = 2
+trigger1 = MoveReversed 
+trigger1 = stateno != 5960
+value = 5960
+ignorehitpause = 1
+
+[State 回血克制+伤害]
+type = varset 
+trigger1 = var(34) = 2
+value = enemynear,life
+v = 35
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 2
+trigger1 = roundstate <= 1
+value = enemynear,lifemax
+v = 36
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 2
+triggerall = roundstate > 1
+trigger1 = var(35) < var(36)
+value = var(35)
+v = 36
+ignorehitpause = 1
+
+[State numtarget]
+type = targetLifeAdd
+triggerall = var(34) = 2
+trigger1 = enemynear,life > var(36)
+value = (var(36) - enemynear,life)*2
+absolute = 1
+ignorehitpause = 1
+
+[state -2, 愝掕梡僿儖僷乕]
+Type = Helper
+triggerall = numhelper(6710) = 0
+trigger1 = var(21) = 3
+trigger1 = gametime%30 = 0
+trigger2 = var(21) = 4
+trigger2 = gametime%30 = 0
+trigger3 = var(21) = 5
+trigger3 = gametime% 30 = 0
+trigger4 = var(21) = 2
+trigger4 = gametime%30 = 0
+trigger5 = var(21) = 1
+trigger5 = gametime%30 = 0
+helpertype = normal
+name = "EA"
+stateno = 6710
+id = 6710
+postype = p1
+pos =  0,0
+keyctrl = 0
+pausemovetime = 2147483647
+supermovetime = 2147483647
+;---[Level 3]--------------------------------------------------------------------------
+[State 每帧回血(对于F1和某种伤害保持1血)]
+type = lifeAdd
+trigger1 = var(34) = 3
+value = 1
+ignorehitpause = 1
+
+[State 全程无敌]
+type = notHitBy
+trigger1 = var(34) = 3
+value = SCA
+time = 2
+ignorehitpause = 1
+
+[State 不吃挡身]
+type = selfState ;不吃挡身
+triggerall = var(34) = 3
+trigger1 = MoveReversed 
+trigger1 = stateno != 5960
+value = 5960
+ignorehitpause = 1
+
+[State 受击脱离]
+type = selfState 
+triggerall = var(34) = 3
+trigger1 = movetype = H
+value = 30010
+ignorehitpause = 1
+
+[State 回血克制+即死]
+type = varset 
+trigger1 = var(34) = 3
+value = enemynear,life
+v = 35
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 3
+trigger1 = roundstate <= 1
+value = enemynear,lifemax
+v = 36
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 3
+triggerall = roundstate > 1
+trigger1 = var(35) < var(36)
+value = var(35)
+v = 36
+ignorehitpause = 1
+
+[State numtarget]
+type = targetLifeAdd
+triggerall = var(34) = 3
+trigger1 = enemynear,life > var(36)
+value = -enemynear,lifemax*9999
+absolute = 1
+ignorehitpause = 1
+;---[Level 4]--------------------------------------------------------------------------
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = var(34) = 4
+trigger1 = life = 1
+flag = noko
+ignorehitpause = 1
+
+[State 每帧回满血(不吃F1和某种伤害)]
+type = lifeAdd
+trigger1 = var(34) = 4
+value = lifemax
+ignorehitpause = 1
+
+[State 全程无敌]
+type = notHitBy
+trigger1 = var(34) = 4
+value = SCA
+time = 2
+ignorehitpause = 1
+
+[State 不吃挡身]
+type = selfState ;不吃挡身
+triggerall = var(34) = 4
+trigger1 = MoveReversed 
+trigger1 = stateno != 5960
+value = 5960
+ignorehitpause = 1
+
+[State 受击脱离]
+type = selfState 
+triggerall = var(34) = 4
+trigger1 = movetype = H
+value = 30010
+ignorehitpause = 1
+
+[State 回血克制+即死]
+type = varset 
+trigger1 = var(34) = 4
+value = enemynear,life
+v = 35
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 4
+trigger1 = roundstate <= 1
+value = enemynear,lifemax
+v = 36
+ignorehitpause = 1
+
+[State lifeadd]
+type = varset 
+triggerall = var(34) = 4
+triggerall = roundstate > 1
+trigger1 = var(35) < var(36)
+value = var(35)
+v = 36
+ignorehitpause = 1
+
+[State numtarget]
+type = targetLifeAdd
+triggerall = var(34) = 4
+trigger1 = enemynear,life > var(36)
+value = -enemynear,lifemax*9999
+absolute = 1
+ignorehitpause = 1
+;--------------------------------------------------------------------------------------
+
+;---|BC|-------------------------------------------------------------------------------------------------
+
+[State -2, ]
+type = VarSet
+trigger1 = var(40) < 0
+v = 40
+value = 0
+
+[State -2, ]
+type = VarSet
+trigger1 = roundstate != 2 && roundstate != 3
+v = 40
+value = 0
+
+[State -2, ]
+type = powerset
+trigger1 = var(40) > 0
+value = var(39)
+ignorehitpause = 1
+
+[State -2, 点滅]
+type = PalFX
+trigger1 = var(55) = 1
+trigger1 = var(40) > 0 
+trigger1 = gametime%6 = 0
+time = 5
+add = 150,64,32
+ignorehitpause = 1
+
+[State -2, 点滅]
+type = PalFX
+trigger1 = var(55) = 0
+trigger1 = var(40) > 0 
+trigger1 = gametime%6 = 0
+time = 5
+add = 32,64,150
+ignorehitpause = 1
+
+[State 1000, Afterimage]
+type = Afterimage
+trigger1 = var(55) = 0
+trigger1 = var(40) > 0
+trigger1 = gametime%12 = 0
+trans = add
+time = 12
+length = 12
+TimeGap = 1
+FrameGap = 1
+palcolor = 256
+palinvertall = 0
+palbright = 30,0,0
+palcontrast = 138,128,172
+palpostbright = 0,0,25
+paladd = 32,48,64
+palmul = .65,.65,.75
+
+[State 1000, Afterimage]
+type = Afterimage
+trigger1 = var(55) = 1
+trigger1 = var(40) > 0
+trigger1 = gametime%12 = 0
+trans = add
+time = 12
+length = 12
+TimeGap = 1
+FrameGap = 1
+palcolor = 256
+palinvertall = 0
+palbright = 30,0,0
+palcontrast = 128,128,128
+palpostbright = 25,0,0
+paladd = 64,48,32
+palmul = .75,.65,.65
+
+[State -2]
+type = stopSnd
+trigger1 = stateno != 100
+channel = 6
+
+[State -2, 距允綸]
+type = DisplayToClipboard
+trigger1 = 1
+text = "p2bodydist x =%f,p2bodydist y =%f,var(27) = %d,var(28) = %d,enemynear,vel y = %f,vel y = %f"
+params = p2bodydist x,p2bodydist y,var(27),var(28),enemynear,vel y,vel y
+ignorehitpause = 1
+
+[state -2, MAX発動ゲージ]
+type = Helper
+trigger1 = numhelper(17000) = 0
+id = 17000
+name = "P2UP"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 17000
+helpertype = normal
+keyctrl = 0 
+ownpal = 1
+supermovetime = 99999
+pausemovetime = 9999
+
+[state -2, MAX発動ゲージ]
+type = Helper
+trigger1 = numhelper(17100) = 0
+id = 17100
+name = "Proj检测"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 17100
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+[state -2, MAX発動ゲージ]
+type = Helper
+trigger1 = numhelper(17200) = 0
+id = 17200
+name = "GuardBreaked"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 17200
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+[state -2, MAX発動ゲージ]
+type = Helper
+trigger1 = numhelper(17500) = 0
+id = 17500
+name = "Proj检测"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 17500
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+[State env]
+type = BGPalFX
+trigger1 = stateno = 65190
+trigger1 = time = 52
+trigger1 = var(21) 
+time = 60
+add = 118,118,118
+mul = 156,48,48
+ignorehitpause = 1
+
+[State env]
+type = BGPalFX
+trigger1 = stateno = 65190
+trigger1 = time = 112
+trigger1 = var(21) 
+time = 60
+add = 108,108,108
+mul = 128,32,32
+ignorehitpause = 1
+
+[State env]
+type = BGPalFX
+trigger1 = stateno = 65190
+trigger1 = time = 172
+trigger1 = var(21) 
+time = 200
+add = 96,96,96
+mul = 128,0,0
+ignorehitpause = 1
+
+[State env]
+type = BGPalFX
+trigger1 = stateno != 65190
+trigger1 = var(18)
+trigger1 = var(21) 
+time = 2
+add = 96,96,96
+mul = 128,0,0
+ignorehitpause = 1
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [30,120]
+trigger1 = gametime%12 = 0
+value = -1
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [30,120]
+trigger1 = gametime%12 = 0
+value = 2
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [121,180]
+trigger1 = gametime%8 = 0
+value = -1
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [121,180]
+trigger1 = gametime%8 = 0
+value = 2
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [181,241]
+trigger1 = gametime%9 = 0
+value = -2
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [181,241]
+trigger1 = gametime%9 = 0
+value = 4
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [241,300]
+trigger1 = gametime%10 = 0
+value = -2
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [241,300]
+trigger1 = gametime%10 = 0
+value = 4
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [301,360]
+trigger1 = gametime%9 = 0
+value = -2
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [301,360]
+trigger1 = gametime%9 = 0
+value = 4
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [361,420]
+trigger1 = gametime%4 = 0
+value = -1
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [361,420]
+trigger1 = gametime%4 = 0
+value = 3
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [421,480]
+trigger1 = gametime%5 = 0
+value = -2
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [421,480]
+trigger1 = gametime%5 = 0
+value = 4
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [481,540]
+trigger1 = gametime%7 = 0
+value = -3
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [481,540]
+trigger1 = gametime%7 = 0
+value = 7
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [541,600]
+trigger1 = gametime%2 = 0
+value = -1
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [541,600]
+trigger1 = gametime%2 = 0
+value = 3
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) = [601,750]
+trigger1 = gametime%7 = 0
+value = -4
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) = [601,750]
+trigger1 = gametime%7 = 0
+value = 9
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) >= 751
+trigger1 = gametime%5 = 0
+value = -3
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) >= 751
+trigger1 = gametime%5 = 0
+value = 8
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = life > 1
+trigger1 = var(21)
+trigger1 = var(22) >= 960
+trigger1 = gametime%7 = 0
+value = -2
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) >= 960
+trigger1 = gametime%7 = 0
+value = 5
+
+[State 0, LifeAdd]
+type = LifeAdd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) >= 1200
+trigger1 = gametime%4 = 0
+value = -1
+kill = 0
+absolute = 1
+
+[State 0, Poweradd]
+type = Poweradd
+trigger1 = movetype != H
+trigger1 = var(21)
+trigger1 = var(22) >= 1200
+trigger1 = gametime%4 = 0
+value = 5
+
+[State 0, LifeAdd]
+type = VarAdd
+trigger1 = var(21)
+v = 22
+value = 1
+
+[State 0, LifeAdd]
+type = lifeadd
+trigger1 = var(21)
+trigger1 = numhelper(18000) && helper(18000),var(1) = 600
+value = -lifemax
+kill = 1
+absolute = 1
+
+[State 0, LifeAdd]
+type = Varset
+triggerall = var(22)
+trigger1 = !enemynear,alive
+trigger2 = var(21) = 0
+trigger3 = roundstate <= 1
+v = 22
+value = 0
+
+[state -2, 僎乕僕]
+type = Helper
+trigger1 = numhelper(18000) = 0
+trigger1 = var(21) && life <= lifemax*.1
+trigger1 = stateno != 70000
+id = 18000
+name = "Warn"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 18000
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+[State -2, ゲージ]
+Type = Helper
+Trigger1 = NumHelper(7500) = 0
+id = 7500
+name = "g"
+sprpriority = 1
+pos = 0,0
+posType = p1
+StateNo = 7500
+HelperType = normal
+pauseMoveTime = 99999999
+superMoveTime = 99999999
+keyctrl = 0 
+ownpal = 1
+
+[State 0, VarSet]
+type = VarSet
+trigger1 = roundstate < 3
+v = 56
+value = 0
+
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = !alive
+trigger1 = var(56) = 0
+trigger1 = var(56) := 1
+value = 11+ifelse(var(21),1,0)*20,1
+channel = 10
+persistent = 0
+
+[State 0, DefenceMulSet]
+type = DefenceMulSet
+trigger1 = var(21) = 0
+value = 1
+ignorehitpause = 1
+
+[State 0, DefenceMulSet]
+type = DefenceMulSet
+trigger1 = var(21) = 1
+value = 1.35
+ignorehitpause = 1
+
+
+;---|連擊修正 |-------------------------------------------------
+[State 連擊修正變量歸零]
+type = varset
+trigger1 = enemynear,movetype != H
+v = 38
+value = 0
+ignorehitpause = 1
+
+[State 連擊修正變量歸零]
+type = varset
+trigger1 = enemynear,movetype = H
+trigger1 = 1-(0.01*var(38)) < 0.1
+v = 38
+value = 90
+ignorehitpause = 1
+
+[State 連擊修正變量普通技增加1]
+type = varadd
+triggerall = 1-(0.01*var(38)) > 0.1
+triggerall = enemynear,movetype = H
+triggerall = movehit = 1
+trigger1 = stateno = [200,249]
+trigger2 = stateno = [400,649]
+v = 38
+value = 5
+
+[State 連擊修正變量普通技增加2]
+type = varadd
+triggerall = 1-(0.01*var(38)) > 0.1
+triggerall = enemynear,movetype = H
+trigger1 = stateno = [260,399]
+trigger1 = movehit = 1
+trigger2 = stateno = [650,699]
+trigger2 = movehit = 1
+v = 38
+value = 6
+
+[State 連擊修正變量必殺技增加]
+type = varadd
+triggerall = 1-(0.01*var(38)) > 0.1
+triggerall = enemynear,movetype = H
+trigger1 = stateno = [1000,1999]
+trigger1 = movehit = 1
+trigger2 = projhittime(0) = 1
+v = 38
+value = 7
+
+[State 連擊修正變量超必殺技增加1]
+type = varadd
+triggerall = 1-(0.01*var(38)) >= 0.1
+triggerall = enemynear,movetype = H
+trigger1 = stateno = [2000,2999]
+trigger1 = movehit = 1
+v = 38
+value = 9
+
+[State 連擊修正變量超必殺技增加2]
+type = varadd
+triggerall = 1-(0.01*var(38)) >= 0.1
+triggerall = enemynear,movetype = H
+trigger1 = stateno = [3000,4999]
+trigger1 = movehit = 1
+v = 38
+value = 10
+
+[State 連擊修正設置]
+type = attackMulSet
+trigger1 = 1
+value = (1-(0.01*var(38)))
+ignorehitpause = 1
+
+[State -2,一败检测]
+type = varset
+trigger1 = Lose
+v = 37
+value = 1
+;------------------------------------------------------------------------------
+[Statedef -3];常時監視ステート(p2statenoなどで相手に行動を制御された時は実行しない)
+;---------------------------------------------------------------------------------
+
+[State AI連段記錄]
+type = varadd
+triggerall = enemynear,movetype = H
+trigger1 = stateno = 1000 && time = 1
+trigger2 = stateno = 1050 && time = 1
+trigger3 = stateno = 1060 && time = 1
+trigger4 = stateno = 1100 && time = 1
+trigger5 = stateno = 1150 && time = 1
+trigger6 = stateno = 1170 && time = 1
+trigger7 = stateno = 1200 && time = 1
+trigger8 = stateno = 1201 && time = 1
+trigger9 = stateno = 1202 && time = 1
+trigger10 = stateno = 1204 && time = 1
+trigger11 = stateno = 1210 && time = 1
+trigger12 = stateno = 1211 && time = 1
+trigger13 = stateno = 1212 && time = 1
+trigger14 = stateno = 1214 && time = 1
+trigger15 = stateno = 1220 && time = 1
+trigger16 = stateno = 1221 && time = 1
+trigger17 = stateno = 1222 && time = 1
+trigger18 = stateno = 1224 && time = 1
+trigger19 = stateno = 1300 && time = 1
+trigger20 = stateno = 1310 && time = 1
+trigger21 = stateno = 1330 && time = 1
+trigger22 = stateno = 1400 && time = 1
+trigger23 = stateno = 1430 && time = 1
+trigger24 = stateno = 1500 && time = 1
+trigger25 = stateno = 1510 && time = 1
+trigger26 = stateno = 1600 && time = 1
+trigger27 = stateno = 1610 && time = 1
+trigger28 = stateno = 1615 && time = 1
+trigger29 = stateno = 1620 && time = 1
+trigger30 = stateno = 1625 && time = 1
+trigger31 = stateno = 1630 && time = 1
+trigger32 = stateno = 1700 && time = 1
+trigger33 = stateno = 1710 && time = 1
+trigger34 = stateno = 1720 && time = 1
+trigger35 = stateno = 216 && time = 1
+trigger36 = stateno = 241 && time = 1
+trigger37 = stateno = 266 && time = 1
+trigger38 = stateno = 401 && time = 1
+trigger39 = stateno = 431 && time = 1
+trigger40 = stateno = 306 && time = 1
+trigger41 = stateno = 311 && time = 1
+trigger42 = stateno = 316 && time = 1
+trigger43 = stateno = 321 && time = 1
+trigger44 = stateno = 341 && time = 1
+trigger45 = stateno = 1800 && time = 1
+trigger46 = stateno = 1810 && time = 1
+trigger47 = stateno = 1850 && time = 1
+trigger48 = stateno = 1860 && time = 1
+trigger49 = stateno = 1870 && time = 1
+trigger50 = stateno = 1900 && time = 1
+trigger51 = stateno = 1910 && time = 1
+trigger52 = stateno = 1920 && time = 1
+trigger53 = stateno = 1401 && time = 1
+trigger54 = stateno = 1001 && time = 1
+v = 28
+value = 1
+ignorehitpause = 1
+
+[State AI連段記錄清除]
+type = varset
+trigger1 = enemynear,movetype != H
+trigger2 = (stateno = [2000,4999]) && time = 1
+v = 28
+value = 0
+ignorehitpause = 1
+
+;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+; AI用
+;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[State -2,] ;玩家不能控制行走
+type     = AssertSpecial
+Trigger1 = var(59)>0
+flag     = nowalk
+
+[State -2,] ;玩家不能控制防禦
+type     = AssertSpecial
+Trigger1 = var(59)>0
+flag     = nostandguard
+flag2    = nocrouchguard
+flag3    = noairguard
+
+[State -1, AI開關]
+type = VarSet
+triggerall = !var(59)
+triggerall = RoundState = [1,2]
+trigger1 = Command = "AI0"
+trigger2 = Command = "AI1"
+trigger3 = Command = "AI2"
+trigger4 = Command = "AI3"
+trigger5 = Command = "AI4"
+trigger6 = Command = "AI5"
+trigger7 = Command = "AI6"
+trigger8 = Command = "AI7"
+trigger9 = Command = "AI8"
+trigger10 = Command = "AI9"
+trigger11 = Command = "AI10"
+trigger12 = Command = "AI11"
+trigger13 = Command = "AI12"
+trigger14 = Command = "AI13"
+trigger15 = Command = "AI14"
+trigger16 = Command = "AI15"
+trigger17 = Command = "AI16"
+trigger18 = Command = "AI17"
+trigger19 = Command = "AI18"
+trigger20 = Command = "AI19"
+trigger21 = Command = "AI20"
+trigger22 = 0;1;0;stateno = 1200      ;测试用
+;trigger23 = 1     ;      ;trigger23 = 1为关闭    trigger23= 1 为常時开启
+var(59) = 1    
+
+[State -3,Taunt嘲讽]
+type = changeState
+value = ifelse(frontedgebodydist < 40,710,ifelse(backedgebodydist < 40,700,160+ifelse(var(21),65000,0)))
+triggerall = var(59) && roundstate = 3 && statetype != A && random < 333
+triggerall = !enemynear,alive && stateno != 160+ifelse(var(21),65000,0) && (stateno != [700,710])
+trigger1= ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) ||(stateno = [100,106])
+
+[State -3,受身]
+type = Changestate
+value = 52000
+triggerall = var(59) && roundstate = 2 
+trigger1 = random < 100+palno*75
+trigger1 = life > 0
+trigger1 = alive
+trigger1 = (stateno = 5050 || (palno >= 11 && anim = 5050))
+trigger1 = pos y > -40
+trigger1 = vel y > 0 && vel y < 9
+
+[State -3,暴走]
+type = changeState
+value = 70000
+triggerall = var(59) && roundstate = 2
+triggerall = enemynear,movetype = H && var(21) = 0 && (random < 75+ifelse(life < lifemax*0.3,275,ifelse(life < lifemax*0.5,150,ifelse(life < lifemax*0.75,25,0)))) && random < 125+palno*25 && var(40) <= 0
+trigger1 = stateno = 2415 && (time = [62,63])
+trigger2 = stateno = 2465 && (time = [46,47])
+trigger3 = stateno = 2500 && (time = [41,42])
+trigger4 = stateno = 3500 && (time = [64,65])
+trigger5 = stateno = 2650 && (time = [56,57])
+trigger6 = stateno = 3005 && (time = [153,154])
+trigger7 = stateno = 3015 && (time = [167,168])
+trigger8 = stateno = 3210 && (time = [311,312])
+trigger9 = stateno = 3315 && (time = [148,149])
+trigger10 = stateno = 3365 && (time = [79,80])
+trigger11 = stateno = 3900 && (time = [66,67])
+trigger12 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235 || stateno = 240 || stateno = 210 || stateno = 400 || stateno = 430 || stateno = 315 || stateno = 310 || stateno = 340
+trigger12 = random < 175+palno*25
+
+;——|抓硬直|——————————————————————————————————————————————————
+[State 0, 每秒分配几率!]
+type = VarRandom
+trigger1 = 1
+v = 26
+range = 0,1000
+ignorehitpause = 1
+
+[State -1,抓硬直-(近)轻拳]
+type = Changestate
+value = 200+ifelse(p2bodydist x < 28,5,0)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist 
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,animtime < -4+ifelse(p2bodydist x < 28,2,0)
+triggerall = enemynear,movetype != H
+triggerall = var(26) = [801,1000]
+triggerall = p2bodydist x = [-10,(42+enemynear,vel x)]
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,抓硬直-(近)重拳]
+type = Changestate
+value = 210+ifelse(p2bodydist x < 28,5,0)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,animtime < -10+ifelse(p2bodydist x < 28,8,0)
+triggerall = enemynear,movetype != H
+triggerall = var(26) = [601,800]
+triggerall = p2bodydist x = [-5,(52+enemynear,vel x)]
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,抓硬直-(近)轻拳]
+type = Changestate
+value = 235
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist 
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,animtime < -4
+triggerall = enemynear,movetype != H
+triggerall = var(26) = [426,600]
+triggerall = p2bodydist x = [-5,(32+enemynear,vel x)]
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,抓硬直-(近)重脚]
+type = Changestate
+value = 240
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,animtime < -8
+triggerall = enemynear,movetype != H
+triggerall = var(26) = [401,425]
+triggerall = p2bodydist x = [15,(56+enemynear,vel x)]
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,抓硬直-(近)C轻拳]
+type = Changestate
+value = 400
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,animtime < -4
+triggerall = enemynear,movetype != H
+triggerall = var(26) = [251,400]
+triggerall = p2bodydist x = [-10,45]
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,抓硬直-C轻脚]
+type = Changestate
+value = 430
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,animtime < -4
+triggerall = enemynear,movetype != H
+triggerall = (var(26) = [0,250]) || ((var(26) = [251,1000]) && p2bodydist x > 56)
+triggerall = p2bodydist x = [-12,52]
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State 凹轹爪]
+type = Changestate
+value = 1620
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(44) = [(180-palno*15),320+palno*15]
+triggerall = random < 175+palno*20+random%100
+triggerall = p2bodydist x > 5
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 45+random%20
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 5
+trigger2 = p2bodydist x < 56+random%5
+trigger2 = p2bodydist y > -48-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -5-enemynear,vel y*12 
+;——|凹NEO|——————————————————————————————————————————————————
+[State 凹八咫乌]
+type = Changestate
+value = 3900
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 3000+random%1000*2
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(225-(ifelse(power >= 5000 || palno >= 10,50,ifelse(power >= 4000 || palno >= 8,25,0)))),275]
+triggerall = random < 500+(power-3000)*0.225
+triggerall = p2bodydist x > 10
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 156+enemynear,vel x*4
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 40+enemynear,vel x*12
+trigger2 = p2bodydist x < 128+enemynear,vel x*12
+trigger2 = p2bodydist y > -72-enemynear,vel y*12 && enemynear,vel y > 0
+;——|凹Max超必杀|——————————————————————————————————————————————————
+[State 凹Max八稚女]
+type = Changestate
+value = 3200+random%2*100
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 2000+random%1000*1.5
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(955-(ifelse(power >= 4000,20,ifelse(power >= 3000,10,0)))),1000]
+triggerall = random < 500+(power-2000)*0.2
+triggerall = p2bodydist x > 20
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 110+enemynear,vel x*4
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 40+enemynear,vel x*12
+trigger2 = p2bodydist x < 120+enemynear,vel x*12
+trigger2 = p2bodydist y > -55-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -18-enemynear,vel y*12
+
+[State Max八酒杯]
+type = Changestate
+value = 3100
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 2000+random%1000*1.25
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(900-(ifelse(power >= 4000,25,ifelse(power >= 3000,12,0)))-palno*25),925]
+triggerall = random < 450+(power-2000)*0.25+palno*15
+triggerall = p2bodydist x > 10
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 240+enemynear,vel x*4
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 36+enemynear,vel x*12
+trigger2 = p2bodydist x < 84+enemynear,vel x*12
+trigger2 = p2bodydist y > -150-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -25-enemynear,vel y*12 
+
+[State 凹三神器之二]
+type = Changestate
+value = 3000+random%2*50
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 2000+random%1000*1.25
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 1 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(625-(ifelse(power >= 4000,25,ifelse(power >= 3000,12,0)))),700]
+triggerall = random < 600+(power-2000)*0.15
+triggerall = p2bodydist x > 10
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 72+enemynear,vel x*4
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 10+enemynear,vel x*12
+trigger2 = p2bodydist x < 56+enemynear,vel x*12
+trigger2 = p2bodydist y > -64-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -10-enemynear,vel y*12 
+;——|凹超必杀|——————————————————————————————————————————————————
+[State 凹血之暴走]
+type = Changestate
+value = 2100
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 1000+random%750*2
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(425-(ifelse(power >= 3000,50,ifelse(power >= 2000,25,0)))),500]
+triggerall = random < 500+(power-1000)*0.15
+triggerall = p2bodydist x > 10
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 72+enemynear,vel x*4
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 15+enemynear,vel x*12
+trigger2 = p2bodydist x < 64+enemynear,vel x*12
+trigger2 = p2bodydist y > -72-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -15-enemynear,vel y*12 
+
+[State 凹八酒杯]
+type = Changestate
+value = 2000
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 1000+random%1000*1.85
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 1 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(600-(ifelse(power >= 3000,35,ifelse(power >= 2000,15,0)))),700]
+triggerall = random < 500+(power-1000)*0.18
+triggerall = p2bodydist x > 108
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 360+enemynear,vel x*4
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 100+enemynear,vel x*12
+trigger2 = p2bodydist x < 360+enemynear,vel x*12
+trigger2 = p2bodydist y > -180-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -24-enemynear,vel y*12  
+
+[State 凹削-豺华]
+type = Changestate
+value = 2650
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 1000+random%1000*1.85
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 1 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(200-(ifelse(power >= 3000,50,ifelse(power >= 2000,25,0)))),400]
+triggerall = random < 500+(power-1000)*0.18
+triggerall = p2bodydist x > 24
+trigger1 = enemynear,statetype = A
+trigger1 = p2bodydist x > 12+enemynear,vel x*12
+trigger1 = p2bodydist x < 72+enemynear,vel x*12
+trigger1 = p2bodydist y > -100-enemynear,vel y*12 && enemynear,vel y > 0
+trigger1 = p2bodydist y < -32-enemynear,vel y*12  
+;——|凹必杀|————————————————————————————————————————————————
+[State 凹EX]
+type = Changestate
+value = 1430+(random < (100+palno*5))*370
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 500+random%1000
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(500-(ifelse(power >= 1500,65,ifelse(power >= 2500,85,0)))),650]
+triggerall = random < 500+(power-500)*0.65+palno*50
+triggerall = p2bodydist x > 5
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 90+random%10
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 5
+trigger2 = p2bodydist x < 85+random%5
+trigger2 = p2bodydist y > -50-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -10-enemynear,vel y*12
+
+[State 凹EX升龙]
+type = Changestate
+value = 1170+(random < (225+palno*25))*630
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 500+random%1000
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(235-(ifelse(power >= 1500,15,ifelse(power >= 2500,7,0)))),300]
+triggerall = random < 500+(power-500)*0.35
+triggerall = p2bodydist x > 5
+triggerall = palno <= 6
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 55+random%15
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 5
+trigger2 = p2bodydist x < 60+random%10
+trigger2 = p2bodydist y > -55-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -10-enemynear,vel y*12 
+
+[State 凹EX暗拂]
+type = Changestate
+value = 1060
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && power >= 500+random%1000
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(26) = [(75-(ifelse(power >= 1500,50,ifelse(power >= 2500,25,0)))),175+palno*5]
+triggerall = random < 500+(power-500)*0.375
+triggerall = p2bodydist x > 24
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 360+random%15
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 24
+trigger2 = p2bodydist x < 360+random%10
+trigger2 = p2bodydist y > -55-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -10-enemynear,vel y*12 
+
+[State 凹升龙]
+type = Changestate
+value = 1150+(random < (75+palno*5))*650
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(44) = [(625+palno*25),800]
+triggerall = random < 225-palno*25
+triggerall = palno <= 5
+triggerall = p2bodydist x > 5
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 48+random%10
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 5
+trigger2 = p2bodydist x < 48+random%5
+trigger2 = p2bodydist y > -50-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -10-enemynear,vel y*12 
+
+[State 凹伏契]
+type = Changestate
+value = 1630+(random < (425+palno*35))*170
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A
+triggerall = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [130,159])
+triggerall = enemynear,time <= 2 && facing != enemynear,facing && (enemynear,movetype = A || helper(17100),var(57))
+triggerall = var(44) = [(300-palno*5),450]
+triggerall = random < 125+palno*15
+triggerall = palno <= 7
+triggerall = p2bodydist x > 5
+trigger1 = enemynear,statetype != A
+trigger1 = p2bodydist x < 50+random%10
+trigger2 = enemynear,statetype = A
+trigger2 = p2bodydist x > 5
+trigger2 = p2bodydist x < 50+random%5
+trigger2 = p2bodydist y > -48-enemynear,vel y*12 && enemynear,vel y > 0
+trigger2 = p2bodydist y < -5-enemynear,vel y*12 
+
+[State -1, 防御反击]
+type = ChangeState
+value = 255
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A 
+triggerall = (p2bodydist x = [-10,75])
+triggerall = random < 125+random%75
+triggerall = random < 75+(power-500)*0.3
+triggerall = var(26) = [850-palno*50,1000]
+trigger1 = power >= 500
+trigger1 = stateno = [150,152]
+;——|接技能|——————————————————————————————————————————————————
+;接三气
+[State -1,接焰瓯]
+type = Changestate
+value = 4100
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,movetype = H
+triggerall = power >= 3000
+triggerall = var(26) = [0,((300+palno*50)*(1+(power >= 4000)))]
+triggerall = random < 650+palno*12
+triggerall = var(44) = [0,400+(power >= 3000)*100]
+trigger1 = stateno = 2415 && (time = [62,63])
+trigger2 = stateno = 2500 && (time = [41,42])
+trigger3 = stateno = 3500 && (time = [64,65])
+trigger4 = stateno = 2650 && (time = [56,57])
+trigger5 = stateno = 3005 && (time = [153,154])
+trigger6 = stateno = 3015 && (time = [167,168])
+trigger7 = stateno = 3210 && (time = [311,312])
+trigger8 = stateno = 3315 && (time = [148,149])
+trigger9 = stateno = 3900 && (time = [66,67])
+
+;接二气
+[State -1,八咫乌]
+type = Changestate
+value = 3900
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,movetype = H
+triggerall = power >= 2000
+triggerall = var(26) = [0,((325+palno*30)*(1+(power >= 3000)))]
+triggerall = random < 745+palno*12
+triggerall = var(44) = [401,1000]
+trigger1 = stateno = 2415 && (time = [62,63])
+trigger2 = stateno = 2465 && (time = [65,66])
+trigger3 = stateno = 2500 && (time = [41,42])
+trigger4 = stateno = 3500 && (time = [64,65])
+trigger5 = stateno = 2650 && (time = [56,57])
+trigger6 = stateno = 3005 && (time = [153,154])
+trigger7 = stateno = 3015 && (time = [167,168])
+trigger8 = stateno = 3210 && (time = [311,312])
+trigger9 = stateno = 3315 && (time = [148,149])
+trigger10 = stateno = 3365 && (time = [79,80])
+
+[State -1,接Max]
+type = Changestate
+value = 3300+random%2*50
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,movetype = H
+triggerall = power >= 2000
+triggerall = var(26) = [666,1000]
+triggerall = var(44) = [0,750]
+triggerall = random < 650+palno*15
+trigger1 = stateno = 2415 && (time = [62,63])
+trigger2 = stateno = 2465 && (time = [65,66])
+trigger3 = stateno = 2500 && (time = [41,42]) && var(21)
+trigger4 = stateno = 3500 && (time = [64,65]) && var(21)
+trigger5 = stateno = 2650 && (time = [56,57]) && var(21)
+trigger6 = stateno = 3005 && (time = [157,158])
+trigger7 = stateno = 3015 && (time = [174,175])
+trigger8 = stateno = 3050 && (time = [174,175]) && var(21)
+
+[State -1,32]
+type = Changestate
+value = 3000+random%2*5
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,movetype = H
+triggerall = power >= 2000
+triggerall = var(26) = [200,375+palno*20]
+triggerall = var(44) = [650,999]
+triggerall = random < 650+palno*10
+trigger1 = stateno = 2415 && (time = [62,63])
+trigger2 = stateno = 3315 && (time = [148,149])
+
+[State -1,接削-豺华]
+type = Changestate
+value = 2650+ifelse(power >= 2000 && random%666,400,0)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,movetype = H
+triggerall = power >= 2000
+triggerall = var(26) = [0,150+palno*25]
+triggerall = var(44) = [400,600]
+triggerall = random < 450+palno*20
+triggerall = p2bodydist x > 10
+trigger1 = stateno = 2415 && (time = [62,63])
+trigger2 = stateno = 2465 && (time = [46,47])
+trigger3 = stateno = 2500 && (time = [41,42])
+trigger4 = stateno = 3500 && (time = [64,65])
+trigger5 = stateno = 2650 && (time = [56,57])
+trigger6 = stateno = 3005 && (time = [153,154])
+trigger7 = stateno = 3015 && (time = [167,168])
+trigger8 = stateno = 3050 && (time = [174,175])
+trigger9 = stateno = 3210 && (time = [311,312])
+trigger10 = stateno = 3315 && (time = [148,149])
+trigger11 = stateno = 3365 && (time = [79,80])
+trigger12 = stateno = 3900 && (time = [66,67])
+;---|断连回归|------------------------------------------------------------------------------
+[State -1,连段]
+type = Changestate
+value = 2500-random%2*(100-random%2*50)
+triggerall = var(59) && statetype != A
+triggerall = roundstate = 3 && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(40) > 0
+triggerall = var(28)
+triggerall = movehit = 1
+trigger1 = stateno = [200,699]
+trigger2 = stateno = [1000,1999]
+
+[State -1,连段]
+type = Changestate
+value = 2000+random%2*(400+random%2*50)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(40) > 0
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 210 || stateno = 215 || stateno = 230 || stateno = 240
+trigger1 = random < 425 || p2bodydist x > 46
+trigger2 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 48
+trigger4 = stateno = 265 || stateno = 310 || stateno = 315 || stateno = 340
+;——|连段|——————————————————————————————————————————————————
+[State varrandom<1000连段随机!A]
+type = varrandom
+trigger1 = var(28) = 0
+v = 27
+range = helper(17500),var(10),helper(17500),var(11)
+;---|不耗气连段|------------------------------------------------------------------------------
+[State -1,连段0-0]
+type = Changestate
+value = 1210
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 0
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段0-3]
+type = Changestate
+value = ifelse(random < 499,ifelse(random < 499,1850,1200),ifelse(random < 499,1150,1000))
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 0
+triggerall = var(28) = 3
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+;--------------------------------------------------------------------------------------------------
+[State -1,连段1-0]
+type = Changestate
+value = 1910
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 1
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段1-1]
+type = Changestate
+value = 1900
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 1
+triggerall = var(28) = 1
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段1-2]
+type = Changestate
+value = 1100
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 1
+triggerall = var(28) = 2
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+;--------------------------------------------------------------------------------------------------
+[State -1,连段2-0]
+type = Changestate
+value = 1910
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 2
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段2-1]
+type = Changestate
+value = 1850
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 2
+triggerall = var(28) = 1
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段2-2]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 2
+triggerall = var(28) = 2
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+;------------------------------------------------------------------------------------------
+[State -1,连段100-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段100-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段100-2]
+type = Changestate
+value = 341
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 2
+triggerall = movehit = 1
+trigger1 = stateno = 216
+
+[State -1,连段100-3]
+type = Changestate
+value = 1600
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 3
+triggerall = movehit = 1
+trigger1 = stateno = 341
+
+[State -1,连段100-4]
+type = Changestate
+value = 1510
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 4
+triggerall = movehit = 6
+trigger1 = stateno = 1600
+
+[State -1,连段100-5]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 5
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段100-6]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 6
+triggerall = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段100-7]
+type = Changestate
+value = 1200
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 7
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段100-10]
+type = Changestate
+value = 1710
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 10
+triggerall = movehit 
+trigger1 = stateno = 1204
+
+[State -1,连段100-11]
+type = Changestate
+value = 1700
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 11
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段100-12]
+type = Changestate
+value = 1710
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 12
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段100-13]
+type = Changestate
+value = 1200
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 13
+trigger1 = p2bodydist y > -72-enemynear,vel y*5.8
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段100-15];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 15
+triggerall = movehit 
+trigger1 = stateno = 1201
+
+[State -1,连段100-16];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 15
+triggerall = movehit 
+trigger1 = stateno = 1201
+
+[State -1,连段100-16]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1500,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 15
+triggerall = movehit 
+trigger1 = stateno = 1201
+
+[State -1,连段100-16]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 15
+triggerall = movehit 
+trigger1 = stateno = 1201
+
+[State -1,连段100-16]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 100
+triggerall = var(28) = 15
+triggerall = movehit 
+trigger1 = stateno = 1201
+
+;------------------------------------------------------------------------------------------
+[State -1,连段101-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段101-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段101-2]
+type = Changestate
+value = 341
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 2
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段101-3]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 3
+trigger1 = movehit
+trigger1 = stateno = 341
+
+[State -1,连段101-4]
+type = Changestate
+value = 1050
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 4
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段101-5]
+type = Changestate
+value = 1310
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 5
+trigger1 = time > 20
+trigger1 = stateno = 1050
+
+[State -1,连段101-6]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 6
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段101-7]
+type = Changestate
+value = 1400
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 7
+trigger1 = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段101-8]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 8
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段101-9]
+type = Changestate
+value = 311
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 9
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段101-11]
+type = Changestate
+value = 1210
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 11
+trigger1 = movehit
+trigger1 = stateno = 316
+
+[State -1,连段101-13]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 13
+trigger1 = movehit
+trigger1 = stateno = 1211
+
+[State -1,连段101-14];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 14
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段101-14];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 14
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段101-14]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1500,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 14
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段101-14]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 14
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段101-14]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 101
+triggerall = var(28) = 14
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+;------------------------------------------------------------------------------------------
+[State -1,连段102-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段102-1]
+type = Changestate
+value = 241
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 26+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段102-2]
+type = Changestate
+value = 1210
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 2
+trigger1 = movehit
+trigger1 = stateno = 241
+
+[State -1,连段102-5]
+type = Changestate
+value = 1200
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 5
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段102-7]
+type = Changestate
+value = 1610
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 7
+trigger1 = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段102-8]
+type = Changestate
+value = 1710
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 8
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段102-9]
+type = Changestate
+value = 1600
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 9
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段102-10]
+type = Changestate
+value = 1310
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 10
+triggerall = movehit > 21
+trigger1 = stateno = 1600
+
+[State -1,连段102-11]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 11
+triggerall = movehit 
+trigger1 = stateno = 1305
+
+[State -1,连段102-12]
+type = Changestate
+value = 1625
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 12
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段102-13]
+type = Changestate
+value = 1200
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 13
+triggerall = movehit 
+trigger1 = stateno = 1627
+
+[State -1,连段102-15];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 15
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段102-15];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 15
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段102-15]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,900,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 15
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段102-15]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 15
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段102-15]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 102
+triggerall = var(28) = 15
+triggerall = movehit
+trigger1 = stateno = 1201
+
+;------------------------------------------------------------------------------------------
+[State -1,连段103-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段103-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段103-2]
+type = Changestate
+value = 311
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 2
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段103-4]
+type = Changestate
+value = 1860
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 4
+trigger1 = movehit
+trigger1 = stateno = 316
+
+[State -1,连段103-5]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 5
+trigger1 = movehit
+trigger1 = stateno = 1860
+
+[State -1,连段103-6]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 6
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段103-7]
+type = Changestate
+value = 1860
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 7
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段103-8]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 8
+trigger1 = movehit
+trigger1 = stateno = 1860
+
+[State -1,连段103-9]
+type = Changestate
+value = 1400
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 9
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段103-10]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 10
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段103-11]
+type = Changestate
+value = 341
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 11
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段103-13]
+type = Changestate
+value = 1860
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 12
+trigger1 = movehit
+trigger1 = stateno = 341
+
+[State -1,连段103-14]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 13
+trigger1 = movehit
+trigger1 = stateno = 1860
+
+[State -1,连段103-14];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 14
+triggerall = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段103-14];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 14
+triggerall = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段103-14]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,900,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 14
+triggerall = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段103-14]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 14
+triggerall = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段103-14]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 103
+triggerall = var(28) = 14
+triggerall = time > 11
+trigger1 = stateno = 1000
+
+;------------------------------------------------------------------------------------------
+[State -1,连段104-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段104-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段104-2]
+type = Changestate
+value = 311
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 2
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段104-4]
+type = Changestate
+value = 1210
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 4
+trigger1 = movehit
+trigger1 = stateno = 316
+
+[State -1,连段104-6]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 6
+trigger1 = movehit
+trigger1 = stateno = 1211
+
+[State -1,连段104-7]
+type = Changestate
+value = 1610
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 7
+trigger1 = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段104-8]
+type = Changestate
+value = 1600
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 8
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段104-9]
+type = Changestate
+value = 1710
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 9
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段104-10]
+type = Changestate
+value = 1700
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 10
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段104-11]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 11
+trigger1 = p2bodydist x < 42+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段104-12]
+type = Changestate
+value = 1860
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 12
+trigger1 = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段104-13]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 13
+trigger1 = movehit
+trigger1 = stateno = 1860
+
+[State -1,连段104-14];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 14
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段104-14];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 14
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段104-14]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,900,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 14
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段104-14]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 14
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段104-14]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 104
+triggerall = var(28) = 14
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+;------------------------------------------------------------------------------------------
+[State -1,连段105-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段105-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段105-2]
+type = Changestate
+value = 311
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 2
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段105-4]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 4
+trigger1 = movehit
+trigger1 = stateno = 316
+
+[State -1,连段105-5]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 5
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段105-6]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 6
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段105-7]
+type = Changestate
+value = 1870
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 7
+trigger1 = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段105-8]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 8
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段105-9]
+type = Changestate
+value = 1710
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 9
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段105-10]
+type = Changestate
+value = 1600
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 10
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段105-11]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 11
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段105-12];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 12
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段105-12];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 12
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段105-12]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,900,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 12
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段105-12]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 12
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段105-12]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 105
+triggerall = var(28) = 12
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+;------------------------------------------------------------------------------------------
+[State -1,连段106-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段106-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段106-2]
+type = Changestate
+value = 266
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 2
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段106-3]
+type = Changestate
+value = 341
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 3
+trigger1 = movehit
+trigger1 = stateno = 266
+
+[State -1,连段106-4]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 4
+trigger1 = movehit
+trigger1 = stateno = 341
+
+[State -1,连段106-5]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 5
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段106-6]
+type = Changestate
+value = 1910
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 6
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段106-6]
+type = Changestate
+value = 1920
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 7
+trigger1 = time > 32
+trigger1 = stateno = 1910
+
+[State -1,连段106-8]
+type = Changestate
+value = 1500
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 8
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段106-9]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 9
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段106-10]
+type = Changestate
+value = 1900
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 10
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段106-11];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 11
+triggerall = time > 32
+trigger1 = stateno = 1900
+
+[State -1,连段106-11];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 11
+triggerall = time > 32
+trigger1 = stateno = 1900
+
+[State -1,连段106-11]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,900,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 11
+triggerall = time > 32
+trigger1 = stateno = 1900
+
+[State -1,连段106-11]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 11
+triggerall = time > 32
+trigger1 = stateno = 1900
+
+[State -1,连段106-11]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 106
+triggerall = var(28) = 11
+triggerall = time > 32
+trigger1 = stateno = 1900
+
+;------------------------------------------------------------------------------------------
+[State -1,连段107-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段106-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段106-2]
+type = Changestate
+value = 341
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 2
+trigger1 = movehit
+trigger1 = stateno = 216
+
+[State -1,连段106-3]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 3
+trigger1 = movehit
+trigger1 = stateno = 341
+
+[State -1,连段106-4]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 4
+trigger1 = time > 11
+trigger1 = stateno = 1000
+
+[State -1,连段106-5]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 5
+trigger1 = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段106-6]
+type = Changestate
+value = 1900
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 6
+trigger1 = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段106-7]
+type = Changestate
+value = 1910
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 7
+trigger1 = time > 24
+trigger1 = stateno = 1900
+
+[State -1,连段106-8]
+type = Changestate
+value = 1920
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 8
+trigger1 = time > 30
+trigger1 = stateno = 1910
+
+[State -1,连段106-9]
+type = Changestate
+value = 1000
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 9
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段107-10];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 10
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段107-10];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 10
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段107-10]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,900,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 10
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段107-10]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 10
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+[State -1,连段107-10]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 107
+triggerall = var(28) = 10
+triggerall = time > 12
+trigger1 = stateno = 1000
+
+;------------------------------------------------------------------------------------------
+[State -1,连段108-0]
+type = Changestate
+value = 751
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 0
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 || stateno = 215 || stateno = 235
+trigger1 = random < 425 || p2bodydist x > 28+enemynear,vel x
+trigger2 = stateno = 240 || stateno = 210
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 425 || p2bodydist x > 36+enemynear,vel x
+trigger4 = stateno = 315 || stateno = 310 || stateno = 340
+
+[State -1,连段108-1]
+type = Changestate
+value = 216
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 1
+triggerall = p2bodydist x < 24+enemynear,vel x
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段108-2]
+type = Changestate
+value = 311
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 2
+triggerall = movehit = 1
+trigger1 = stateno = 216
+
+[State -1,连段108-4]
+type = Changestate
+value = 1210
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 4
+triggerall = movehit
+trigger1 = stateno = 316
+
+[State -1,连段108-6]
+type = Changestate
+value = 1150
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 6
+triggerall = movehit
+trigger1 = stateno = 1211
+
+[State -1,连段108-7]
+type = Changestate
+value = 1510
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 7
+triggerall = movehit && time > 7
+trigger1 = stateno = 1150
+
+[State -1,连段108-8]
+type = Changestate
+value = 1710
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 8
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段108-9]
+type = Changestate
+value = 1001
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 9
+triggerall = time > 41
+trigger1 = stateno = 1710
+
+[State -1,连段108-9]
+type = Changestate
+value = 1300
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 10
+triggerall = time > 28
+trigger1 = stateno = 1001
+
+[State -1,连段108-11]
+type = Changestate
+value = 1910
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 11
+triggerall = movehit
+trigger1 = stateno = 1305
+
+[State -1,连段108-12]
+type = Changestate
+value = 1200
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 12
+trigger1 = p2bodydist y > -80-enemynear,vel y*5
+trigger1 = stateno = 30010 || stateno = 30100 || stateno = 30110
+
+[State -1,连段108-14];neo
+type = Changestate
+value = 4100
+triggerall = var(44) = [0,(325+(power-2000)*0.065)-palno*18]
+triggerall = power >= 2000
+triggerall = random < 750+palno*10
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 14
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段108-14];八稚女四件套
+type = Changestate
+value = 2400+random%2*50+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),600,0)
+triggerall = var(26) = [0,400]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 14
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段108-14]
+type = Changestate
+value = 2300+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,900,900),0)
+triggerall = var(26) = [401,600]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 14
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段108-14]
+type = Changestate
+value = 2650+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,1250,1250),0)
+triggerall = var(26) = [601,750]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 14
+triggerall = movehit
+trigger1 = stateno = 1201
+
+[State -1,连段108-14]
+type = Changestate
+value = 2400+ifelse(power >= 1000 && random < (425+(power-1000)*0.150),ifelse(random < 499,600,610),0)
+triggerall = var(26) = [751,1000]
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype = A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = var(27) = 108
+triggerall = var(28) = 14
+triggerall = movehit
+trigger1 = stateno = 1201
+
+
+
+;——|压制|———————————————————————————————————————————————
+[State 壓制,→310]
+type = Changestate
+value = 310
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && enemynear,statetype != A 
+triggerall = moveguarded = 1 && p2bodydist x < 52+enemynear,vel x*5
+trigger1 = stateno = 205 || stateno = 235
+trigger2 = stateno = 215
+trigger2 = random < 625
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 499 || p2bodydist x > 24+enemynear,vel x*4
+
+[State 壓制,→340]
+type = Changestate
+value = 340
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && enemynear,statetype != A 
+triggerall = moveguarded = 1 && p2bodydist x < 52+enemynear,vel x*5
+trigger1 = stateno = 215
+trigger1 = random < 499
+trigger2 = stateno = 310 || stateno = 210
+trigger3 = stateno = 315 && p2bodydist x < 48
+
+[State 壓制,→1000/1050/1600]
+type = Changestate
+value = ifelse(random < 499 || p2bodydist x  > 64+enemynear,vel x*4,1000+random%2*50,1600)
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && enemynear,statetype != A 
+triggerall = moveguarded = 1 && p2bodydist x < 120+enemynear,vel x
+trigger1 = stateno = 200 || stateno = 205 || stateno = 210 || stateno = 215 || stateno = 235 || stateno = 240
+trigger2 = stateno = 400  || stateno = 430
+trigger2 = random < 350+random%100 || p2bodydist x >= 45+enemynear,vel x*5
+trigger3 = stateno = 315 || stateno = 340
+
+[State 壓制,→430]
+type = Changestate
+value = 430
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && enemynear,statetype != A 
+triggerall = moveguarded = 1 && p2bodydist x < 45+enemynear,vel x*5
+trigger1 = stateno = 400  || stateno = 430 || stateno = 200 || stateno = 205 || stateno = 235
+
+[State 壓制,→1000/1600]
+type = Changestate
+value = ifelse(random < 499 || p2bodydist x  > 64+enemynear,vel x*4,1000+random%2*50,1600)
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && enemynear,statetype != A 
+triggerall = moveguarded = 1 && p2bodydist x < 115+enemynear,vel x
+trigger1 = stateno = 400  || stateno = 430
+
+[State -1,立回-接310]
+type = Changestate
+value = 310
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = p2bodydist x < 52+enemynear,vel x
+triggerall = movehit = 1
+trigger1 = stateno = 205 || stateno = 235
+trigger2 = stateno = 215
+trigger2 = random < 625
+trigger3 = stateno = 400 || stateno = 430
+trigger3 = random < 499 || p2bodydist x > 24+enemynear,vel x*4
+
+[State -1,立回-接340]
+type = Changestate
+value = 340
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = p2bodydist x < 52+enemynear,vel x
+triggerall = movehit = 1
+trigger1 = stateno = 215
+trigger2 = stateno = 310 || stateno = 210
+trigger3 = stateno = 315 && p2bodydist x < 48
+
+[State -1,立回-接]
+type = Changestate
+value = 430
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = movehit = 1
+trigger1 = stateno = 200 || stateno = 205 
+trigger2 = stateno = 400 || stateno = 430
+
+[State -1,立回-跳后接重拳]
+type = Changestate
+value = ifelse(random < 675 && p2bodydist x < 32,215,235)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = p2bodydist x = [-8,(45+enemynear,vel x*5)]
+triggerall = random < 625
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) || stateno = 52 || stateno = 616
+
+[State -1,立回-跳后接C轻脚]
+type = Changestate
+value =  ifelse(random < 375 && p2bodydist x < 30,400,430)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H
+triggerall = p2bodydist x = [-8,(48+enemynear,vel x*5)]
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) || stateno = 52 || stateno = 616
+;——|立回|——————————————————————————————————————————————————
+[State 0, 每秒分配几率!]
+type = VarRandom
+trigger1 = enemynear,movetype != H
+v = 44
+range = 0,1000
+ignorehitpause = 1
+
+[State -3,立回跳跃]
+type = changestate
+value = 36+ifelse(p2bodydist x > 80 || random < 375,0,1)
+triggerall = statetype !=A && var(59) && roundstate = 2
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = (stateno != [36,37]) && random < 575-palno*25
+triggerall = var(26) = [801,1000]
+triggerall = (p2bodydist x = [(55+enemynear,statetype = C*17),(128+enemynear,vel x)]) || (p2bodydist x = [(-128-enemynear,vel x),(-55+enemynear,statetype = C*17)])
+triggerall = !inguarddist && !enemynear,numproj
+trigger1 = (ctrl && stateno = 0) ||  (stateno = [20,22]) || (stateno = [100,106])
+
+[State 立回,跳跃拼轻脚]
+type = Changestate
+value = 600
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = stateno = 50 && (prevstateno = [36,37])
+trigger1 = enemynear,statetype = A
+
+[State 立回,跳跃重拳]
+type = Changestate
+value = 610
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = var(26) = [0,315]
+triggerall = stateno = 50 && (prevstateno = [36,37])
+triggerall = enemynear,statetype != A
+trigger1 = p2bodydist x = [-74+enemynear,vel x,85+enemynear,vel x]
+trigger1 = p2bodydist y < 48+20*(prevstateno = 36) && vel y >= -2.4
+
+[State 立回,跳跃轻脚]
+type = Changestate
+value = 640
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = var(26) = [316,400]
+triggerall = stateno = 50 && (prevstateno = [36,37])
+triggerall = enemynear,statetype != A
+trigger1 = p2bodydist x = [-74+enemynear,vel x,85+enemynear,vel x]
+trigger1 = p2bodydist y < 38+20*(prevstateno = 36) && vel y >= -1.8
+
+[State 立回,跳跃617]
+type = Changestate
+value = 617
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = var(26) = [401,675]
+triggerall = stateno = 50 && (prevstateno = [36,37])
+triggerall = enemynear,statetype != A
+trigger1 = p2bodydist x = [-74+enemynear,vel x,85+enemynear,vel x]
+trigger1 = p2bodydist y < 68+30*(prevstateno = 36) && vel y >= -3.2
+
+[State 立回,跳跃320]
+type = Changestate
+value = 320
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = stateno = 50 && (prevstateno = [36,37])
+triggerall = enemynear,statetype != A
+trigger1 = p2bodydist x = [-74,-1]
+trigger1 = p2bodydist y < 68+30*(prevstateno = 36) && vel y >= -3.2
+
+[State 立回,跳跃S轻脚]
+type = Changestate
+value = 600
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = stateno = 50 && (prevstateno = [38,39])
+trigger1 = enemynear,statetype = A
+
+[State 立回,跳跃S重拳]
+type = Changestate
+value = 610
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = var(26) = [0,375]
+triggerall = stateno = 50 && (prevstateno = [38,39])
+triggerall = enemynear,statetype != A
+trigger1 = time > 5
+
+[State 立回,跳跃重脚]
+type = Changestate
+value = 640
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = var(26) = [376,400]
+triggerall = stateno = 50 && (prevstateno = [38,39])
+triggerall = enemynear,statetype != A
+trigger1 = time > 7
+
+[State 立回,跳跃重脚]
+type = Changestate
+value = 617
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = var(26) = [401,675]
+triggerall = stateno = 50 && (prevstateno = [38,39])
+triggerall = enemynear,statetype != A
+trigger1 = time > 4
+
+[State 立回,跳跃617]
+type = Changestate
+value = 320
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A 
+triggerall = stateno = 50 && (prevstateno = [36,37])
+triggerall = enemynear,statetype != A
+trigger1 = p2bodydist x = [-74,-1]
+trigger1 = p2bodydist y < 68+30*(prevstateno = 36) && vel y >= -3.2
+
+[State -3,暴走]
+type = changeState
+value = 70000
+triggerall = var(59) && roundstate = 2 && !inguarddist& var(21) = 0
+triggerall = (random < ifelse(life < lifemax*0.3,50,ifelse(life < lifemax*0.5,15,ifelse(life < lifemax*0.75,8,0)))) && random < (100+palno*35+ifelse(life < lifemax*0.3,475,ifelse(life < lifemax*0.5,125,ifelse(life < lifemax*0.75,50,0)))) && var(40) <= 0
+triggerall = enemynear,movetype != H || (enemynear,movetype = H && (enemynear,stateno = 1066 || enemynear,stateno = 2008 || enemynear,stateno  = 3118 || enemynear,stateno  = 256 ||  stateno = 1420))
+triggerall = ctrl 
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,立回-(近)轻拳]
+type = Changestate
+value = 200+ifelse(p2bodydist x < 24,5,0)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype != H || (enemynear,movetype = H && (enemynear,stateno = 1066 || enemynear,stateno = 2008 || enemynear,stateno  = 3118 || enemynear,stateno  = 256 ||  stateno = 1420))
+triggerall = var(28) = 0
+triggerall = var(26) = [826,1000]
+triggerall = p2bodydist x = [-8,36]
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,立回-(近)重拳]
+type = Changestate
+value = 210+ifelse(p2bodydist x < 32,5,0)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype != H || (enemynear,movetype = H && (enemynear,stateno = 1066 || enemynear,stateno = 2008 || enemynear,stateno  = 3118 || enemynear,stateno  = 256 ||  stateno = 1420))
+triggerall = var(26) = [551,825]
+triggerall = p2bodydist x = [-8,45]
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,立回-(近)重拳]
+type = Changestate
+value = 215
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype = H && enemynear,stateno = 1436
+triggerall = p2bodydist x = [-8,32]
+triggerall = var(28) = 0
+trigger1 = stateno = 30010 || stateno = 30100
+
+[State -1,立回-(近)轻腿]
+type = Changestate
+value = 235
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype != H || (enemynear,movetype = H && (enemynear,stateno = 1066 || enemynear,stateno = 2008 || enemynear,stateno  = 3118 || enemynear,stateno  = 256 ||  stateno = 1420))
+triggerall = var(26) = [426,550]
+triggerall = p2bodydist x = [-8,34]
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,立回-(近)C轻拳]
+type = Changestate
+value = 400
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype != H || (enemynear,movetype = H && (enemynear,stateno = 1066 || enemynear,stateno = 2008 || enemynear,stateno  = 3118 || enemynear,stateno  = 256 ||  stateno = 1420))
+triggerall = var(26) = [301,425]
+triggerall = p2bodydist x = [-10,40]
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,立回-C轻脚]
+type = Changestate
+value = 430
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,movetype != H || (enemynear,movetype = H && (enemynear,stateno = 1066 || enemynear,stateno = 2008 || enemynear,stateno  = 3118 || enemynear,stateno  = 256 ||  stateno = 1420))
+triggerall = p2bodydist x = [-8,(46+enemynear,vel x*5)]
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])
+
+[State -1,立回-跳后压重拳]
+type = Changestate
+value = ifelse(random < 666 && p2bodydist x < 36,215,235)
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,stateno = [150,151]
+triggerall = p2bodydist x = [-8,(46+enemynear,vel x*5)]
+triggerall = random < 525
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) || stateno = 52 || stateno = 616
+
+[State -1,立回-跳后压C轻脚]
+type = Changestate
+value = 430
+triggerall = var(59) && roundstate = 2 && statetype != A
+triggerall = !inguarddist && !enemynear,numproj
+triggerall = enemynear,statetype != A && enemynear,statetype != L
+triggerall = enemynear,stateno = [150,151]
+triggerall = p2bodydist x = [-8,(46+enemynear,vel x*5)]
+triggerall = var(28) = 0
+trigger1 = (ctrl && var(28) = 0) || ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) || stateno = 52 || stateno = 616
+;——|移动防御|——————————————————————————————————————————————————
+[State -3, 残影大跳跳跃抓起身]
+Type = ChangeState
+value = ifelse(p2bodydist x > 80,38,39)
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A 
+triggerall = !inguarddist && (p2bodydist x = [0,98])
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) 
+trigger1 = random < 175+ifelse(palno >= 11,650,ifelse(palno >= 8,425,ifelse(palno >= 5,350,ifelse(palno >= 2,175,0))))
+trigger1 = enemynear,anim = [5120,5129]
+trigger1 = enemynear,time = [(helper(17000),var(8)-14),(helper(17000),var(8)-12)]
+
+[State AI,Changestatefwd閃避]
+type = Changestate
+value = 700
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) 
+trigger1 = enemynear,stateno = 6240
+trigger1 = enemynear,movetype = H
+trigger1 = enemynear,facing = facing
+
+[State AI,Changestatefwd閃避]
+type = Changestate
+value = ifelse(p2bodydist x < 90 && random < 425+random%75,710,700)
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A
+triggerall = random < 375+ifelse(palno >= 11,375,ifelse(palno >= 8,250,ifelse(palno >= 5,175,ifelse(palno >= 2,125,0))))
+triggerall = var(26) = [(725-random%150-palno*7.5),875]
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) 
+trigger1 = enemynear,numproj
+trigger1 = inguarddist
+trigger2 = enemynear,movetype = A
+trigger2 = inguarddist
+
+[State AI,Changestate防禦]
+type = Changestate
+value = 130
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  
+trigger1 = enemynear,hitdefattr = A,AP,AA,AT
+trigger2 = enemynear,hitdefattr = S,AP,AA,AT 
+trigger2 = enemynear,stateno != helper(17200),var(1) || helper(17200),var(3) != 1 || enemynear,statetype = A
+
+[State AI,Changestate防禦]
+type = Changestate
+value = 131
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && inguarddist
+triggerall =  ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) 
+trigger1 = enemynear,numproj
+trigger1 = inguarddist
+trigger2 = enemynear,hitdefattr = C,AP,AA,AT 
+trigger3 = enemynear,hitdefattr = S,AP,AA,AT
+trigger3 = enemynear,stateno = helper(17200),var(1)
+trigger3 = helper(17200),var(3) = 1
+
+[State AI,Changestate防禦]
+type = Changestate
+value = 132
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype = A && inguarddist
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106]) 
+trigger1 = enemynear,numproj
+trigger1 = inguarddist
+trigger2 = enemynear,hitdefattr = A,AP,AA
+
+[State AI,Changestate100]
+type = Changestate
+value = 100
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && stateno != 100
+triggerall = !inguarddist 
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21])
+trigger1 =  p2bodydist x >= 138
+trigger2 = p2bodydist x >= 90 && random < 333+5*(p2bodydist x-85)
+trigger3 = p2bodydist x >= 65 && random < 75+18*(p2bodydist x-45)
+
+[State AI,Changestate19]
+type = Changestate
+value = 19
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && stateno != 19
+triggerall = !inguarddist 
+triggerall =  ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21])
+trigger1 = p2bodydist x <= 24+ifelse((enemynear,stateno = [5100,5129]),10,0)+enemynear,vel x
+
+[State AI,Changestate21]
+type = Changestate
+value = 21
+triggerall = var(59) && roundstate = 2 && alive
+triggerall = statetype != A && stateno != 21
+triggerall = !inguarddist
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12])
+trigger1 = p2bodydist x < 65
+trigger1 = p2bodydist x > 36
+
+[State 后跳]
+type = changestate
+value = 105
+triggerall = var(59) && roundstate = 2 && alive  
+triggerall = statetype != A && random < 125+random%125
+triggerall = p2bodydist x < 42 && stateno != 105
+triggerall = ctrl || (stateno = 0 && ctrl) || (stateno = [10,12]) || (stateno = [19,21]) || (stateno = [100,106])  || (stateno = [30010,30110]) 
+triggerall = stateno != [200,4999]
+triggerall = enemynear,statetype = L
+trigger1 = enemynear,stateno = 6110 || enemynear,stateno = 6101
+trigger2 = enemynear,stateno = 5110 || enemynear,stateno = 5101
+trigger3 = enemynear,stateno = [2121,2127]
+trigger4 = enemynear,stateno = [5690,5693]

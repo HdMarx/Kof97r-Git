@@ -1,0 +1,222 @@
+; Converted to: KOF 97 Reboot Reference Standard (1920x1080 / Ikemen GO)
+
+[Info]
+name = "Orochi Stage"
+round1def = stages/KOF97Stage_Pack/KOF97-OrochiStage-1.def
+round2def = stages/KOF97Stage_Pack/KOF97-OrochiStage-2.def
+round3def = stages/KOF97Stage_Pack/KOF97-OrochiStage-3.def
+
+[camera]
+startx = 0         
+starty = 0                 
+boundleft = -1420
+boundright = 1420
+boundhigh = -380
+boundlow = 0
+verticalfollow = 0.25
+tension = 600          
+zoomout = .83
+zoomin = .83        
+startzoom = 1,1
+overdrawhigh = 140
+overdrawlow = 140
+cuthigh = 0
+cutlow = 0
+
+[PlayerInfo]
+p1startx = -480
+p1starty = 0
+p1startz = 0
+p1facing = 1
+
+p2startx = 480
+p2starty = 0
+p2startz = 0
+p2facing = -1
+
+p3startx = -485
+p3starty = 0
+p3facing = 1
+
+p4startx = 485
+p4starty = 0
+p4facing = -1
+
+leftbound  = -10000
+rightbound =  10000
+topbound  =  0
+botbound  =  0
+
+[Scaling]
+topz     = 0
+botz     = 50
+topscale = 1
+botscale = 1
+
+[Bound]
+screenleft = 85
+screenright = 85
+
+[StageInfo]
+zoffset = 980
+autoturn = 1
+resetBG = 0
+portraitscale = 1
+localcoord = 1920, 1080
+xscale = 7
+yscale = 7
+
+[Shadow]
+;color = 16,16,16
+yscale = .2
+reflect = 0
+
+[Music]
+bgmusic =  sound/the-origin-of-mind-stage-.mp3
+bgvolume = 256
+
+;//////////////////////////////////////////////////
+
+[BGdef]
+spr = KOF97-OrochiStage.sff
+debugbg = 0
+
+[BG 01]
+type = normal
+spriteno = 4, 0
+layerno = 0
+start = -160,-70
+tile = 1,1
+delta = 0, 0
+trans = none
+mask = 1
+
+[BG 01]
+type = anime
+actionno = 10
+layerno = 0
+start = 0,-5
+scalestart = 1.22,1.5
+delta = 0,.5
+mask = 1
+
+[BG 02]
+type = anime
+actionno = 1
+layerno = 0
+start = 0,90
+delta = 1,1
+mask = 1
+
+[BG 03]
+type = anime
+actionno = 2
+layerno = 0
+start = 0,90
+delta = 1,1
+mask = 1
+
+[BG 05]
+type = normal
+spriteno = 1, 0
+layerno = 0
+start = 0,90
+delta = 1, 1
+trans = none
+mask = 1
+
+[BG 04]
+type = normal
+spriteno = 0, 0
+layerno = 0
+start = 0,90
+delta = 1, 1
+trans = none
+mask = 1
+
+[BG 20]
+type = anime
+actionno = 20
+layerno = 0
+start = 0,89
+delta = 1,1
+mask = 1
+
+;///////////////////////////////////////////
+
+[Begin Action 1]
+1,0,100000,0,1
+1,1,0,0,1
+
+[Begin Action 2]
+2,0,1000000,0,1
+2,0,0,0,1
+
+[Begin Action 10]
+10,0,0,0,256
+10,1,0,0,10
+10,2,0,0,10
+10,3,0,0,10
+10,4,0,0,10
+10,3,0,0,10
+10,2,0,0,10
+10,1,0,0,10
+loopstart
+10,0,0,0,10
+10,1,0,0,10
+10,2,0,0,10
+10,3,0,0,10
+10,4,0,0,10
+10,3,0,0,10
+10,2,0,0,10
+10,1,0,0,10
+
+[Begin Action 20]
+20,0,0,0,1
+20,0,10000,0,1
+20,0,0,0,1
+20,0,10000,0,1
+20,1,0,0,1
+20,1,10000,0,1
+20,1,0,0,1
+20,1,10000,0,1
+20,2,0,0,1
+20,2,10000,0,1
+20,2,0,0,1
+20,2,10000,0,1
+20,3,0,0,1
+20,3,10000,0,1
+20,3,0,0,1
+20,3,10000,0,1
+20,4,0,0,1
+20,4,10000,0,1
+20,4,0,0,1
+20,4,10000,0,1
+20,5,0,0,1
+20,5,10000,0,1
+20,5,0,0,1
+20,5,10000,0,1
+20,6,0,0,1
+20,6,10000,0,1
+20,6,0,0,1
+20,6,10000,0,1
+20,7,0,0,1
+20,7,10000,0,1
+20,7,0,0,1
+20,7,10000,0,1
+20,8,0,0,1
+20,8,10000,0,1
+20,8,0,0,1
+20,8,10000,0,1
+20,9,0,0,1
+20,9,10000,0,1
+20,9,0,0,1
+20,9,10000,0,1
+20,10,0,0,1
+20,10,10000,0,1
+20,10,0,0,1
+20,10,10000,0,1
+20,11,0,0,1
+20,11,10000,0,1
+20,11,0,0,1
+20,11,10000,0,1

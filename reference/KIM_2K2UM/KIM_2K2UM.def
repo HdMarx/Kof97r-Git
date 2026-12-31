@@ -1,0 +1,38 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************     http://virtualltek.mgbr.net     *******************;
+;***************************************************************************;
+
+[Info]
+name ="KIM 2002 UM"
+displayname ="KIM KAPHWAN"
+versiondate =14,11,2011
+mugenversion =1.0
+author ="REJY2505"
+pal.defaults =4,2
+
+[Files]
+sprite =Kim.sff
+anim =Kim.air
+sound =Kim.snd
+cmd =Kim.cmd
+cns =Kim.cns
+stcommon =COMMON-HENRY.cns
+st =Kim.cns
+pal1=JESUSHENRY25/henry-02.act
+pal2=JESUSHENRY25/henry-04.act
+pal3=JESUSHENRY25/henry-03.act
+pal4=JESUSHENRY25/henry-01.act
+pal5=JESUSHENRY25/henry-03.act
+pal6=JESUSHENRY25/henry-01.act
+st1=HENRY-CODES-HELPER.cns
+st2=AI.txt
+
+
+
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=
+;intro.storyboard = 
+;ending.storyboard = 

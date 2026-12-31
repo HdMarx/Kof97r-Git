@@ -1,0 +1,202 @@
+[Statedef 50000]
+type    = S
+physics = S
+sprpriority = 0
+anim = 0;10000
+ctrl = 0
+velset = 0,0
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 =  1
+value = SCA
+time = 9999
+
+[state -3, command define]
+type = Turn
+trigger1 = Facing = root,Facing && root,P2Dist x<0
+trigger2 = facing!=root,Facing && root,P2Dist x>=0
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = var(1) != 0
+var(1) = 0
+[State -2]
+type = varset
+trigger1 = var(2) != 0
+var(2) = 0
+[State -2]
+type = varset
+trigger1 = var(3) != 0
+var(3) = 0
+[State -2]
+type = varset
+trigger1 = var(4) != 0
+var(4) = 0
+
+[State -1,‚Ó‚Á‚Æ‚Î‚µ]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (command = "x" && command = "y") || (command = "z")
+var(3) = 240
+ignorehitpause = 1
+[State -1,‚l‚`‚w”­“®]
+type = varset
+triggerall = var(4) = 0
+trigger1 = (command = "b" && command = "x") || (command = "c")
+var(4) = 990
+ignorehitpause = 1
+[State -1,ƒNƒCƒbƒN”­“®]
+type = varset
+triggerall = var(4) = 0
+trigger1 = (command = "b" && command = "x") || (command = "c")
+var(4) = 995
+ignorehitpause = 1
+[State -1,‘O“]]
+type = varset
+triggerall = var(4) = 0
+trigger1 = (command = "a" && command = "b") && (command != "holdback") && (command != "holddown")
+var(4) = 700
+ignorehitpause = 1
+[State -1,Œã“]]
+type = varset
+triggerall = var(4) = 0
+trigger1 = (command = "a" && command = "b") && (command = "holdback") && (command != "holddown")
+var(4) = 710
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(1) = 0
+trigger1 = (command = "—´ŒÕ—•‘E”ò‰")
+trigger1 = (command != "—´ŒÕ—•‘E”ò‰ƒ~ƒX")
+var(1) = 3900
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(1) = 0
+trigger1 = (command = "‹S_E˜TàŠŒ")
+trigger1 = (command != "‹S_E˜TàŠŒƒ~ƒX")
+var(1) = 3700
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(1) = 0
+trigger1 = (command = "“d_”e‰¤ãÄ™áŒ")
+trigger1 = (command != "“d_”e‰¤ãÄ™áŒƒ~ƒX")
+var(1) = 3500
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(1) = 0
+trigger1 = (command = "–Å‹Sa‹ó‰å")
+trigger1 = (command != "–Å‹Sa‹ó‰åƒ~ƒX")
+var(1) = 3100
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(1) = 0
+trigger1 = (command = "”ò‰–P™€‹r")
+trigger1 = (command != "”ò‰–P™€‹rƒ~ƒX")
+var(1) = 3000
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(2) = 0
+trigger1 = (command = "•S—ó‚Ñ‚ñ‚½")
+trigger1 = (command != "•S—ó‚Ñ‚ñ‚½ƒ~ƒX")
+var(2) = 1700
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(2) = 0
+trigger1 = (command = "ã‹ó‰å") || (command = "‹­‹ó‰å")
+trigger1 = (command != "‹ó‰åƒ~ƒX")
+var(2) = ifelse(command = "ã‹ó‰å",1500,1510)
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(2) = 0
+trigger1 = (command = "ãÓ”j") || (command = "‹­Ó”j")
+trigger1 = (command != "Ó”jƒ~ƒX")
+var(2) = ifelse(command = "ãÓ”j",1400,1410)
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(2) = 0
+trigger1 = (command = "ãŒÕàŠŒ") || (command = "‹­ŒÕàŠŒ")
+trigger1 = (command != "ŒÕàŠŒƒ~ƒX")
+var(2) = ifelse(command = "ãŒÕàŠŒ",1000,1050)
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "b") && ((command = "holdfwd") && (command = "holddown")) && (Command != "a")
+var(3) = 435
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "y") && ((command = "holdfwd") && (command = "holddown")) && (Command != "x")
+var(3) = 445
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "a") && ((command = "holdfwd") && (command != "holddown")) && (Command != "b")
+var(3) = 207
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "a") && (Command != "b")
+var(3) = 200
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "b") && (Command != "a")
+var(3) = 210
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "x") && (Command != "y")
+var(3) = 220
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "y") && (Command != "x")
+var(3) = 230
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (Command = "s")
+var(3) = 195
+ignorehitpause = 1
+
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (command != "FDF" && command = "FF") && command != "holddown"
+var(3) = 100
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(3) = 0
+trigger1 = (command != "BDB" && command = "BB") && command != "holddown"
+var(3) = 105
+ignorehitpause = 1
+

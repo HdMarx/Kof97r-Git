@@ -1,0 +1,23 @@
+; Definition file for Kyo '99
+; Contains all the filenames needed for the character
+
+; Player information
+[Info]
+name    = Kyo99
+displayname = Kyo Kusanagi
+
+; Files for the player
+[Files]
+cmd     = neokyo.cmd
+cns     = neokyo.cns      ;Constants
+st      = neokyo.cns      ;States
+stcommon = common1.cns         ;Common states (in data/)
+sprite  = neokyo.sff      ;Sprite
+anim    = neokyo.air      ;Animation
+sound   = neokyo.snd      ;Sound
+pal1    = neokyo01.act     ;Palettes
+pal2    = neokyo02.act
+pal3    = neokyo03.act
+pal4    = neokyo04.act
+pal5    = neokyo05.act
+pal6    = neokyo06.act

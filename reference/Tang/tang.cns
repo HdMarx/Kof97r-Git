@@ -1,0 +1,2475 @@
+
+;=====================================================================
+; Definition of the Commands
+;=====================================================================
+;-| Super Motions |---------------------------------------------------
+
+[Command]
+name = "超衝波"
+command = ~D, F, D, F, z
+time = 30
+
+
+[Command]
+name = "超衝波ミス"
+command = ~D, F, D, F, $U, z
+time = 30
+
+[Command]
+name = "超衝波ミス"
+command = ~D, F, D, F, $B, z
+time = 30
+
+[Command]
+name = "超衝波ミス"
+command = ~D, F, D, F, $D, z
+time = 30
+
+[Command]
+name = "逆超衝波"
+command = ~D, B, D, B, z
+time = 30
+
+
+
+
+
+
+
+[Command]
+name = "EX激砲"
+command = ~F, B, D, F, a+x
+time = 30
+
+
+[Command]
+name = "EX激砲ミス"
+command = ~F, B, D, F, $B, a+x
+time = 30
+
+
+[Command]
+name = "EX激砲ミス"
+command = ~F, B, D, F, $U, a+x
+time = 30
+
+
+[Command]
+name = "EX激砲ミス"
+command = ~F, B, D, F, $D, a+x
+time = 30
+
+
+
+[Command]
+name = "逆EX激砲"
+command = ~B, F, D, B, a+x
+time = 30
+
+
+
+
+
+
+
+[Command]
+name = "旋風剛拳1"
+command = ~F, B, D, F, a
+time = 30
+
+[Command]
+name = "旋風剛拳2"
+command = ~F, B, D, F, x
+time = 30
+
+
+[Command]
+name = "旋風剛拳ミス"
+command = ~F, B, D, F, $B, a
+time = 30
+
+[Command]
+name = "旋風剛拳ミス"
+command = ~F, B, D, F, $B, x
+time = 30
+
+[Command]
+name = "旋風剛拳ミス"
+command = ~F, B, D, F, $U, a
+time = 30
+
+[Command]
+name = "旋風剛拳ミス"
+command = ~F, B, D, F, $U, x
+time = 30
+[Command]
+name = "旋風剛拳ミス"
+command = ~F, B, D, F, $D, a
+time = 30
+
+[Command]
+name = "旋風剛拳ミス"
+command = ~F, B, D, F, $D, x
+time = 30
+
+[Command]
+name = "逆旋風剛拳1"
+command = ~B, F, D, B, a
+time = 30
+
+[Command]
+name = "逆旋風剛拳2"
+command = ~B, F, D, B, x
+time = 30
+
+
+
+
+
+
+
+[Command]
+name = "旧旋風剛拳"
+command = ~F, DF, D, U, b+x
+time = 30
+
+[Command]
+name = "旧旋風剛拳ミス"
+command = ~F, DF, D, U, $B, b+x
+time = 30
+
+[Command]
+name = "旧旋風剛拳ミス"
+command = ~F, DF, D, U, $F, b+x
+time = 30
+
+[Command]
+name = "旧旋風剛拳ミス"
+command = ~F, DF, D, U, $D, b+x
+time = 30
+
+[Command]
+name = "逆旧旋風剛拳"
+command = ~B, DB, D, U, b+x
+time = 30
+
+
+
+
+[Command]
+name = "MAX大激砲"
+command = ~D, F, D, F, b+y
+time = 30
+
+[Command]
+name = "MAX大激砲ミス"
+command = ~D, F, D, F, $U, b+y
+time = 30
+
+[Command]
+name = "MAX大激砲ミス"
+command = ~D, F, D, F, $U, b+y
+time = 30
+
+[Command]
+name = "MAX大激砲ミス"
+command = ~D, F, D, F, $B, b+y
+time = 30
+
+
+[Command]
+name = "逆MAX大激砲"
+command = ~D, B, D, B, b+y
+time = 30
+
+
+
+
+
+
+
+[Command]
+name = "大激砲"
+command = ~D, F, D, F, b
+time = 30
+
+[Command]
+name = "大激砲"
+command = ~D, F, D, F, y
+time = 30
+
+[Command]
+name = "大激砲ミス"
+command = ~D, F, D, F, $U, b
+time = 30
+
+[Command]
+name = "大激砲ミス"
+command = ~D, F, D, F, $U, y
+time = 30
+
+[Command]
+name = "大激砲ミス"
+command = ~D, F, D, F, $B, b
+time = 30
+
+[Command]
+name = "大激砲ミス"
+command = ~D, F, D, F, $B, y
+time = 30
+
+[Command]
+name = "大激砲ミス"
+command = ~D, F, D, F, $D, b
+time = 30
+
+[Command]
+name = "大激砲ミス"
+command = ~D, F, D, F, $D, y
+time = 30
+
+[Command]
+name = "逆大激砲"
+command = ~D, B, D, B, b
+time = 30
+
+[Command]
+name = "逆大激砲"
+command = ~D, B, D, B, y
+time = 30
+
+
+
+
+[Command]
+name = "箭疾歩1"
+command = ~D, B, a
+time = 10
+
+[Command]
+name = "箭疾歩2"
+command = ~D, B, x
+time = 10
+
+[Command]
+name = "ハラショー箭疾歩"
+command = ~D, B, z
+time = 10
+
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $U, a
+time = 10
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $F, a
+time = 10
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $D, a
+time = 10
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $U, x
+time = 10
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $F, x
+time = 10
+
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $D, x
+time = 10
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $D, z
+time = 10
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $F, z
+time = 10
+
+[Command]
+name = "箭疾歩ミス"
+command = ~D, B, $U, z
+time = 10
+
+
+[Command]
+name = "逆箭疾歩1"
+command = ~D, F, a
+time = 10
+
+[Command]
+name = "逆箭疾歩2"
+command = ~D, F, x
+time = 10
+
+[Command]
+name = "逆ハラショー箭疾歩"
+command = ~D, F, z
+time = 10
+
+
+
+
+[Command]
+name = "烈千脚1"
+command = ~F, D, DF, b
+time = 15
+
+[Command]
+name = "烈千脚2"
+command = ~F, D, DF, y
+time = 15
+
+
+
+[Command]
+name = "ブラボー烈千脚"
+command = ~F, D, DF, z
+time = 15
+
+[Command]
+name = "烈千脚ミス"
+command = ~F, D, FD, $U, b
+time = 15
+
+[Command]
+name = "烈千脚ミス"
+command = ~F, D, FD, $B, b
+time = 15
+
+[Command]
+name = "烈千脚ミス"
+command = ~F, D, FD, $U, y
+time = 15
+
+[Command]
+name = "烈千脚ミス"
+command = ~F, D, FD, $B, y
+time = 15
+
+[Command]
+name = "烈千脚ミス"
+command = ~F, D, FD, $U, z
+time = 15
+
+[Command]
+name = "烈千脚ミス"
+command = ~F, D, FD, $B, z
+time = 15
+
+
+[Command]
+name = "逆烈千脚1"
+command = ~B, D, DB, b
+time = 15
+
+[Command]
+name = "逆烈千脚2"
+command = ~B, D, DB, y
+time = 15
+
+[Command]
+name = "逆ブラボー烈千脚"
+command = ~B, D, DB, z
+time = 15
+
+
+
+[Command]
+name = "EXブラボー烈千脚"
+command = ~F, DF, D, b+y
+time = 15
+
+[Command]
+name = "EXブラボー烈千脚ミス"
+command = ~F, DF, D, $U, b+y
+time = 15
+
+[Command]
+name = "EXブラボー烈千脚ミス"
+command = ~F, DF, D, $B, b+y
+time = 15
+
+[Command]
+name = "EXブラボー烈千脚ミス"
+command = ~F, DF, D, $F, b+y
+time = 15
+
+
+[Command]
+name = "逆EXブラボー烈千脚"
+command = ~B, DB, D, b+y
+time = 15
+
+
+
+
+
+[Command]
+name = "EX激放"
+command = ~F, D, DF, x
+time = 15
+
+[Command]
+name = "EX激放ミス"
+command = ~F, D, DF, $U, x
+time = 15
+
+[Command]
+name = "EX激放ミス"
+command = ~F, D, DF, $B, x
+time = 15
+
+[Command]
+name = "EX激放ミス"
+command = ~F, D, DF, $F, x
+time = 15
+
+
+[Command]
+name = "逆EX激放"
+command = ~B, D, DB, x
+time = 15
+
+
+
+
+
+
+
+
+
+[Command]
+name = "衝波"
+command = ~20$B, F, a
+time = 30
+
+[Command]
+name = "大衝波"
+command = ~20$B, F, x
+time = 30
+
+
+[Command]
+name = "衝波ミス"
+command = ~20$B, F, $B, a
+time = 30
+
+
+[Command]
+name = "衝波ミス"
+command = ~20$B, F, $D, a
+time = 30
+
+[Command]
+name = "衝波ミス"
+command = ~20$B, F, $U, a
+time = 30
+
+[Command]
+name = "大衝波ミス"
+command = ~20$B, F, $B, x
+time = 30
+
+[Command]
+name = "大衝波ミス"
+command = ~20$B, F, $D, x
+time = 30
+
+[Command]
+name = "大衝波ミス"
+command = ~20$B, F, $U, x
+time = 30
+
+[Command]
+name = "逆衝波"
+command = ~20$F, B, a
+time = 30
+
+[Command]
+name = "逆大衝波"
+command = ~20$F, B, x
+time = 30
+
+
+
+
+[Command]
+name = "雷鳴脚"
+command = ~D, B, b
+time = 10
+
+[Command]
+name = "十字拳"
+command = ~D, B, x
+time = 10
+
+
+[Command]
+name = "雷鳴脚ミス"
+command = ~D, B, $U, b
+time = 10
+
+[Command]
+name = "雷鳴脚ミス"
+command = ~D, B, $F, b
+time = 10
+
+[Command]
+name = "雷鳴脚ミス"
+command = ~D, B, $D, b
+time = 10
+
+[Command]
+name = "十字拳ミス"
+command = ~D, B, $U, x
+time = 10
+
+[Command]
+name = "十字拳ミス"
+command = ~D, B, $F, x
+time = 10
+
+[Command]
+name = "十字拳ミス"
+command = ~D, B, $D, x
+time = 10
+
+[Command]
+name = "逆雷鳴脚"
+command = ~D, F, b
+time = 10
+
+[Command]
+name = "逆十字拳"
+command = ~D, F, x
+time = 10
+
+
+
+
+[Command]
+name = "旋風拳"
+command = ~D, F, a
+time = 10
+
+[Command]
+name = "旋風拳"
+command = ~D, F, x
+time = 10
+
+
+[Command]
+name = "旋風拳ミス"
+command = ~D, F, $U, a
+time = 10
+
+[Command]
+name = "旋風拳ミス"
+command = ~D, F, $B, a
+time = 10
+
+[Command]
+name = "旋風拳ミス"
+command = ~D, F, $D, a
+time = 10
+
+[Command]
+name = "旋風拳ミス"
+command = ~D, F, $U, x
+time = 10
+
+[Command]
+name = "旋風拳ミス"
+command = ~D, F, $B, x
+time = 10
+
+[Command]
+name = "旋風拳ミス"
+command = ~D, F, $D, x
+time = 10
+
+[Command]
+name = "逆旋風拳"
+command = ~D, B, a
+time = 10
+
+[Command]
+name = "逆旋風拳"
+command = ~D, B, x
+time = 10
+
+
+
+
+
+[Command]
+name = "激砲1"
+command = ~a, a, a, a
+time = 20
+[Command]
+name = "激砲2"
+command = ~x, x, x, x
+time = 20
+
+
+
+;-| Double Tap |------------------------------------------------------
+[Command]
+name = "FF"
+command = ~F, F
+time = 6
+[Command]
+name = "FDF"
+command = ~F, D, F
+time = 6
+[Command]
+name = "FDF"
+command = ~F, DF, F
+time = 6
+
+[Command]
+name = "BB"
+command = ~B, B
+time = 6
+[Command]
+name = "BDB"
+command = ~B, D, B
+time = 6
+[Command]
+name = "BDB"
+command = ~B, DB, B
+time = 6
+
+[Command]
+name = "longjump"
+command = D, $U
+time = 20
+
+;-| 2/3 Button Combination |------------------------------------------
+[Command]
+name = "change"
+command = a+b+x
+time = 1
+
+
+[Command]
+name = "Armor-Mode"
+command = y+a+b
+time = 1
+
+[Command]
+name = "Counter-Mode"
+command = x+y+a
+time = 1
+
+[Command]
+name = "Power-Max"
+command = a+y
+time = 1
+
+[Command]
+name = "recovery";Required (do not remove)
+command = a+x
+time = 1
+
+;[Command]
+;name = "recovery"
+;command = z
+;time = 1
+
+
+
+
+[Command]
+name = "by"
+command = b+y
+time = 1
+
+[Command]
+name = "by"
+command = c
+time = 1
+
+;-| Dir + Button |----------------------------------------------------
+[Command]
+name = "fwd_b"
+command = /F,b
+time = 1
+
+[Command]
+name = "fwd_y"
+command = /F,y
+time = 1
+
+[Command]
+name = "back_b"
+command = /B,b
+time = 1
+
+[Command]
+name = "back_y"
+command = /B,y
+time = 1
+
+[Command]
+name = "q_back"
+command = /B, a+x
+time = 1
+
+[Command]
+name = "q_back"
+command = /B, z
+time = 1
+
+;-| Single Button |---------------------------------------------------
+[Command]
+name = "x"
+command = x
+time = 1
+
+[Command]
+name = "a"
+command = a
+time = 1
+
+[Command]
+name = "y"
+command = y
+time = 1
+
+[Command]
+name = "b"
+command = b
+time = 1
+
+[Command]
+name = "c"
+command = c
+time = 1
+
+[Command]
+name = "z"
+command = z
+time = 1
+
+[Command]
+name = "s"
+command = s
+time = 1
+
+[Command]
+name = "random"
+command = x
+time = 1
+
+[Command]
+name = "random"
+command = a
+time = 1
+
+[Command]
+name = "random"
+command = y
+time = 1
+
+[Command]
+name = "random"
+command = b
+time = 1
+
+[Command]
+name = "random"
+command = c
+time = 1
+
+[Command]
+name = "random"
+command = z
+time = 1
+
+[Command]
+name = "random"
+command = s
+time = 1
+
+;-| Hold Button |-----------------------------------------------------
+[Command]
+name = "hold_x"
+command = /x
+time = 1
+
+[Command]
+name = "hold_a"
+command = /a
+time = 1
+
+[Command]
+name = "hold_y"
+command = /y
+time = 1
+
+[Command]
+name = "hold_b"
+command = /b
+time = 1
+
+[Command]
+name = "hold_c"
+command = /c
+time = 1
+
+[Command]
+name = "hold_z"
+command = /z
+time = 1
+
+[Command]
+name = "hold_s"
+command = /s
+time = 1
+
+;-| Hold Dir |--------------------------------------------------------
+[Command]
+name = "holdfwd";Required (do not remove)
+command = /$F
+time = 1
+
+[Command]
+name = "holdback";Required (do not remove)
+command = /$B
+time = 1
+
+[Command]
+name = "holdup";Required (do not remove)
+command = /$U
+time = 1
+
+[Command]
+name = "holddown";Required (do not remove)
+command = /$D
+time = 1
+
+[Command]
+name = "holdupfwd"
+command = /UF
+time = 1
+
+[Command]
+name = "holdupback"
+command = /UB
+time = 1
+
+;=====================================================================
+; State Entry for Commands
+;=====================================================================
+
+[Statedef -1]
+
+;=====================================================================
+; CPU Function
+;=====================================================================
+;
+;=====================================================================
+; Super Arts
+;=====================================================================
+
+
+[State -1]
+type = Varset
+trigger1 = 1
+var(20) = 0
+[State -1]
+type = Varset
+trigger1 = AnimElem = 3, >= 1 && AnimElem = 3, < 7 && stateno = 205
+trigger2 = AnimElem = 2, >= 1 && AnimElem = 3, < 3 && stateno = 215
+trigger2 = movecontact
+trigger3 = AnimElem = 4, >= 1 && AnimElem = 4, < 5 && stateno = 225
+trigger3 = movecontact
+trigger4 = AnimElem = 4, >= 1 && AnimElem = 5, < 5 && stateno = 235
+trigger4 = movecontact
+trigger5 = AnimElem = 2, >= 1 && AnimElem = 3, <= 3 && stateno = 400
+trigger6 = AnimElem = 4, >= 1 && AnimElem = 4, <= 3 && stateno = 420
+trigger6 = movecontact
+trigger7 = AnimElem = 3, >= 1 && AnimElem = 5, <= 4 && stateno = 410
+trigger7 = movecontact
+trigger8 = AnimElem = 5, >= 1 && AnimElem = 5, <= 10 && stateno = 220
+trigger9 = AnimElem = 5, >= 1 && AnimElem = 7, <= 2 && stateno = 350
+trigger9 = movecontact
+trigger10 = AnimElem = 5, >= 1 && AnimElem = 7, <= 2 && stateno = 208
+trigger10 = movecontact
+ignorehitpause = 1
+var(20) = 1
+
+[State 0, 1]
+type = null;ChangeState
+triggerall = var(2) != 0
+type = Varset
+trigger1 = AnimElem = 3, >= 1 && AnimElem = 3, < 7 && stateno = 205
+trigger2 = AnimElem = 2, >= 1 && AnimElem = 3, < 3 && stateno = 215
+trigger2 = movecontact
+trigger3 = AnimElem = 4, >= 1 && AnimElem = 4, < 5 && stateno = 225
+trigger3 = movecontact
+trigger4 = AnimElem = 4, >= 1 && AnimElem = 5, < 5 && stateno = 235
+trigger4 = movecontact
+trigger5 = AnimElem = 2, >= 1 && AnimElem = 3, <= 3 && stateno = 400
+trigger6 = AnimElem = 4, >= 1 && AnimElem = 4, <= 3 && stateno = 420
+trigger6 = movecontact
+trigger7 = AnimElem = 3, >= 1 && AnimElem = 5, <= 4 && stateno = 410
+trigger7 = movecontact
+trigger8 = AnimElem = 5, >= 1 && AnimElem = 5, <= 10 && stateno = 220
+trigger9 = AnimElem = 5, >= 1 && AnimElem = 7, <= 2 && stateno = 350
+trigger9 = movecontact
+value = var(2)
+
+[State -1]
+type = Varset
+trigger1 = 1
+var(21) = 0
+[State -1]
+type = Varset
+triggerall = MoveContact = 1
+trigger1 = stateno = [1500,1520]
+ignorehitpause = 1
+var(21) = 1
+
+
+[State -1]
+type = Varset
+trigger1 = 1
+var(22) = 0
+[State -1]
+type = Varset
+triggerall = var(20) != 1 && var(22) != 2
+triggerall = var(10) != 0
+trigger1 = stateno = [200,440]
+ignorehitpause = 1
+var(22) = 1
+[State -1]
+type = Varset
+triggerall = var(10) != 0 && var(20) != 1 && var(22) != 1 
+triggerall = MoveContact = 1
+trigger1 = stateno = 435
+ignorehitpause = 1
+var(22) = 2
+[State -1]
+type = Varset
+triggerall = var(10) != 0 && var(20) != 1 && var(22) != 1 
+triggerall = MoveContact = 1
+triggerall = statetype != A
+trigger1 = stateno = 1200 || stateno = 1210 || stateno = 1220
+trigger2 = stateno = 1500 || stateno = 1510
+ignorehitpause = 1
+var(22) = 3
+
+
+
+
+
+
+
+;------  挑発  ------
+[State -1]
+type = ChangeState
+value = 195
+triggerall = statetype != A && command = "s"
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+
+
+
+
+
+
+
+
+
+
+;-------------------------------------------------------
+;旧旋風剛拳　　　　　　       ----------------------------
+;-------------------------------------------------------
+[State -1]
+type = changestate
+value = 3050
+triggerall = var(37) = 1 && command = "旧旋風剛拳"
+triggerall = (command != "旧旋風剛拳ミス")
+triggerall = statetype != A 
+triggerall = power >= ifelse(var(10) = 0,1000,0)
+trigger1 = var(20) = 1 && power >= 2000
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+trigger4 = stateno = 40
+
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && var(37) = 1 && command = "旧旋風剛拳"
+trigger1 = (command != "旋風剛拳ミス")
+trigger2 = P2Dist X < 0 && var(37) = 1 && command = "逆旧旋風剛拳"
+var(25) = 3000
+ignorehitpause = 1
+[State -1]
+type = varset
+trigger1 = P2Dist X >= 0 && var(37) = 1 && command = "旧旋風剛拳"
+trigger1 = (command != "旋風剛拳ミス")
+trigger2 = P2Dist X < 0 && var(37) = 1 && command = "逆旧旋風剛拳"
+var(28) = 15
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(25) = 3000 
+triggerall = power >= ifelse(var(10) = 0, 1000, 0)
+triggerall = var(37) = 1 && (command = "hold_b" && command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 3050
+
+
+;------  キャンセルパワーＭＡＸ発動  ------
+[State -1]
+type = ChangeState
+value = 995
+triggerall = stateno != 208
+triggerall = (command = "b" && command = "x" || command = "c")
+triggerall = statetype != A
+triggerall = movetype = A && var(10) = 0 && power >= 2000
+trigger1 =  MoveContact = 1 && stateno = [200,991]
+
+
+
+
+;------  パワーＭＡＸ発動  ------
+[State -1]
+type = ChangeState
+value = 990
+triggerall = statetype != A && (command = "b" && command = "x" || command = "c")
+triggerall = var(10) = 0 && power >= 1000
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(25) = 0 && var(26) = 0
+trigger1 = (command = "b" && command = "x") || command = "c"
+var(27) = 990
+[State -1]
+type = varset
+trigger1 = (command = "b" && command = "x") || command = "c"
+var(29) = 5
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(10) = 0 && power >= 1000
+triggerall = var(27) = 990
+triggerall = statetype != A 
+triggerall = (command = "hold_b" && command = "hold_x" || command = "c")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 990
+
+
+
+
+
+
+
+
+
+;------  前転/後転  ------
+[State -1]
+type = ChangeState
+value = ifelse(command = "holdback",710,700)
+triggerall = command = "a" && command = "b"
+triggerall = command != "holddown" && statetype != A && winko = 0
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+trigger3 = (stateno = 150 || stateno = 152) && power >= 1000
+
+[State -1]
+type = varset
+triggerall = var(25) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = (command = "a" && command = "b") && command != "holddown"
+var(27) = 700
+[State -1]
+type = varset
+trigger1 = (command = "a" && command = "b") && command != "holddown"
+var(29) = 5
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 700 && var(25) = 0 && var(26) = 0 && var(28) = 0
+triggerall = (command = "hold_a" && command = "hold_b") && command != "holddown"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = ifelse((P2Dist X < 0 && command = "holdfwd") || (P2Dist X >= 0 && command = "holdback"),710,ifelse(P2Dist X < 0 && command = "holdback",700,700))
+
+
+
+;-------------------------------------------------------
+;超衝波　　　　　　　       ----------------------------
+;-------------------------------------------------------
+[State -1]
+type = ChangeState
+value = 3500
+triggerall = Command = "超衝波"
+triggerall = (command != "超衝波ミス")
+triggerall = statetype != A
+triggerall = var(10) > 0
+trigger1 = power >= 2000
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = power >= 2000
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+trigger3 = power >= 2000
+trigger3 = var(20) = 1
+
+
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+triggerall = statetype != A
+trigger1 = P2Dist X >= 0 && command = "超衝波"
+trigger1 = (command != "超衝波ミス")
+trigger2 = P2Dist X < 0 && command = "逆超衝波"
+var(25) = 3500
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = statetype != A
+trigger1 = P2Dist X >= 0 && command = "超衝波"
+trigger1 = (command != "超衝波ミス")
+trigger2 = P2Dist X < 0 && command = "逆超衝波"
+var(28) = 15
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = statetype != A
+triggerall = var(10) > 0
+triggerall = var(25) = 3500
+triggerall = command = "z"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 3500
+[State 114, 15]
+type = ChangeState
+triggerall = statetype != A
+triggerall = var(25) = 3500
+triggerall = var(28) != 0 && command = "hold_z"
+trigger1 = movecontact = 1
+trigger1 = power >= 3000 && (stateno = 3100 || stateno = 3200)
+value = 3500
+
+
+
+
+
+;-------------------------------------------------------
+;EX激砲　　　　　    　　   ----------------------------
+;-------------------------------------------------------
+[State -1]
+type = changestate
+value = 3300
+triggerall = var(37) = 1 && (command = "EX激砲")
+triggerall = (command != "EX激砲ミス")
+triggerall = statetype != A 
+triggerall = power >= 1000 && var(10) != 0
+trigger1 = var(20) = 1 && power >= 2000
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && var(37) = 1 && (command = "EX激砲") 
+trigger1 = (command != "EX激砲ミス")
+trigger2 = P2Dist X < 0 && var(37) = 1 && (command = "逆EX激砲")
+var(25) = 3300
+ignorehitpause = 1
+[State -1]
+type = varset
+trigger1 = P2Dist X >= 0 && var(37) = 1 && (command = "EX激砲") 
+trigger1 = (command != "EX激砲ミス")
+trigger2 = P2Dist X < 0 && var(37) = 1 && (command = "逆EX激砲") 
+var(28) = 15
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(25) = 3300 
+triggerall = power >= 1000 && var(10) != 0
+triggerall = var(37) = 0 && (command = "hold_a" && command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 3300
+
+
+
+
+
+
+;-------------------------------------------------------
+;旋風剛拳　　　　　　       ----------------------------
+;-------------------------------------------------------
+[State -1]
+type = changestate
+value = ifelse(command = "旋風剛拳2", 3050, 3000)
+triggerall = var(37) = 0 && (command = "旋風剛拳1" || command = "旋風剛拳2")
+triggerall = (command != "旋風剛拳ミス")
+triggerall = statetype != A 
+triggerall = power >= ifelse(var(10) = 0,1000,0)
+trigger1 = var(20) = 1 && power >= 2000
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && var(37) = 0 && (command = "旋風剛拳1" || command = "旋風剛拳2") 
+trigger1 = (command != "旋風剛拳ミス")
+trigger2 = P2Dist X < 0 && var(37) = 0 && (command = "逆旋風剛拳1" || command = "逆旋風剛拳2")
+var(25) = 3000
+ignorehitpause = 1
+[State -1]
+type = varset
+trigger1 = P2Dist X >= 0 && var(37) = 0 && (command = "旋風剛拳1" || command = "旋風剛拳2") 
+trigger1 = (command != "旋風剛拳ミス")
+trigger2 = P2Dist X < 0 && var(37) = 0 && (command = "逆旋風剛拳1" || command = "逆旋風剛拳2")
+var(28) = 15
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(25) = 3000 
+triggerall = power >= ifelse(var(10) = 0, 1000, 0)
+triggerall = var(37) = 0 && (command = "hold_a" || command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = ifelse(command = "hold_x" ,3050, 3000)
+
+
+
+
+
+
+;-------------------------------------------------------
+;MAX大激砲　　　　　　       ----------------------------
+;-------------------------------------------------------
+[State -1]
+type = changestate
+value = 3200
+triggerall = var(37) = 0
+triggerall = (command = "MAX大激砲")
+triggerall = (command != "MAX大激砲ミス")
+triggerall = statetype != A 
+triggerall = power >= 1000 && var(10) != 0
+trigger1 = var(20) = 1 && power >= 2000
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+[State -1]
+type = varset 
+triggerall = var(37) = 0
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && (command = "MAX大激砲")
+trigger1 = (command != "MAX大激砲ミス")
+trigger2 = P2Dist X < 0 && (command = "逆MAX大激砲")
+var(25) = 3200
+ignorehitpause = 1
+[State -1]
+type = varset
+triggerall = var(37) = 0
+trigger1 = P2Dist X >= 0 && (command = "MAX大激砲")
+trigger1 = (command != "MAX大激砲ミス")
+trigger2 = P2Dist X < 0 && (command = "逆MAX大激砲")
+var(28) = 15
+ignorehitpause = 1
+[State -1]
+type = varset 
+triggerall = var(37) = 0
+triggerall = var(25) = 3200 
+triggerall = power >= 1000 && var(10) != 0
+triggerall = (command = "hold_b" && command = "hold_y")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(21) = 1
+var(2) = 3200
+[State 114, 15]
+type = ChangeState
+triggerall = var(37) = 0
+triggerall = statetype != A
+triggerall = var(25) = 3200
+triggerall = var(28) != 0 && (command = "hold_b" && command = "hold_y")
+trigger1 = power >= 2000 && var(21) = 1
+value = 3200
+
+
+
+
+
+
+
+;-------------------------------------------------------
+;大激砲　　　　　　       ----------------------------
+;-------------------------------------------------------
+[State -1]
+type = changestate
+value = 3100
+triggerall = (command = "大激砲")
+triggerall = (command != "大激砲ミス")
+triggerall = statetype != A 
+triggerall = power >= ifelse(var(10) = 0,1000,0)
+trigger1 = var(20) = 1 && power >= 2000
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+[State -1]
+type = varset 
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && (command = "大激砲")
+trigger1 = (command != "大激砲ミス")
+trigger2 = P2Dist X < 0 && (command = "逆大激砲")
+var(25) = 3100
+ignorehitpause = 1
+[State -1]
+type = varset
+trigger1 = P2Dist X >= 0 && (command = "大激砲")
+trigger1 = (command != "大激砲ミス")
+trigger2 = P2Dist X < 0 && (command = "逆大激砲")
+var(28) = 15
+ignorehitpause = 1
+[State -1]
+type = varset 
+triggerall = var(25) = 3100 
+triggerall = power >= ifelse(var(10) = 0, 1000, 0)
+triggerall = (command = "hold_b" || command = "hold_y")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(21) = 1
+var(2) = 3100
+[State 114, 15]
+type = ChangeState
+triggerall = statetype != A
+triggerall = var(25) = 3100
+triggerall = var(28) != 0 && (command = "hold_b" || command = "hold_y")
+trigger1 = power >= 2000 && var(21) = 1
+value = 3100
+
+
+
+
+
+
+; 箭疾歩
+[State -1]
+type = ChangeState
+value = 1120
+triggerall = var(37) = 0
+triggerall = command = "ハラショー箭疾歩" 
+triggerall = (command != "箭疾歩ミス")
+triggerall = statetype != A
+trigger1 = var(20) = 1
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+value = 1120
+triggerall = var(37) = 0
+triggerall = command = "ハラショー箭疾歩"
+triggerall = (command != "箭疾歩ミス")
+triggerall = statetype != A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+triggerall = var(37) = 0
+trigger1 = P2Dist X >= 0 && command = "ハラショー箭疾歩"
+trigger1 = (command != "箭疾歩ミス")
+trigger2 = P2Dist X < 0 && command = "逆ハラショー箭疾歩"
+var(26) = 1130
+[State -1]
+type = varset
+triggerall = var(37) = 0
+trigger1 = P2Dist X >= 0 && command = "ハラショー箭疾歩"
+trigger1 = (command != "箭疾歩ミス")
+trigger2 = P2Dist X < 0 && command = "逆ハラショー箭疾歩"
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = var(26) = 1120 && var(25) = 0
+triggerall = command = "hold_z"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 1120
+
+
+
+
+
+[State -1]
+type = ChangeState
+value = ifelse(command = "箭疾歩1",1100,1110)
+triggerall = command = "箭疾歩1" || command = "箭疾歩2" 
+triggerall = (command != "箭疾歩ミス")
+triggerall = statetype != A
+trigger1 = var(20) = 1
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+value = ifelse(command = "箭疾歩1",1100,1110)
+triggerall = command = "箭疾歩1" || command = "箭疾歩2"
+triggerall = (command != "箭疾歩ミス")
+triggerall = statetype != A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && (command = "箭疾歩1" || command = "箭疾歩2")
+trigger1 = (command != "箭疾歩ミス")
+trigger2 = P2Dist X < 0 && (command = "逆箭疾歩1" || command = "逆箭疾歩2")
+var(26) = 1100
+[State -1]
+type = varset 
+trigger1 = P2Dist X >= 0 && (command = "箭疾歩1" || command = "箭疾歩2")
+trigger1 = (command != "箭疾歩ミス")
+trigger2 = P2Dist X < 0 && (command = "逆箭疾歩1" || command = "逆箭疾歩2")
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(26) = 1100 && var(25) = 0
+triggerall = (command = "hold_a" || command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = ifelse(command = "hold_a",1100,1110)
+
+
+
+
+
+
+
+; 烈千脚
+[State -1]
+type = ChangeState
+value = 1220
+triggerall = var(37) = 0
+triggerall = command = "ブラボー烈千脚" 
+triggerall = (command != "烈千脚ミス")
+triggerall = statetype != A
+trigger1 = var(20) = 1
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+value = 1220
+triggerall = var(37) = 0
+triggerall = command = "ブラボー烈千脚"
+triggerall = (command != "烈千脚ミス")
+triggerall = statetype != A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && command = "ブラボー烈千脚"
+trigger1 = (command != "烈千脚ミス")
+trigger2 = P2Dist X < 0 && command = "逆ブラボー烈千脚"
+var(26) = 1220
+[State -1]
+type = varset
+triggerall = var(37) = 0
+trigger1 = P2Dist X >= 0 && command = "ブラボー烈千脚"
+trigger1 = (command != "烈千脚ミス")
+trigger2 = P2Dist X < 0 && command = "逆ブラボー烈千脚"
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = var(26) = 1220 && var(25) = 0
+triggerall = command = "hold_z"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 1220
+
+
+
+
+
+[State -1]
+type = ChangeState
+value = ifelse(var(37) = 0, ifelse(command = "烈千脚1",1200,1210), 1250)
+triggerall = command = "烈千脚1" || command = "烈千脚2" 
+triggerall = (command != "烈千脚ミス")
+triggerall = statetype != A
+trigger1 = var(20) = 1 && (var(37) = 0 || (var(37) = 1 && p2bodydist X < 70))
+trigger2 = var(37) = 0 || (var(37) = 1 && p2bodydist X < 30)
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = var(37) = 0 || (var(37) = 1 && p2bodydist X < 30)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+value = ifelse(var(37) = 0, ifelse(command = "烈千脚1",1200,1210), 1250)
+triggerall = command = "烈千脚1" || command = "烈千脚2"
+triggerall = (command != "烈千脚ミス")
+triggerall = statetype != A && var(10) != 0
+triggerall = var(37) = 0 || (var(37) = 1 && p2bodydist X < 70)
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+triggerall = var(37) = 0 || (var(37) = 1 && p2bodydist X < 30)
+trigger1 = P2Dist X >= 0 && (command = "烈千脚1" || command = "烈千脚2")
+trigger1 = (command != "烈千脚ミス")
+trigger2 = P2Dist X < 0 && (command = "逆烈千脚1" || command = "逆烈千脚2")
+var(26) = 1100
+[State -1]
+type = varset
+triggerall = var(37) = 0 || (var(37) = 1 && p2bodydist X < 30)
+trigger1 = P2Dist X >= 0 && (command = "烈千脚1" || command = "烈千脚2")
+trigger1 = (command != "烈千脚ミス")
+trigger2 = P2Dist X < 0 && (command = "逆烈千脚1" || command = "逆烈千脚2")
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(37) = 0 || (var(37) = 1 && p2bodydist X < 30)
+triggerall = var(26) = 1100 && var(25) = 0
+triggerall = (command = "hold_b" || command = "hold_y")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = ifelse(var(37) = 0, ifelse(command = "hold_a",1200,1210), 1250)
+
+
+
+
+
+
+
+; EXブラボー烈千脚
+[State -1]
+type = ChangeState
+value = 3600
+triggerall = var(37) = 1
+triggerall = command = "EXブラボー烈千脚" 
+triggerall = (command != "EXブラボー烈千脚ミス")
+triggerall = statetype != A 
+triggerall = power >= 2000 && var(10) != 0
+trigger1 = var(20) = 1 && power >= 2000
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+value = 3600
+triggerall = var(37) = 0
+triggerall = command = "EXブラボー烈千脚"
+triggerall = (command != "EXブラボー烈千脚ミス")
+triggerall = statetype != A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && command = "EXブラボー烈千脚"
+trigger1 = (command != "EXブラボー烈千脚ミス")
+trigger2 = P2Dist X < 0 && command = "逆EXブラボー烈千脚"
+var(26) = 3600
+[State -1]
+type = varset
+triggerall = var(37) = 0
+trigger1 = P2Dist X >= 0 && command = "EXブラボー烈千脚"
+trigger1 = (command != "EXブラボー烈千脚ミス")
+trigger2 = P2Dist X < 0 && command = "逆EXブラボー烈千脚"
+var(28) = 10
+[State -1]
+type = varset
+triggerall = statetype != A
+triggerall = var(10) > 0
+triggerall = var(25) = 3600
+triggerall = (command = "hold_b" && command = "hold_y")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 3600
+[State 114, 15]
+type = ChangeState
+triggerall = statetype != A
+triggerall = var(25) = 3600
+triggerall = var(28) != 0 && (command = "hold_b" && command = "hold_y")
+trigger1 = movecontact = 1
+trigger1 = power >= 3000 && (stateno = 3100 || stateno = 3200)
+value = 3600
+
+
+
+
+
+
+
+
+; EX激放
+[State -1]
+type = ChangeState
+value = 1550
+triggerall = var(37) = 1
+triggerall = command = "EX激放" 
+triggerall = (command != "烈千脚ミス")
+triggerall = statetype != A
+trigger1 = var(20) = 1
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+value = 1220
+triggerall = var(37) = 1
+triggerall = command = "EX激放"
+triggerall = (command != "EX激放ミス")
+triggerall = statetype != A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(37) = 1
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && command = "EX激放"
+trigger1 = (command != "EX激放ミス")
+trigger2 = P2Dist X < 0 && command = "逆EX激放"
+var(26) = 1650
+[State -1]
+type = varset
+triggerall = var(37) = 1
+trigger1 = P2Dist X >= 0 && command = "EX激放"
+trigger1 = (command != "EX激放ミス")
+trigger2 = P2Dist X < 0 && command = "逆EX激放"
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(37) = 1
+triggerall = var(26) = 1650 && var(25) = 0
+triggerall = command = "hold_x"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 1650
+
+
+
+
+
+;衝波--------------------------------------------
+[State -1]
+type = ChangeState
+value = ifelse(command = "衝波",1000,1050)
+triggerall = (command = "衝波" && var(37) = 0) || command = "大衝波"
+triggerall = (command != "衝波ミス") && (command != "大衝波ミス") 
+triggerall = statetype != A
+trigger1 = var(20) = 1
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+value = ifelse(command = "衝波",1000,1050)
+triggerall = (command = "衝波" && var(37) = 0) || command = "大衝波"
+triggerall = (command != "衝波ミス") && (command != "大衝波ミス") 
+triggerall = statetype != A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+trigger1 = P2Dist X >= 0 && ((command = "衝波" && var(37) = 0) || command = "大衝波")
+trigger1 = (command != "衝波ミス") && (command != "大衝波ミス") 
+trigger2 = P2Dist X < 0 && (command = "逆衝波" || command = "逆大衝波")
+var(26) = 1000
+[State -1]
+type = varset
+trigger1 = P2Dist X >= 0 && ((command = "衝波" && var(37) = 0) || command = "大衝波")
+trigger1 = (command != "衝波ミス") && (command != "大衝波ミス") 
+trigger2 = P2Dist X < 0 && (command = "逆衝波" || command = "逆大衝波")
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(26) = 1000 && var(25) = 0
+triggerall = (command = "hold_a" || command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = ifelse(command = "hold_x",1050,1000)
+
+
+
+
+
+;十字拳＆雷鳴脚--------------------------------------------
+[State -1]
+type = ChangeState 
+triggerall = var(37) = 0
+value = ifelse(command = "十字拳",1300,1350)
+triggerall = command = "十字拳" || command = "雷鳴脚" 
+triggerall = (command != "十字拳ミス") && (command != "雷鳴脚ミス") 
+triggerall = statetype = A
+trigger1 = var(20) = 1
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+triggerall = var(37) = 0
+triggerall = statetype = A
+value = ifelse(command = "十字拳",1300,1350)
+triggerall = command = "十字拳" || command = "雷鳴脚" 
+triggerall = (command != "十字拳ミス") && (command != "雷鳴脚ミス") 
+triggerall = statetype = A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = var(25) = 0
+triggerall = statetype = A
+trigger1 = P2Dist X >= 0 && (command = "十字拳" || command = "雷鳴脚" )
+trigger1 = (command != "十字拳ミス") && (command != "雷鳴脚ミス") 
+trigger2 = P2Dist X < 0 && (command = "逆十字拳" || command = "逆雷鳴脚")
+var(26) = 1300
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = statetype = A
+trigger1 = P2Dist X >= 0 && (command = "十字拳" || command = "雷鳴脚" )
+trigger1 = (command != "十字拳ミス") && (command != "雷鳴脚ミス") 
+trigger2 = P2Dist X < 0 && (command = "逆十字拳" || command = "逆雷鳴脚")
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = statetype = A
+triggerall = var(26) = 1300 && var(25) = 0
+triggerall = (command = "hold_b" || command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = ifelse(command = "hold_a",1300,1350)
+
+
+
+
+
+;旋風拳--------------------------------------------
+[State -1]
+type = ChangeState 
+value = 1600
+triggerall = var(37) = 0
+triggerall = command = "旋風拳"
+triggerall = (command != "旋風拳ミス")
+triggerall = statetype = A
+trigger1 = var(20) = 1
+trigger2 = ctrl || (stateno = 100 && time >= 3)
+trigger3 = ctrl || (stateno = 101 && time >= 1)
+
+
+;------どこキャン------
+[State -1]
+type = ChangeState
+triggerall = statetype = A
+value = 1600
+triggerall = var(37) = 0
+triggerall = command = "旋風拳" 
+triggerall = (command != "旋風拳ミス")
+triggerall = statetype = A && var(10) != 0
+trigger1 = var(22) = 1
+trigger2 = var(22) = 2 && MoveContact = 1
+trigger3 = var(22) = 3 && MoveContact = 1
+
+[State -1]
+type = varset
+triggerall = var(25) = 0
+triggerall = var(37) = 0
+triggerall = statetype = A
+trigger1 = P2Dist X >= 0 && (command = "旋風拳" )
+trigger1 = (command != "旋風拳ミス") 
+trigger2 = P2Dist X < 0 && (command = "逆旋風拳")
+var(26) = 1600
+[State -1]
+type = varset
+triggerall = statetype = A
+triggerall = var(37) = 0
+trigger1 = P2Dist X >= 0 && (command = "旋風拳" )
+trigger1 = (command != "旋風拳ミス") 
+trigger2 = P2Dist X < 0 && (command = "逆旋風拳")
+var(28) = 10
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = statetype = A
+triggerall = var(26) = 1600 && var(25) = 0
+triggerall = (command = "hold_a" || command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = 1600
+
+
+
+
+
+;激砲
+[State -1]
+type = ChangeState
+triggerall = var(37) = 0
+triggerall = !numhelper(1501)
+value = ifelse(command = "激砲1",1500,1510)
+triggerall = command = "激砲1" || command = "激砲2"
+triggerall = statetype != A
+;trigger1 = MoveContact && stateno = [200,599]
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+trigger3 = var(20) = 1
+
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = !numhelper(1501)
+triggerall = var(25) = 0
+trigger1 = command = "激砲1" || command = "激砲2"
+var(26) = 1500
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = !numhelper(1501)
+trigger1 = command = "激砲1" || command = "激砲2"
+var(28) = 10
+[State -1]
+type = varset
+triggerall = var(37) = 0
+triggerall = !numhelper(1501)
+triggerall = var(26) = 1500 && var(21) = 0
+triggerall = (command = "hold_a" || command = "hold_x")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+trigger5 = var(20) = 1
+var(2) = ifelse(command = "hold_a",1500,1510)
+
+
+
+
+
+
+
+
+;ガードキャンセルぶっ飛ばし攻撃
+[State -1]
+type = ChangeState
+value = 260
+triggerall = (command = "x" && command = "y") || command = "z"
+triggerall = power >= 1000
+trigger1 = stateno = 150 
+trigger2 = stateno = 152 
+
+
+
+
+;------  ふっとばし攻撃  ------
+[State -1]
+type = ChangeState
+value = 250
+triggerall = (command = "x" && command = "y") || command = "z"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(25) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = (command = "x" && command = "y") || command = "z"
+var(27) = 250
+[State -1]
+type = varset
+trigger1 = (command = "x" && command = "y") || command = "z"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 250 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_x" && command = "hold_y") || command = "z"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 250
+
+
+
+
+;→Ｐ
+[State -1]
+type = ChangeState
+value = ifelse(var(20) = 1, 350, 300)
+triggerall = stateno != 208
+triggerall = stateno != [300, 350]
+triggerall = command = "a" && command = "holdfwd"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+trigger3 = var(20) = 1
+
+[State -1]
+type = varset
+triggerall = stateno != 208
+triggerall = stateno != [300, 350]
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "a" && command = "holdfwd"
+var(27) = 300
+[State -1]
+type = varset
+triggerall = stateno != 208
+triggerall = stateno != [300, 350]
+trigger1 = command = "a" && command = "holdfwd"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = stateno != 208
+triggerall = stateno != [300, 350]
+triggerall = command != "holdup"
+triggerall = var(27) = 300 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_a" && command = "holdfwd")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 300
+
+
+
+
+
+
+
+
+
+;------  パンチ投げ  ------
+[State -1]
+type = ChangeState
+value = 900
+triggerall = statetype != A && p2bodydist X < 15 && ctrl
+triggerall = p2stateno != [140,153]
+triggerall = command = "x"
+triggerall = (command = "holdfwd" || command = "holdback") && command != "holddown"
+trigger1 = stateno != 100 && p2statetype != A && p2movetype != H
+trigger1 = p2stateno != 5120
+
+;------  キック投げ  ------
+[State -1]
+type = ChangeState
+value = 905
+triggerall = statetype != A && p2bodydist X < 15 && ctrl
+triggerall = p2stateno != [140,153]
+triggerall = command = "y"
+triggerall = (command = "holdfwd" || command = "holdback") && command != "holddown"
+trigger1 = stateno != 100 && p2statetype != A && p2movetype != H
+trigger1 = p2stateno != 5120
+
+
+
+;---------------------------------------------------------------------
+; しゃがみ弱パンチ
+[State -1]
+type = ChangeState
+value = 400
+triggerall = command = "a" && command = "holddown"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger1 = ctrl || (stateno = 101 && time >= 1)
+
+
+[State -1]
+type = varset
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "a" && command != "b" && command = "holddown"
+var(27) = 400
+[State -1]
+type = varset
+trigger1 = command = "a" && command != "b" && command = "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 400 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_a" && command = "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 400
+
+;---------------------------------------------------------------------
+; しゃがみ強パンチ
+[State -1]
+type = ChangeState
+value = 420
+triggerall =  command = "holddown" && command = "x" && statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = stateno != 420
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "x" && command != "y" && command = "holddown"
+var(27) = 420
+[State -1]
+type = varset
+triggerall = stateno != 420
+trigger1 = command = "x" && command != "y" && command = "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+
+triggerall = stateno != 420
+triggerall = var(27) = 420 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_x" && command = "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 420
+
+;---------------------------------------------------------------------
+; しゃがみ弱キック
+[State -1]
+type = ChangeState
+value = 410
+triggerall = command = "b" && command = "holddown"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "b" && command != "a" && command = "holddown"
+var(27) = 410
+[State -1]
+type = varset
+trigger1 = command = "b" && command != "a" && command = "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 410 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_b" && command = "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 410
+
+;---------------------------------------------------------------------
+; しゃがみキック
+[State -1]
+type = ChangeState
+value = 430
+triggerall =  command = "holddown" && command = "y" && statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "y" && command != "x" && command = "holddown"
+var(27) = 430
+[State -1]
+type = varset
+trigger1 = command = "y" && command != "x" && command = "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 430 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_y" && command = "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 430
+
+;---------------------------------------------------------------------
+; 弱パンチ
+[State -1]
+type = ChangeState
+value = 200
+triggerall = command = "a" && command != "holddown"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "a" && command != "b" && command != "holddown"
+var(27) = 200
+[State -1]
+type = varset
+trigger1 = command = "a" && command != "b" && command != "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 200 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_a" && command != "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 200
+
+;---------------------------------------------------------------------
+; 弱キック
+[State -1]
+type = ChangeState
+value = 210
+triggerall = command = "b" && command != "holddown"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "b" && command != "a" && command != "holddown"
+var(27) = 210
+[State -1]
+type = varset
+trigger1 = command = "b" && command != "a" && command != "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 210 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_b" && command != "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 210
+
+;---------------------------------------------------------------------
+; 強パンチ
+[State -1]
+type = ChangeState
+value = 220
+triggerall = command = "x" && command != "holddown"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "x" && command != "y" && command != "holddown"
+var(27) = 220
+[State -1]
+type = varset
+trigger1 = command = "x" && command != "y" && command != "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 220 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_x" && command != "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 220
+
+;---------------------------------------------------------------------
+; 強キック
+[State -1]
+type = ChangeState
+value = 230
+triggerall = command = "y" && command != "holddown"
+triggerall = statetype != A
+trigger1 = ctrl || (stateno = 100 && time >= 3)
+trigger2 = ctrl || (stateno = 101 && time >= 1)
+
+[State -1]
+type = varset
+triggerall = var(28) = 0 && var(26) = 0 && var(27) = 0
+trigger1 = command = "y" && command != "x" && command != "holddown"
+var(27) = 230
+[State -1]
+type = varset
+trigger1 = command = "y" && command != "x" && command != "holddown"
+var(29) = 2
+[State -1]
+type = varset
+triggerall = command != "holdup"
+triggerall = var(27) = 230 && var(25) = 0 && var(26) = 0
+triggerall = (command = "hold_y" && command != "holddown")
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 230
+
+
+;---------------------------------------------------------------------
+; 三角跳び
+[State -1]
+type = ChangeState
+value = 53
+triggerall = (StateNo = 50 || StateNo = 45 || StateNo = 46) && StateNo != 53
+triggerall = pos y < -12 && PrevStateNo != 53
+trigger1 = command = "holdupfwd" && backedgebodydist < 3
+trigger2 = command = "holdupback" && frontedgebodydist < 3
+
+
+;------  ジャンプふっとばし攻撃  ------
+[State -1]
+type = ChangeState
+value = 650
+trigger1 = (command = "hold_x" && command = "hold_y") || command = "z"
+trigger1 = statetype = A && ctrl = 1 
+
+;---------------------------------------------------------------------
+; ジャンプ弱パンチ
+[State -1]
+type = ChangeState
+;value = ifelse(anim != 44 && Vel X = 0,605,600)
+value = 600
+trigger1 = command = "a" && statetype = A && ctrl
+trigger2 = (stateno = 45 || stateno = 50) && command = "hold_a" && time = [0,1]
+
+;---------------------------------------------------------------------
+; ジャンプ強パンチ
+[State -1]
+type = ChangeState
+;value = ifelse(anim != 44 && Vel X = 0,610,615)
+value = 620
+trigger1 = command = "x" && statetype = A && ctrl
+trigger2 = (stateno = 45 || stateno = 50) && command = "hold_x" && time = [0,1]
+
+;---------------------------------------------------------------------
+; ジャンプ弱キック
+[State -1]
+type = ChangeState
+;value = ifelse(anim != 44 && Vel X = 0,605,600)
+value = 610
+trigger1 = command = "b" && statetype = A && ctrl
+trigger2 = (stateno = 45 || stateno = 50) && command = "hold_b" && time = [0,1]
+
+;---------------------------------------------------------------------
+; ジャンプ強キック
+[State -1]
+type = ChangeState
+value = 630
+trigger1 = command = "y" && statetype = A && ctrl
+trigger2 = (stateno = 45 || stateno = 50) && command = "hold_y" && time = [0,1]
+
+;------  ランニング  ------
+[State -1]
+type = ChangeState
+value = 100
+trigger1 = command != "FDF" && command = "FF"
+trigger1 = command != "holddown" && statetype = S && ctrl
+
+[State -1]
+type = varset
+trigger1 = command != "FDF" && command = "FF" && command != "holddown" 
+var(40) = 2
+[State -1]
+type = varset
+trigger1 = command != "FDF" && command = "FF" && command != "holddown" 
+var(29) = 5
+[State -1]
+type = varset
+triggerall = var(40) = 2
+triggerall = command = "holdfwd"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = ifelse(P2Dist X >= 0,100,105)
+
+;------  バックステップ  ------
+[State -1]
+type = ChangeState
+value = 105
+trigger1 = command != "BDB" && command = "BB"
+trigger1 = command != "holddown" && statetype = S && ctrl
+
+[State -1]
+type = varset
+trigger1 = command != "BDB" && command = "BB" && command != "holddown"
+var(40) = 3
+[State -1]
+type = varset
+trigger1 = command != "BDB" && command = "BB" && command != "holddown"
+var(29) = 5
+[State -1]
+type = varset
+triggerall = var(40) = 3
+triggerall = command = "holdback"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = ifelse(P2Dist X >= 0,105,100)
+
+;------  ロングジャンプ  ------
+[State -1]
+type = varset
+triggerall = stateno = [100,5000]
+triggerall = command = "longjump"
+trigger1 = ctrl = 0
+trigger2 = stateno = 5120
+trigger3 = stateno = 50 || stateno = 45
+trigger4 = stateno = [600,640]
+var(40) = 1
+[State -1]
+type = varset
+trigger1 = stateno = 5120
+var(40) = 1
+
+[State -1]
+type = varset
+triggerall = var(8) != 0 && command = "longjump"
+trigger1 = ctrl = 0
+trigger2 = stateno = 5120
+trigger3 = stateno = 50 || stateno = 45
+trigger4 = stateno = [600,640]
+var(40) = 1
+[State -1]
+type = varset
+triggerall = command = "longjump"
+trigger1 = ctrl = 0
+trigger2 = stateno = 5120 || stateno = 50 || stateno = 45
+trigger3 = stateno = [600,640]
+var(29) = 5
+
+[State -1]
+type = varset
+triggerall = var(40) = 1 && P2Dist X >= 0
+triggerall = command = "holdup"
+trigger1 = movetype != H && animtime = 0
+trigger2 = stateno = 0 || stateno = 2
+trigger3 = stateno = 20 || stateno = 52
+trigger4 = stateno = 10 || stateno = 11 || stateno = 12
+var(2) = 40
+
+
+

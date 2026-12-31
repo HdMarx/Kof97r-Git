@@ -1,0 +1,393 @@
+;------------------------------------------------------------------------------
+;------------The King Of Fighters'97--OrochiGoenitzStage(吹き荒ぶ風のゲーニッツ）
+;RYO2005 Arrange---------------------------------------------------------------
+;製作：RYO 2005-----11月20日製作終了-------------------------------------------
+
+[Info]        
+name           = "KOF97 Empty Altar" ; 
+;edit           = "Kirishima16"
+
+;------------------------------------------------------------------------------
+[Camera]
+startx = 0         
+starty = 0                 
+boundleft = -1420
+boundright = 1420
+boundhigh = -380
+boundlow = 0
+verticalfollow = 0.25
+tension = 600          
+zoomout = .83
+zoomin = .83        
+startzoom = 1,1
+overdrawhigh = 140
+overdrawlow = 140
+cuthigh = 0
+cutlow = 0
+
+;------------------------------------------------------------------------------
+[PlayerInfo]
+;--- プレイヤー１ ---           
+p1startx       = -480        
+p1starty       = 0           
+p1startz       = 0           
+p1facing       = 1  
+         
+;--- プレイヤー２ ---             
+p2startx       = 480         
+p2starty       = 0           
+p2startz       = 0           
+p2facing       = -1  
+
+;--- プレイヤー3 / 4 ---
+p3startx       = -485
+p3starty       = 0
+p3facing       = 1
+
+p4startx       = 485
+p4starty       = 0
+p4facing       = -1
+        
+;--- Common ---              
+leftbound      = -10000       
+rightbound     = 10000        
+topbound       = 0           
+botbound       = 0           
+
+;------------------------------------------------------------------------------
+[Scaling]
+topz           = 0           
+botz           = 50         
+topscale       = 1           
+botscale       = 1        
+
+;------------------------------------------------------------------------------
+[Bound]
+screenleft     = 85          
+screenright    = 85          
+
+;------------------------------------------------------------------------------
+[StageInfo]
+zoffset        = 980         
+autoturn       = 1           
+resetBG        = 0           
+portraitscale  = 1
+localcoord     = 1920, 1080
+xscale         = 7
+yscale         = 7
+
+;------------------------------------------------------------------------------
+[Shadow]
+;color = 16,16,16
+yscale         = .2         
+          
+;------------------------------------------------------------------------------
+;--- 背景音楽指定         
+[Music]
+bgmusic = sound/EMPTY.mp3
+volume = 255
+
+;------------------------------------------------------------------------------
+;---sffファイル指定
+[BGdef]
+spr            = KOF97-EmptyAltar.sff
+debugbg        = 0              
+
+;------------------------------------------------------------------------------
+[BG 0];背景・黒
+type = normal
+spriteno = 0,0
+layerno = 0
+start = 0,240
+delta = 0,.2
+trans = none
+mask = 1
+tile = 1,1
+
+;------------------------------------------------------------------------------
+[BG 5];背景・空
+type = normal
+spriteno = 5,0
+layerno = 0
+start = 0,200
+delta = 0,.2
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 10];背景・山・奥
+type = normal
+spriteno = 10,0
+layerno = 0
+start = 0,120
+delta = .25,.2
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 15];背景・山・手前
+type = normal
+spriteno = 15,0
+layerno = 0
+start = 0,150
+delta = .6,.5
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 20];背景・バトルフィールド
+type = normal
+spriteno = 20,0
+layerno = 0
+start = 0,170
+delta = 1,.8
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 25];背景・柱・中央2本
+type = normal
+spriteno = 25,0
+layerno = 0
+start = 0,170
+delta = 1,.8
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 30];背景・柱・左・大
+type = normal
+spriteno = 30,0
+layerno = 0
+start = 0,170
+delta = 1,.8
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 35];背景・柱・左・中
+type = normal
+spriteno = 35,0
+layerno = 0
+start = 0,170
+delta = 1,.8
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 40];背景・柱・右・中
+type = normal
+spriteno = 40,0
+layerno = 0
+start = 0,170
+delta = 1,.8
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 45];背景・柱・右・大
+type = normal
+spriteno = 45,0
+layerno = 0
+start = 0,170
+delta = 1,.8
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 50];背景・蓋
+type = normal
+spriteno = 50,0
+layerno = 0
+start = 0,170
+delta = 1,.8
+trans = none
+mask = 1
+tile = 0
+
+;------------------------------------------------------------------------------
+[BG 65];背景・落ち葉・小
+type = anim
+actionno = 65 
+layerno = 1
+start = -450,20
+delta = 1,.8
+trans = none
+mask =1
+id = 65
+
+[BGCtrlDef 65]
+CtrlID = 65
+loopTime = 300
+
+[BGCtrl 65]
+type = posset
+time = 0
+x = 0
+y = 0
+
+[BGCtrl 65]
+type = velset
+time = 0
+x = 5.5
+y = 0.6
+
+;------------------------------------------------------------------------------
+[BG 66];背景・落ち葉・小
+type = anim
+actionno = 65 
+layerno = 1
+start = -600,200
+delta = 1,.8
+trans = none
+mask =1
+id = 66
+
+[BGCtrlDef 66]
+CtrlID = 66
+loopTime = 350
+
+[BGCtrl 66]
+type = posset
+time = 0
+x = 0
+y = 0
+
+[BGCtrl 66]
+type = velset
+time = 0
+x = 5.5
+y = -0.9
+
+;------------------------------------------------------------------------------
+[BG 67];背景・落ち葉・小
+type = anim
+actionno = 65 
+layerno = 1
+start = -500,60
+delta = 1,.8
+trans = none
+mask =1
+id = 67
+
+[BGCtrlDef 67]
+CtrlID = 67
+loopTime = 200
+
+[BGCtrl 67]
+type = posset
+time = 0
+x = 0
+y = 0
+
+[BGCtrl 67]
+type = velset
+time = 0
+x = 5.5
+y = 0.6
+
+[Begin action 65];落ち葉・小・アニメーション
+65,0.,0,0,8
+65,1.,0,0,8
+65,2.,0,0,8
+65,3.,0,0,8
+
+;------------------------------------------------------------------------------
+[BG 70];背景・落ち葉・大
+type = anim
+actionno = 70 
+layerno = 1
+start = -600,0
+delta = 1,.8
+trans = none
+mask =1
+id = 70
+
+[BGCtrlDef 70]
+CtrlID = 70
+loopTime = 400
+
+[BGCtrl 70]
+type = posset
+time = 0
+x = 0
+y = 0
+
+[BGCtrl 70]
+type = velset
+time = 0
+x = 4.5
+y = 0.8
+
+;------------------------------------------------------------------------------
+[BG 70];背景・落ち葉・大
+type = anim
+actionno = 70 
+layerno = 1
+start = -700,200
+delta = 1,.8
+trans = none
+mask =1
+id = 71
+
+[BGCtrlDef 71]
+CtrlID = 71
+loopTime = 350
+
+[BGCtrl 71]
+type = posset
+time = 0
+x = 0
+y = 0
+
+[BGCtrl 71]
+type = velset
+time = 0
+x = 4.5
+y = -0.6
+
+;------------------------------------------------------------------------------
+[BG 70];背景・落ち葉・大
+type = anim
+actionno = 70 
+layerno = 1
+start = -500,200
+delta = 1,.8
+trans = none
+mask =1
+id = 72
+
+[BGCtrlDef 72]
+CtrlID = 72
+loopTime = 350
+
+[BGCtrl 72]
+type = posset
+time = 0
+x = 0
+y = 0
+
+[BGCtrl 72]
+type = velset
+time = 0
+x = 4.5
+y = -0.9
+
+[Begin action 70];落ち葉・大・アニメーション
+70,0.,0,0,8
+70,1.,0,0,8
+70,2.,0,0,8
+70,3.,0,0,8
+70,4.,0,0,8
+70,5.,0,0,8
+70,6.,0,0,8
+70,7.,0,0,8

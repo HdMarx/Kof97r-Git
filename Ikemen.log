@@ -1,0 +1,10 @@
+Version: nightly
+Build Time: 2025.11.15
+
+Error log:
+external/script/main.lua:1459: <game end>
+stack traceback:
+	[G]: in function 'refresh'
+	external/script/main.lua:1459: in function 'f_commandLine'
+	external/script/main.lua:1575: in main chunk
+	[G]: ?

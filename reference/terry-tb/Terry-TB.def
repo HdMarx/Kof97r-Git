@@ -1,0 +1,32 @@
+; Definition file for Terry Bogard
+; Character No: 2
+
+; Player information
+[Info]
+name = "Terry Bogard"
+displayname = "Terry Bogard"
+versiondate = 04,01,2001
+mugenversion = 07,13,2001
+author = "True Bass"
+
+[Files]
+cmd      = Terry-TB.cmd
+cns      = Terry-TB.cns
+st       = Terry-TB.cns
+stcommon = common1.cns
+sprite   = Terry-TB.sff
+anim     = Terry-TB.air
+sound    = Terry-TB.snd
+;Palletes may not be permanent
+pal1	 = Default.act		; Default (KOF 96')
+pal2	 = Blue.act		; Blue Jacket / Blue Jeans
+pal3	 = Green.act		; Green Jacket / Blue Jeans
+pal4	 = Black.act		; Black Leather Combo
+pal5	 = Grey.act		; Grey Jacket / Blue Jeans
+pal6	 = Kof98.act		; Default (KOF 98')
+Pal7	 = Orochi.act		; Orochi-Style Colors
+Pal8	 = Purple.act		; Purple Jacket / Black Jeans
+Pal9	 = Brown.act		; Brown Jacket / Black Jeans
+Pal10	 = ArmyStyle.act	; Military Terry
+Pal11	 = Clark99.act		; Clark's colors from '99
+Pal12	 = DarkBlue.act		; A darker tone of Blue

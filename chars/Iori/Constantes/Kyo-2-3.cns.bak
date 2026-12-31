@@ -1,0 +1,2441 @@
+
+;===============================================================================
+[Statedef -2]
+
+
+[State PROVOCATION POWER, PowerAdd]
+type = PowerAdd
+trigger1 = P2STATENO = 195
+trigger1 = 1
+value = -3
+
+
+
+[State -2, Player 1 Setting]
+type = VarSet
+trigger1 = Facing = 1 && roundstate = 0
+trigger1 = P2bodydist X >= 0
+var(36) = 1
+
+[State -2, Player 2 Setting]
+type = VarSet
+trigger1 = Facing = -1 && roundstate = 0
+trigger1 = P2bodydist X < 0
+var(36) = 2
+
+;for win screen,
+[State 0, RemoveExplod]
+type = RemoveExplod
+trigger1 = time = 149
+id = 16000
+;ignorehitpause =
+;persistent =
+
+[State Control of VelDead] ;Friction
+type = Velmul
+trigger1 = 1
+trigger1 = loseko=1
+x = 0.96
+y = 0.96
+
+;;==============ICE SMOKE event
+
+[State 0, smoke stand]
+type = Explod
+triggerall = stateno = 0
+triggerall = time <= 1
+trigger1 =  StageVar(info.name) = "Ice Bridge"
+anim = 15000
+ID = 15000
+pos = 5,-89
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+supermove = 1
+sprpriority = 20
+ownpal = 1
+bindtime = -999999
+removeongethit = 1
+removetime = -1
+persistent = 0
+ignorehitpause = 1
+
+[State 0, smoke crouch]
+type = Explod
+triggerall = stateno = 11
+triggerall = time <= 1
+trigger1 =  StageVar(info.name) = "Ice Bridge"
+anim = 15000
+ID = 15011
+pos = 8,-60
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+supermove = 1
+sprpriority = 20
+ownpal = 1
+bindtime = -999999
+removeongethit = 1
+removetime = -1
+persistent = 0
+ignorehitpause = 1
+
+
+[State 0, rain conctact]
+type = Explod
+triggerall = time <=1
+triggerall = stateno = 0
+trigger1 =  StageVar(info.name) = "CvS2_OsakaTower"
+trigger2 =  StageVar(info.name) = "CRASH SITE"
+anim = 15001
+ID = 15001
+pos = -22,-100
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+supermove = 1
+sprpriority = -1
+ownpal = 1
+bindtime = -999999
+removeongethit = 1
+removetime = -1
+persistent = 1
+ignorehitpause = 1
+facep1 = 1
+
+[State 0, rain conctact crouch]
+type = Explod
+triggerall = time <=1
+triggerall = stateno = 11
+trigger1 =  StageVar(info.name) = "CvS2_OsakaTower"
+trigger2 =  StageVar(info.name) = "CRASH SITE"
+anim = 15001
+ID = 15011
+pos = -18,-70
+postype = p1
+supermovetime = 9999
+pausemovetime = 9999
+supermove = 1
+sprpriority = -1
+ownpal = 1
+bindtime = -999999
+removeongethit = 1
+removetime = -1
+persistent = 1
+ignorehitpause = 1
+facep1 = 1
+
+[State 0, Removestand]
+type = RemoveExplod
+trigger1 = stateno != 0
+id = 15000
+
+
+[State 0, Removestand]
+type = RemoveExplod
+trigger1 = stateno!= 0
+id = 15001
+
+[State 0, Removestand]
+type = RemoveExplod
+trigger1 = stateno!= 11
+id = 15011
+
+;===========================================
+;intro events
+
+[State -2, Planet]
+type = Explod
+trigger1 = roundstate = 0
+;trigger1 = stateno = [191,199] ;&& numexplod(400)
+;trigger2 = p2stateno = [191,199];&& numexplod(400)
+ignorehitpause = 1
+persistent = 0
+anim = 10000
+id   = 10000
+pos = 138,189
+postype = left
+supermove = 1
+bindtime = -1
+sprpriority = 1
+pausemovetime = -1
+supermovetime = -1
+removetime = -1
+facing = 1
+ontop = 0
+ownpal = 1
+
+[State -2, VsLogo Intro]
+type = Explod
+trigger1 = roundstate = 0
+;trigger1 = stateno = [191,199] ;&& numexplod(400)
+;trigger2 = p2stateno = [191,199];&& numexplod(400)
+ignorehitpause = 1
+persistent = 0
+anim = 10002
+id   = 10002
+pos = 135,170
+postype = left
+supermove = 1
+bindtime = -1
+sprpriority = 2
+pausemovetime = -1
+supermovetime = -1
+removetime = -1
+facing = 0
+ontop = 0
+ownpal = 1
+
+[State -2, RemovePlanet]
+type = RemoveExplod
+;trigger1 = time = 1
+trigger1 = roundstate = 1
+;trigger1 = stateno != [191,199] ;&& numexplod(400)
+;trigger2 = p2stateno != [191,199];&& numexplod(400)
+id = 10000
+
+[State -2, RemoveName]
+type = RemoveExplod
+trigger1 = roundstate = 1
+;trigger1 = stateno != [191,199] ;&& numexplod(400)
+;trigger2 = p2stateno != [191,199];&& numexplod(400)
+id = 10001
+
+[State -2, RemoveVslogo]
+type = RemoveExplod
+;trigger1 = time = 1
+trigger1 = roundstate = 1
+;trigger1 = stateno != [191,199] ;&& numexplod(400)
+;trigger2 = p2stateno != [191,199];&& numexplod(400)
+id = 10002
+
+
+
+
+
+[State -2, Namep1]
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 1
+trigger1 = roundstate = 0
+;trigger1 = stateno = [191,199] ;&& numexplod(400)
+;trigger2 = p2stateno = [191,199];&& numexplod(400)
+ignorehitpause = 1
+persistent = 0
+anim = 10001
+id   = 10001
+pos = -36,-40
+postype = p1
+supermove = 1
+bindtime = -1
+sprpriority = 4
+pausemovetime = -1
+supermovetime = -1
+removetime = -1
+facing = 1
+ontop = 0
+ownpal = 1
+
+[State -2, Namep2]
+type = Explod
+triggerall = teammode != simul
+triggerall = teamside = 2
+trigger1 = roundstate = 0
+;trigger1 = stateno = [191,199] ;&& numexplod(400)
+;trigger2 = p2stateno = [191,199];&& numexplod(400)
+ignorehitpause = 1
+persistent = 0
+anim = 10003
+id   = 10001
+pos = 122,-40
+postype = p2
+supermove = 1
+bindtime = -1
+sprpriority = 4
+pausemovetime = -1
+supermovetime = -1
+removetime = -1
+facing = 0
+ontop = 0
+ownpal = 1
+
+
+[State -2, PFX PWERBUPLOW]
+type = PalFX
+trigger1= time = [0,16]
+trigger1 = stateno = [4000,4999]   ;super blow
+triggerall = stateno != [5000,5060]
+triggerall =stateno!=[10000,11999]
+triggerall = (GameTime%2)=0
+;trigger1 = Var(3) > 0
+time = 30
+add = 110,30,30
+mul = 256,256,256
+sinadd = 100,20,20,3
+invertall = 0
+color = 256
+
+
+
+;-----------------------
+;life bar events
+;-----------------------
+;===============================
+[State -2, FACEp1 Normal]
+type = Explod
+triggerall = p2stateno != [190,199]
+triggerall = stateno != [190,199]
+triggerall = !winko && !loseko
+trigger2 = stateno = [180,189]
+Trigger1 = Teammode = Single || Teammode = Turns
+trigger1 = life > 250 && teamside = 1 ;&& numexplod(308) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = 23001
+id   = 23001
+pos = 1,3
+postype = left
+supermove = 1
+bindtime = -1
+sprpriority = 10
+pausemovetime = 9999999999
+supermovetime = 9999999999
+facing = 1
+ontop = 0
+ownpal = 1
+
+
+
+[State -2, FACE p1Crush]
+type = Explod
+triggerall = p2stateno != [190,199]
+triggerall = stateno != [190,199]
+triggerall = !winko && !loseko
+Triggerall = Teammode = Single || Teammode = Turns
+trigger1 = life <= 250 && teamside = 1 ;&& numexplod(308) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = 23000
+id   = 23000
+pos = 1,3
+postype = left
+supermove = 1
+bindtime = -1
+sprpriority = 10
+pausemovetime = 9999999999
+supermovetime = 9999999999
+facing = 1
+ontop = 0
+ownpal = 1
+
+[State -2, FACE2]
+type = Explod
+triggerall = p2stateno != [190,199]
+triggerall = stateno != [190,199]
+triggerall = !winko && !loseko
+Triggerall = Teammode = Single || Teammode = Turns
+trigger1 = life <= 250 && teamside = 2 ;&& numexplod(308) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = 24000
+id   = 24000
+pos = -29,8
+postype = right
+supermove = 1
+bindtime = -1
+sprpriority = 10
+pausemovetime = 9999999999
+supermovetime = 9999999999
+facing = 1
+ontop = 0
+ownpal = 1
+
+;===============================================================
+;BAR EVENTS
+
+[State -2, POWMAX1]
+type = Explod
+trigger1 = power = 3000 && numexplod(308) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = 20000
+id   = 20000
+pos = 4,220
+postype = left
+supermove = 1
+bindtime = -1
+sprpriority = 999999999
+pausemovetime = 9999999999
+supermovetime = 9999999999
+facing = 1
+ontop = 0
+ownpal = 1
+
+[State -2, POWMAX2]
+type = Explod
+trigger1 = power = 3000 && numexplod(308) <= 0 && teamside = 2
+ignorehitpause = 1
+persistent = 0
+anim = 21000
+id   = 21000
+pos = -130,221
+postype = right
+supermove = 1
+bindtime = -1
+facing = 1
+sprpriority = 999999999
+pausemovetime = 9999999999
+supermovetime = 9999999999
+ontop = 0
+ownpal = 1
+
+[State -2, Exclamationp1]
+type = Explod
+triggerall = life <= 250
+trigger1 = power = 3000 && numexplod(308) <= 0 && teamside = 1
+ignorehitpause = 1
+persistent = 0
+anim = 22000
+id   = 22000
+pos = 6,213
+postype = left
+supermove = 1
+bindtime = -1
+facing = 1
+sprpriority = 999999999
+pausemovetime = 9999999999
+supermovetime = 9999999999
+ontop = 0
+ownpal = 1
+
+[State -2, Exclamationp1]
+type = Explod
+triggerall = life <= 250
+trigger1 = power = 3000 && numexplod(308) <= 0 && teamside = 2
+ignorehitpause = 1
+persistent = 0
+anim = 22000
+id   = 22000
+pos = -15,214
+postype = right
+supermove = 1
+bindtime = -1
+facing = 1
+sprpriority = 999999999
+pausemovetime = 9999999999
+supermovetime = 9999999999
+ontop = 0
+ownpal = 1
+
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+;trigger1 = life<=0
+trigger1 = power < 3000
+id = 20000
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+;trigger1 = life<=0
+trigger1 = power < 3000
+id = 21000
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+;trigger1 = life<= 0
+trigger1 = power < 3000
+id = 22000
+
+;=================================================================
+
+
+;intro vs
+
+[State 0, StopSnd]
+type = StopSnd
+trigger1 = time = 0
+triggerall = stateno != 196
+channel = 23
+
+
+[State 0, StopSnd]
+type = StopSnd
+trigger1 = stateno != [9100,9103]
+trigger2 = movetype = H
+channel = 28
+
+
+[State 190,Beni]
+type = ChangeState
+triggerall = roundstate = 0
+trigger1 = time = 0
+trigger1 = p2name = "Benimaru" | p3name = "Benimaru" | p4name = "Benimaru"
+value = 192
+
+[State 190,shingo]
+type = ChangeState
+triggerall = roundstate = 0
+trigger1 = time = 0
+trigger1 = p2name = "Shingo" | p4name = "Shingo"
+value = 193
+
+[State 190,shingo]
+type = ChangeState
+triggerall = roundstate = 0
+trigger1 = time = 0
+trigger1 = p2name = "Kensou" | p4name = "Kensou"
+value = 194
+
+[State 190,shingo]
+type = ChangeState
+triggerall = roundstate = 0
+trigger1 = time = 0
+trigger1 = p2name = "Iori" | p4name = "Iori"
+value = 196
+
+
+
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = noairguard
+
+
+
+
+[State 0, VarSet]
+type = VarSet
+triggerall = prevstateno = [200,645]
+trigger1 = p2life = 0
+var(40) = 1    ;fv = 10
+value = -3.2,-4.5
+
+[State 0, StopSnd]
+type = StopSnd
+;trigger1 = movetype != H
+trigger1 = stateno = [5000,5999]
+trigger2 = stateno = [800,899]
+;trigger3 = stateno = [1000,4999]
+channel = 5
+
+[State 0, StopSnd]
+type = StopSnd
+trigger1 = movetype = H
+channel = 4
+;ignorehitpause =
+;persistent =
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+trigger1 = movetype = H
+id = 2003
+
+[State 0, RemoveExplod]
+type = RemoveExplod
+trigger1 = movetype = H
+id = 2005
+;ignorehitpause =
+;persistent =
+
+
+[State 0, perfect]
+type = Explod
+triggerall = matchover!
+triggerall = stateno != [180, 189]
+trigger1 = winperfect
+anim = 9803
+ID = 98001
+pos = 60,0
+postype = left  ;p2,front,back,left,right
+facing = 0
+;vfacing = 1
+bindtime = -1
+;vel = 0,0
+;accel = 0,0
+;random = 0,0
+removetime = 25
+pausemovetime = 0
+;scale = 1,1
+sprpriority = 5
+ontop = 1
+;shadow = 0,0,0
+ownpal = 1
+removeongethit = 0
+;ignorehitpause =
+;trans =
+;persistent =
+;supermove = 0
+;pausemove = 0
+
+[state -2, PlaySound] ; final round sound
+type = playsnd
+trigger1 = WinKO
+trigger1 = RoundState = 3
+trigger1 = var(12) = 0
+IgnoreHitPause = 1
+persistent = 0
+value = s5200,0
+volumescale = 255
+
+[state -2, varset] ;finalr var
+type = varset
+trigger1 = RoundState = 3
+IgnoreHitPause = 1
+v = 12
+value = 1
+
+[state -2, varset] ;finalr var
+type = varset
+trigger1 = RoundState = 2
+IgnoreHitPause = 1
+v = 12
+value = 0
+
+[State -2, Stop Power Up Snd]
+type = Stopsnd
+trigger1 = power >= 3000
+trigger2 = movetype = H
+channel = 21
+
+[State -2, Stop Power Up Voice Snd]
+type = Stopsnd
+trigger1 = power >= 3000
+trigger2 = movetype = H
+channel = 22
+;-------------------------------------------------------------------------------
+;-------------------------------------------------------------------------------
+ ;.Helpers y cÛdigos que ayudan a mejorar el efecto flash
+;-------------------------------------------------------------------------------
+;-------------------------------------------------------------------------------
+;-   ctrl para efectos K.O estilo kof-svc-chaos.
+;:------CÛdigo por shammahomega1-------:
+;===============================================================================
+;-Con este ctrl quitamos las barras de vida y poder como en el juego de kof
+;-al haber k.o.,asi como la m˙sica al haber matchover y quitamos el
+;-sonido de k.o. si est· en guardia el personaje y metemos un sonido
+;-especial al haber k.o. como en el juego svc-chaos.
+
+[State -2, Helper "Win Flash matchover"]
+type = Helper
+triggerall =STATENO!=17000 && (NumHelper(17000)=0)
+triggerall =RoundState=3 &&RoundState!=4
+triggerall =matchover=1
+Triggerall = Teammode = Single || Teammode = Turns
+trigger1 =Winko
+helpertype = normal
+name = "Win Flash matchover"
+id = 17000
+pos = 0,0
+postype =p1
+stateno = 17000
+keyctrl = 0
+ownpal = 1
+supermovetime = 99999
+pausemovetime = 99999
+ignorehitpause =1
+persistent =99999
+
+
+[State -2, Helper,"K.O"]
+type = Helper
+triggerall =STATENO!=15000 && (NumHelper(15000)=0)
+triggerall =RoundState=3
+trigger1=Winko  || Loseko  &&(enemy,AuthorName!="HDmarx")
+helpertype = Normal
+name = "K.O"
+id = 15000
+pos = 0,0
+postype =p1
+stateno = 15000
+keyctrl = 0
+ownpal = 1
+supermovetime = 99999
+pausemovetime = 99999
+ignorehitpause = 1
+
+
+[State -2, Helper "Win Flash rounds"]
+type = Helper
+triggerall =STATENO!=16000 && (NumHelper(16000)=0)
+triggerall =Roundstate!= 4
+triggerall =matchover!
+Triggerall = Teammode = Single || Teammode = Turns
+trigger1 =Winko
+trigger1 =!Hitdefattr=SCA,NA
+trigger1 =projhittime(0)= 1 ||movecontact=1 && Hitdefattr=SCA,SA,HA,ST,HT
+trigger2 =Loseko && NumEnemy=1 &&(enemy,AuthorName!="HDmarx")
+trigger2 =NumEnemy=1 && !Enemy,Hitdefattr=SCA,NA
+trigger2 =Enemy,projhittime(0)>1 ||Enemy,movecontact=1 &&Enemy,Hitdefattr=SCA,SA,HA,ST,HT
+helpertype = normal
+name = "Win Flash rounds"
+id = 16000
+pos = 0,0
+postype =p1
+stateno = 16000
+keyctrl = 0
+ownpal = 1
+supermovetime = 99999
+pausemovetime = 99999
+ignorehitpause =1
+persistent =99999
+
+
+
+
+[State -2, EnvColor BLANCO-Para estado 11000]
+type = EnvColor
+trigger1 =stateno=11000    ;enemy,life=0
+value = 255,255,255
+time =10
+
+[State -2, AssertSpecial-Para estado 11000]
+type = AssertSpecial
+trigger1 =stateno=11000
+flag = nobardisplay
+flag2 = globalnoshadow
+flag3 = nomusic
+ignorehitpause =1
+
+;===============================================================================
+;<<<<<<<<<<<<<<Sin barras estilo kof.>>>>>>>>>>>>>>>;
+;      :------CÛdigo por shammahomega1-------:
+;===============================================================================
+;-Sin barras de vida y de poder estilo kof,
+;-en intros y al final de cada raund.
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1=matchover=1
+flag = nobardisplay
+flag3 = nomusic
+ignorehitpause =1
+;===============================================================================
+;-<<<<<<<<<<CÛdigo para quitar el K.O lento>>>>>>>>>-.
+;       :------CÛdigo por shammahomega1-------:
+;===============================================================================
+;-Con este ctrl quitamos el k.o lento de mugen.
+;-Y hacemos una pausa estilo kof en el estado 15000.
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1 =1
+flag = nokoslow
+ignorehitpause = 1
+;===============================================================================
+;NO DOWN / RUN
+[State -2]
+type = CtrlSet
+trigger1 = Anim = 100
+value = 0
+ignorehitpause =1
+
+[State -2]
+type = CtrlSet
+triggerall =movetype!=H
+triggerall = Anim = 100
+trigger1 = command = "a"
+trigger2 = command = "b"
+trigger3 = command = "x"
+trigger4 = command = "y"
+trigger5 = command ="holdup"
+trigger6 = Stateno = 10 || Stateno = 11
+value = 1
+ignorehitpause =1
+
+
+;SOMBRA
+[State -2, AssertSpecial]
+type = AssertSpecial
+triggerall =(GameTime%2)=0  ;||  TimeMod=1,0
+triggerall = (RoundState =[0,4 ])&&(GameTime%3)!=0
+trigger1 =1
+flag = noshadow
+ignorehitpause =9999999
+
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1=statetype=A &&movetype=I
+flag = noshadow
+ignorehitpause =9999999
+
+ ;<<<Ctrls para detener el lopp del sonido de correr.
+;-No quitar del estado -2,porque sino no funciona al 100%.
+[State -2, Landing Sound]
+type = PlaySnd
+triggerall =stateno= 100
+triggerall =movetype!=H
+trigger1 = time = 2
+value = S5,0
+channel = 7
+loop = 1
+
+
+[State -2, Landing Sound]
+type = StopSnd
+trigger1 =stateno!= 100 ||Anim!=100
+trigger2 = MoveType=H
+channel = 7
+ignorehitpause =999999999
+
+;===============================================================================
+ ;-LimitaciÛn de esquinas estilo kof.
+ ; :------CÛdigo por shammahomega1-------:
+;===============================================================================
+;-Limite de pasar a la esquina estando el enemigo allÌ,
+;-funciona perfecto,poniendo este cÛdigo en el estado 100 y 20.
+
+;[State -2, 100]
+;type = Width
+;trigger1 = p2Dist X >= 0
+;edge = 3,-3
+
+;[State -2, 100]
+;type = Width
+;trigger1 = p2Dist X < 0
+;edge = -3,3
+;===============================================================================
+[State -2, Debug display]
+trigger1 = 1
+type = DisplayToClipboard
+ignorehitpause = 1
+text = "DIZZY VAR = %d GUARD CRUSH = %d"
+params = var(13) , var(11)
+
+
+
+
+;===============================================================================
+; ------- COUNTER HIT --------
+;===============================================================================
+
+[State -2, VarSet];Checks if opponent is in attack state
+type = VarSet
+triggerall = numenemy
+trigger1 = enemy, movetype = A
+;trigger1 = movehit
+var(15) = 1
+ignorehitpause = 1
+
+[State -2, VarSet];This resets the condition if counter not succesful and succesful
+type = VarSet
+triggerall = numenemy
+trigger1 = enemy, movetype = i || var(16) >= 1  ;Enemy is Idle | Counter was Succesful
+;trigger2 = var(57) > var(55) && enemy, movetype = h  ; ticks passed & enemy is on gethit state
+trigger2 = var(16) >= 1 && enemy, movetype = h  ; ticks passed & enemy is on gethit state
+;trigger3 = var(15) > 10 && enemy, movetype = h
+;triggerall= hitcount =2  && root, var(15)=1 ;&& enemy, movetype = h
+;trigger3 =ROOT, var(15) =1 && ENEMY, MOVETYPE  != h
+;trigger3 =  P2MOVETYPE  != h
+
+var(15) = 0
+ignorehitpause = 1
+
+[State -2, VarSet];Counter Hit Succesful
+type = VarSet
+triggerall =  stateno != [440,449] ;&& movehit
+trigger1 = var(15) = 1 && movehit ;Counter Check Ok, Move Hit Succesfully.
+trigger1 = stateno != [800,999] ;Does not activate during throws.
+;trigger1 = stateno != [1300,1399] ;Does not activate during special throws.
+;trigger1 = stateno != [3200,3299] ;Does not activate during super throws.
+trigger2 = var(15) = 1 && projhit = 1  ;Counter Check Ok, Projectile Hit Succesfully.
+var(16) = 1
+ignorehitpause = 1
+
+
+
+
+
+[State -2, VarAdd];Counter Hit Timer
+type = VarAdd 
+trigger1 = var(16) >= 1 ;Counter was succesful
+var(16) = 1
+ignorehitpause = 1
+
+[State -2, VarSet];Counter Hit Reset
+type = VarSet
+;trigger1 = var(57) >= var(55) && movehit ;Reset if 22 ticks passed and move hit
+;trigger1 = var(15) =1 && ENEMY, MOVETYPE  != h
+trigger1 = var(16) >= 26+ifelse((enemy, statetype = A && stateno = [200,699]),10,0) && MOVEHIT ;Reset if 22 ticks passed and move hit
+trigger2 = p2movetype != h ;Reset if P2 is longer in gethit state
+trigger3 = MOVETYPE = h  ;Reset if P1 is getting hit
+;trigger3 = var(15) =1 && ENEMY, MOVETYPE  != h
+trigger4 = var(16) >= 26 && projhit = 1 ;Reset if 22 ticks passed and projectile hit
+;trigger4 = ENEMY, MOVETYPE  != h
+trigger5= var(16) <= 26 && enemy, movetype != H ;|| enemy, statetype != S ||enemy, statetype != C
+var(16) = 0
+ignorehitpause = 1
+
+
+[State -2, EnvColor];This will produce a flash a la KOF2K2
+type = EnvColor
+triggerall = !winko && !loseko
+triggerall = stateno != 440
+;triggerall = enemy, statetype = A 
+triggerall = numenemy
+;triggerall = stateno != [3000,3999] ;Don't activate during Hyper Moves
+triggerall = stateno != [800,999] ;Don't activate during Throws
+triggerall = enemy, movetype = h ;&& var(15) =1 ;Enemy was indeed HIT, otherwise this'd be retarded.
+trigger1 = var(15) = 1 && movehit = 1 ;Move hit, Ok
+trigger2 = var(15) = 1 && projhit = 1 ;Projectile hit, Ok
+value = 255,255,255
+time = 1
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 0, VarSet]
+type = VarSet
+trigger1 = var(16) >=1
+var(2)= 1
+
+
+[State -2, COUNTER HIT7]
+type = Assertspecial
+trigger1 = var(16) > 0
+trigger2 = p2movetype = H && p2stateno = [3300,3315]
+flag = Nojugglecheck
+
+[State -2, Explod];Counter Explod for P1 Side.
+type = Explod
+;triggerall = stateno != [2601,2699];kyokugenrabuu
+;triggerall = stateno != [3316,3999];kyokugenrabuu super
+;triggerall = !var(31)
+;triggerall = hitcount < 2
+triggerall = numenemy
+triggerall = var(15) = 1 && numexplod(13000) <= 0 && teamside = 1 ;Counter Ok, Explod has not played, P2 Side
+triggerall = p2movetype = H && var(15) = 1;Enemy was indeed HIT, otherwise this'd be retarded.
+triggerall = stateno != [800,999] ;Does not activate during throws.
+;triggerall = stateno != [1300,1399] ;Does not activate during special throws.
+;triggerall = stateno != [3300,3399] ;Does not activate during super throws.
+trigger1 = movehit = 1  ;Move hits
+trigger2 = projhit = 1;Projectile Hits
+ignorehitpause = 1
+persistent = 0
+anim = 13000
+id   = 13000
+pos = 45,50
+postype = left
+supermove = 1
+bindtime = -1
+sprpriority = 20
+pausemovetime = 9999999999
+supermovetime = 9999999999
+facing = 1
+ontop = 0
+ownpal = 1
+
+[State -2, Explod];Counter Explod for P1 Side.
+type = Explod
+;triggerall = stateno != [2601,2652];kyokugenrabuu
+;triggerall = hitcount < 2
+triggerall = numenemy
+triggerall = var(15) = 1 && numexplod(13001) <= 0 && teamside = 2 ;Counter Ok, Explod has not played, P2 Side
+triggerall = p2movetype = H && var(15) = 1;Enemy was indeed HIT, otherwise this'd be retarded.
+triggerall = stateno != [800,999] ;Does not activate during throws.
+;triggerall = stateno != [1300,1399] ;Does not activate during special throws.
+;triggerall = stateno != [3300,3399] ;Does not activate during super throws.
+trigger1 = movehit = 1 && var(16) < 22;Move hits
+trigger2 = projhit = 1 && var(16) < 22 ;Projectile Hits
+ignorehitpause = 1
+persistent = 0
+anim = 13001
+id   = 13001
+pos = -45,50
+postype = right
+supermove = 1
+bindtime = -1
+facing = 1
+sprpriority = 20
+pausemovetime = 9999999999
+supermovetime = 9999999999
+ontop = 0
+ownpal = 1
+
+;[state -2, í èÌéû]
+;type = VarSet
+;trigger1 = var(15) <= 0
+;fvar(0) = 1
+
+;[State -2, MAXî≠ìÆíÜ]
+;type = VarSet
+;trigger1 = var(15) > 0
+;fvar(0) = 2.00
+
+;[state -2, AttackMulSet]
+;type = AttackMulSet
+;trigger1 = 1
+;value = fvar(0)
+
+;[State -2, VarSet];Checks if opponent is in attack state
+;type = Varset
+;trigger1 = stateno = 440
+;var(15) = 0
+;ignorehitpause = 1
+;------------------------------
+
+;------------------------------
+
+;--------------------
+;-------------------------------------------------------------------------------
+;-------------------------------------------------------------------------------
+;Fin del codigo flash
+;-------------------------------------------------------------------------------
+;-------------------------------------------------------------------------------
+;magias explod
+
+
+
+
+
+
+;Variable de quemar
+[State 2300, VarSet26]
+type = Varset
+triggerall = p2movetype = H
+trigger1 = Anim = 1000 || Anim = 1001
+trigger1 = Random < 100
+trigger1 = Movehit
+trigger2 = Anim = 10011
+trigger2 = Random < 100
+trigger2 = Movehit
+trigger3 = Anim = 1002 || Anim = 1004
+trigger3 = Random < 100
+trigger3 = Movehit
+trigger4 = Anim = 1007 || Anim = 1008
+trigger4 = Random < 100
+trigger4 = Movehit
+trigger5 = Anim = 1500 || Anim = 1105
+trigger5 = Random < 100
+trigger5 = Movehit
+trigger6 = Anim = 1110 || Anim = 1112
+trigger6 = Random < 100
+trigger6 = Movehit
+trigger7 = Anim = 1300 || Anim = 1350
+trigger7 = Random < 100
+trigger7 = Movehit
+trigger8 = Anim = 1556
+trigger8 = Random < 100
+trigger8 = Movehit
+trigger9 = Anim = 1730
+trigger9 = Random < 100
+trigger9 = Movehit
+trigger10 = Anim = 4000
+trigger10 = Random < 100
+trigger10 = Movehit
+trigger11 = Anim = 4205
+trigger11 = Random < 100
+trigger11 = Movehit
+trigger12 = Anim = 4217
+trigger12 = Random < 100
+trigger12 = Movehit
+trigger13 = Anim = 4220
+trigger13 = Random < 100
+trigger13 = Movehit
+trigger14 = Projhittime(4000) >= 0 && Projhittime(4000) <= 25
+trigger14 = Random < 100
+trigger15 = Anim = 2002 || Anim = 2003 || Anim = 2004
+trigger15 = Random < 100
+trigger15 = Movehit
+trigger16 = Anim = 2102 || Anim = 2103 || Anim = 2104
+trigger16 = Random < 100
+trigger16 = Movehit
+trigger17 = Anim = 2102 || Anim = 2201
+trigger17 = Random < 100
+trigger17 = Movehit
+trigger18 = Anim = 3013 ;|| Anim = 2201
+trigger18 = Random < 200
+trigger18 = Movehit
+
+
+;trigger15 = Helper(2204),movehit
+;trigger15 = Random < 100
+;trigger16 = Anim = 3010
+;trigger16 = Random < 100
+;trigger16 = Movehit
+;trigger17 = Anim = 1415
+;trigger17 = Random < 100
+;trigger17 = Movehit
+;trigger18 = Projhittime(1000) >= 0 && Projhittime(1000) <= 25
+;trigger18 = Random < 100
+;trigger19 = Anim = 3000
+;trigger19 = Random < 100
+;trigger19 = p2stateno = [5000,5030]
+;trigger19 = AnimElemTime(10) > 0
+;trigger20 = Anim = 2500
+;trigger20 = Random < 100
+;trigger20 = Movehit
+;trigger21 = Anim = 1415
+;trigger21 = p2stateno = 1421
+;trigger21 = Random < 100
+;trigger22 = Helper(3006),movehit
+;trigger22 = Random < 100
+;trigger23 = Helper(3007),movehit
+;trigger23 = Random < 100
+
+
+trigger28 = Random < 100
+persistent = 0
+ignorehitpause = 1
+var(23) = 1
+
+
+[State -2,explod 2008]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 1000 || Anim = 1001
+trigger1 = Random < 100
+trigger1 = Movehit
+trigger2 = Anim = 10011
+trigger2 = Random < 100
+trigger2 = Movehit
+trigger3 = Anim = 1002 || Anim = 1004
+trigger3 = Random < 100
+trigger3 = Movehit
+trigger4 = Anim = 1007 || Anim = 1008
+trigger4 = Random < 100
+trigger4 = Movehit
+trigger5 = Anim = 1500 || Anim = 1105
+trigger5 = Random < 100
+trigger5 = Movehit
+trigger6 = Anim = 1110 || Anim = 1112
+trigger6 = Random < 100
+trigger6 = Movehit
+trigger7 = Anim = 1300 || Anim = 1311
+trigger7 = Random < 100
+trigger7 = Movehit
+trigger8 = Anim = 1556
+trigger8 = Random < 100
+trigger8 = Movehit
+trigger9 = Anim = 1730
+trigger9 = Random < 100
+trigger9 = Movehit
+trigger10 = Anim = 4000
+trigger10 = Random < 100
+trigger10 = Movehit
+trigger11 = Anim = 4205
+trigger11 = Random < 100
+trigger11 = Movehit
+trigger12 = Anim = 4217
+trigger12 = Random < 100
+trigger12 = Movehit
+trigger13 = Anim = 4220
+trigger13 = Random < 100
+trigger13 = Movehit
+trigger14 = Projhittime(4000) >= 0 && Projhittime(4000) <= 25
+trigger14 = Random < 100
+trigger15 = Anim = 2002 || Anim = 2003 || Anim = 2004
+trigger15 = Random < 200
+trigger15 = Movehit
+trigger16 = Anim = 2102 || Anim = 2103 || Anim = 2104
+trigger16 = Random < 200
+trigger16 = Movehit
+trigger17 = Anim = 2201 || Anim = 2202
+trigger17 = Random < 200
+trigger17 = Movehit
+trigger18 = Anim = 3002 || Anim = 3003 || Anim = 3004
+trigger18 = Random < 200
+trigger18 = Movehit
+trigger19 = Anim = 3013 ;|| Anim = 2201
+trigger19 = Random < 200
+trigger19 = Movehit
+
+anim = 2008
+pos = 0,-90
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 100,100
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+
+[State -2,explod 2009]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 1000 || Anim = 1001
+trigger1 = Random < 100
+trigger1 = Movehit
+trigger2 = Anim = 10011
+trigger2 = Random < 100
+trigger2 = Movehit
+trigger3 = Anim = 1002 || Anim = 1004
+trigger3 = Random < 100
+trigger3 = Movehit
+trigger4 = Anim = 1007 || Anim = 1008
+trigger4 = Random < 100
+trigger4 = Movehit
+trigger5 = Anim = 1500 || Anim = 1105
+trigger5 = Random < 100
+trigger5 = Movehit
+trigger6 = Anim = 1110 || Anim = 1112
+trigger6 = Random < 100
+trigger6 = Movehit
+trigger7 = Anim = 1300 || Anim = 1311
+trigger7 = Random < 100
+trigger7 = Movehit
+trigger8 = Anim = 1556
+trigger8 = Random < 100
+trigger8 = Movehit
+trigger9 = Anim = 1730
+trigger9 = Random < 100
+trigger9 = Movehit
+trigger10 = Anim = 4000
+trigger10 = Random < 100
+trigger10 = Movehit
+trigger11 = Anim = 4205
+trigger11 = Random < 100
+trigger11 = Movehit
+trigger12 = Anim = 4217
+trigger12 = Random < 100
+trigger12 = Movehit
+trigger13 = Anim = 4220
+trigger13 = Random < 100
+trigger13 = Movehit
+trigger14 = Projhittime(4000) >= 0 && Projhittime(4000) <= 25
+trigger14 = Random < 100
+trigger15 = Anim = 2002 || Anim = 2003 || Anim = 2004
+trigger15 = Random < 200
+trigger15 = Movehit
+trigger16 = Anim = 2102 || Anim = 2103 || Anim = 2104
+trigger16 = Random < 200
+trigger16 = Movehit
+trigger17 = Anim = 2201 || Anim = 2202
+trigger17 = Random < 200
+trigger17 = Movehit
+trigger18 = Anim = 3002 || Anim = 3003 || Anim = 3004
+trigger18 = Random < 200
+trigger18 = Movehit
+trigger19 = Anim = 3013 ;|| Anim = 2201
+trigger19 = Random < 200
+trigger19 = Movehit
+anim = 2009
+pos = 0,-90
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 80,100
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+
+[State -2,explod 2008]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 1000 || Anim = 1001
+trigger1 = Random < 100
+trigger1 = Movehit
+trigger2 = Anim = 10011
+trigger2 = Random < 100
+trigger2 = Movehit
+trigger3 = Anim = 1002 || Anim = 1004
+trigger3 = Random < 100
+trigger3 = Movehit
+trigger4 = Anim = 1007 || Anim = 1008
+trigger4 = Random < 100
+trigger4 = Movehit
+trigger5 = Anim = 1500 || Anim = 1105
+trigger5 = Random < 100
+trigger5 = Movehit
+trigger6 = Anim = 1110 || Anim = 1112
+trigger6 = Random < 100
+trigger6 = Movehit
+trigger7 = Anim = 1300 || Anim = 1311
+trigger7 = Random < 100
+trigger7 = Movehit
+trigger8 = Anim = 1556
+trigger8 = Random < 100
+trigger8 = Movehit
+trigger9 = Anim = 1730
+trigger9 = Random < 100
+trigger9 = Movehit
+trigger10 = Anim = 4000
+trigger10 = Random < 100
+trigger10 = Movehit
+trigger11 = Anim = 4205
+trigger11 = Random < 100
+trigger11 = Movehit
+trigger12 = Anim = 4217
+trigger12 = Random < 100
+trigger12 = Movehit
+trigger13 = Anim = 4220
+trigger13 = Random < 100
+trigger13 = Movehit
+trigger14 = Projhittime(4000) >= 0 && Projhittime(4000) <= 25
+trigger14 = Random < 100
+trigger15 = Anim = 2002 || Anim = 2003 || Anim = 2004
+trigger15 = Random < 200
+trigger15 = Movehit
+trigger16 = Anim = 2102 || Anim = 2103 || Anim = 2104
+trigger16 = Random < 200
+trigger16 = Movehit
+trigger17 = Anim = 2201 || Anim = 2202
+trigger17 = Random < 200
+trigger17 = Movehit
+trigger18 = Anim = 3002 || Anim = 3003 || Anim = 3004
+trigger18 = Random < 200
+trigger18 = Movehit
+trigger19 = Anim = 3013 ;|| Anim = 2201
+trigger19 = Random < 200
+trigger19 = Movehit
+anim = 2014
+pos = 0,-90
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 50,110
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+[State -2,explod 2008]
+type = Explod
+triggerall = p2movetype = H
+trigger1 = Anim = 1000 || Anim = 1001
+trigger1 = Random < 100
+trigger1 = Movehit
+trigger2 = Anim = 10011
+trigger2 = Random < 100
+trigger2 = Movehit
+trigger3 = Anim = 1002 || Anim = 1004
+trigger3 = Random < 100
+trigger3 = Movehit
+trigger4 = Anim = 1007 || Anim = 1008
+trigger4 = Random < 100
+trigger4 = Movehit
+trigger5 = Anim = 1500 || Anim = 1105
+trigger5 = Random < 100
+trigger5 = Movehit
+trigger6 = Anim = 1110 || Anim = 1112
+trigger6 = Random < 100
+trigger6 = Movehit
+trigger7 = Anim = 1300 || Anim = 1311
+trigger7 = Random < 100
+trigger7 = Movehit
+trigger8 = Anim = 1556
+trigger8 = Random < 100
+trigger8 = Movehit
+trigger9 = Anim = 1730
+trigger9 = Random < 100
+trigger9 = Movehit
+trigger10 = Anim = 4000
+trigger10 = Random < 100
+trigger10 = Movehit
+trigger11 = Anim = 4205
+trigger11 = Random < 100
+trigger11 = Movehit
+trigger12 = Anim = 4217
+trigger12 = Random < 100
+trigger12 = Movehit
+trigger13 = Anim = 4220
+trigger13 = Random < 100
+trigger13 = Movehit
+trigger14 = Projhittime(4000) >= 0 && Projhittime(4000) <= 25
+trigger14 = Random < 100
+trigger15 = Anim = 2002 || Anim = 2003 || Anim = 2004
+trigger15 = Random < 200
+trigger15 = Movehit
+trigger16 = Anim = 2102 || Anim = 2103 || Anim = 2104
+trigger16 = Random < 200
+trigger16 = Movehit
+trigger17 = Anim = 2201 || Anim = 2202
+trigger17 = Random < 200
+trigger17 = Movehit
+trigger18 = Anim = 3002 || Anim = 3003 || Anim = 3004
+trigger18 = Random < 200
+trigger18 = Movehit
+trigger19 = Anim = 3013 ;|| Anim = 2201
+trigger19 = Random < 200
+trigger19 = Movehit
+anim = 2015
+pos = 0,-90
+postype = p2
+sprpriority = 9
+bindtime = 1
+random = 20,40
+ownpal = 1
+persistent = 0
+ignorehitpause = 1
+
+;P2 en el Suelo
+[State 1000, explods]
+type = Explod
+triggerall = (p2stateno = [5100,5460]) && p2movetype = H
+trigger1 = var(23) > 0 && Random < 100
+anim = 2014
+pos = 0,50
+facing = -1
+postype = p2
+sprpriority = 999
+bindtime = 1
+random = 100,0
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+
+[State 1000, explods]
+type = Explod
+triggerall = (p2stateno = [5100,5460]) && p2movetype = H
+trigger1 = var(23) > 0 && Random < 70
+anim = 2014
+pos = 0,0
+postype = p2
+sprpriority = 999
+bindtime = 1
+random = 100,100
+ownpal = 1
+supermove = 1
+ignorehitpause = 1
+
+[State 1000, VarSet]
+type = VarSet
+trigger1 = p2movetype != H
+v = 23
+value = 0
+persistent = 0
+
+[State 2000,]
+type = RemoveExplod
+trigger1 = NumExplod(2000)
+trigger1 = MoveType != A
+ID = 2000
+
+
+;-------------------------------------------------------------------------------
+[Statedef -3]
+
+;===============================================================================
+;k.o CONDITIONS
+;===============================================================================
+
+[State -2, Helper "Win Flash matchover"]
+type = Helper
+triggerall =STATENO!=17000 && (NumHelper(17000)=0)
+triggerall =RoundState=3 &&RoundState!=4
+triggerall =matchover=1
+Triggerall = Teammode = Single || Teammode = Turns
+trigger1 =Winko
+helpertype = normal
+name = "Win Flash matchover"
+id = 17000
+pos = 0,0
+postype =p1
+stateno = 17000
+keyctrl = 0
+ownpal = 1
+supermovetime = 99999
+pausemovetime = 99999
+ignorehitpause =1
+persistent =99999
+
+
+
+[State -2, KO LOGO HELPER]
+type = Helper
+triggerall = matchover!
+trigger1 = roundstate = 2
+trigger1 = numhelper(8100) = 0
+id = 8100
+name = "win"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 8100
+helpertype = normal
+pausemovetime = 999999
+keyctrl = 1 
+ownpal = 1
+
+
+
+[State -2, KO LOGO HELPER]
+type = Helper
+triggerall = matchover!
+triggerall = STATENO = [180,189]
+trigger1 = time = 80
+trigger1 = numhelper(8500) = 0 
+;trigger1 = numhelper(8100) = 0
+id = 8500
+name = "WINNER IS XXXNAMEXXX"
+sprpriority = 1
+pos = 0,0
+postype = p1
+stateno = 8500
+helpertype = normal
+pausemovetime = 999999
+keyctrl = 0
+ownpal = 1
+
+
+[State 0, CtrlSet]
+type = CtrlSet
+trigger1= numhelper(8100) = 0
+value = 0
+
+
+
+
+[State -2, Helper,for"K.O"]
+type = Helper
+triggerall = wintime = 0
+triggerall =STATENO!=15000 && (NumHelper(15000)=0)
+triggerall =RoundState=3
+trigger1=Winko  || Loseko  &&(enemy,AuthorName!="HDmarx")
+helpertype = Normal
+name = "K.Oflashes"
+id = 15000
+pos = 0,0
+postype =p1
+stateno = 15000
+keyctrl = 0
+ownpal = 1
+supermovetime = 99999
+pausemovetime = 99999
+ignorehitpause = 1
+
+
+[State -2, Helper "Win Flash rounds"]
+type = Helper
+triggerall =STATENO!=16000 && (NumHelper(16000)=0)
+triggerall =Roundstate!= 4
+triggerall =matchover!
+Triggerall = Teammode = Single || Teammode = Turns
+trigger1 =Winko
+trigger1 =!Hitdefattr=SCA,NA
+trigger1 =projhittime(0)= 1 ||movecontact=1 && Hitdefattr=SCA,SA,HA,ST,HT
+trigger2 =Loseko && NumEnemy=1 &&(enemy,AuthorName!="HdMarx")
+trigger2 =NumEnemy=1 && !Enemy,Hitdefattr=SCA,NA
+trigger2 =Enemy,projhittime(0)>1 ||Enemy,movecontact=1 &&Enemy,Hitdefattr=SCA,SA,HA,ST,HT
+helpertype = normal
+name = "Win Flash rounds"
+id = 16000
+pos = 0,0
+postype =p1
+stateno = 16000
+keyctrl = 0
+ownpal = 1
+supermovetime = 99999
+pausemovetime = 99999
+ignorehitpause =1
+persistent =99999
+
+
+
+
+[State -2, EnvColor BLANCO-Para estado 11000]
+type = EnvColor
+trigger1 =stateno=11000    ;enemy,life=0
+value = 255,255,255
+time =10
+
+[State -2, AssertSpecial-Para estado 11000]
+type = AssertSpecial
+trigger1 =stateno=11000
+flag = nobardisplay
+flag2 = globalnoshadow
+flag3 = nomusic
+ignorehitpause =1
+
+
+
+;===============================================================================
+;<<<<<<<<<<<<<<Sin barras estilo kof.>>>>>>>>>>>>>>>;
+;      :------CÛdigo por shammahomega1-------:
+;===============================================================================
+;-Sin barras de vida y de poder estilo kof,
+;-en intros y al final de cada raund.
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1=matchover=1
+flag = nobardisplay
+flag3 = nomusic
+ignorehitpause =1
+;===============================================================================
+;-<<<<<<<<<<CÛdigo para quitar el K.O lento>>>>>>>>>-.
+;       :------CÛdigo por shammahomega1-------:
+;===============================================================================
+;-Con este ctrl quitamos el k.o lento de mugen.
+;-Y hacemos una pausa estilo kof en el estado 15000.
+[State -2, AssertSpecial]
+type = AssertSpecial
+trigger1 =1
+flag = nokoslow
+ignorehitpause = 1
+
+
+[State -3, NotHitBy];KOF STYLE
+type = NotHitBy
+trigger1 = !HitFall && Stateno = [5030,5040]
+trigger2 = (!Life || !Alive) && Stateno = 5050
+value = SCA
+time = 1
+ignorehitpause = 1
+
+
+;---------
+;Troca de defesa para fracos, mÈdios e fortes
+
+
+[State -2]
+type = varset
+trigger1 = (P2StateNo = [200,209]) || (P2StateNo = [230,239]) || (P2StateNo = [400,409]) || (P2StateNo = [430,439])
+trigger2 = (P2StateNo = [600,609]) || (P2StateNo = [630,639])
+;trigger3 = P2StateNo != [300,399]
+var(54) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = (P2StateNo = [210,219]) || (P2StateNo = [240,249]) || (P2StateNo = [410,419]) || (P2StateNo = [440,449])
+trigger2 = (P2StateNo = [250,269]) || (P2StateNo = [450,459]) || (P2StateNo = [700,999])
+trigger3 = (P2StateNo = [610,619]) || (P2StateNo = [640,649]) || (P2StateNo = [650,659])
+trigger4 = P2StateNo = [300,399]
+trigger5 = P2StateNo = [1000,9999]
+var(54) = 2
+ignorehitpause = 1
+
+
+
+;-------------------------------------------------------------------------------
+; State -3 / Guard Crush System / var(11) : Guard Crush Variable
+;-------------------------------------------------------------------------------
+;===============================================================================
+;===============================================================================
+[State -3, NotHitBy];KOF STYLE
+type = NotHitBy
+trigger1= !HitFall && Stateno = [5030,5039]
+trigger2 = (!Life || !Alive) && Stateno = 5050
+value = SCA
+time = 1
+ignorehitpause = 1
+
+
+
+;==========================================
+;==============================================================================:
+;                            GUARD CRASH!!!  by REJY2505 // assets by O Illusionista
+;==============================================================================:
+
+[State -2, GuardCrush] ;---------------------> COMIENZA LA BARRA
+type = varset
+trigger1 = var(57) = 0
+var(57) = 900;900
+v = 57
+value = 900
+ignorehitpause = 1
+
+[State -2, REJY2505] ;---------------------> SE RESTAURA A 0
+type = varset
+trigger1 = var(57) < 0
+trigger1 = roundstate < 2
+trigger2 = RoundState = [3,5]
+var(57) = 0
+v = 57
+value = 0
+ignorehitpause = 1
+
+[State -2, REJY2505] ;---------------------> SE RESTAURA A 1000
+type = varset
+trigger1 = anim = 305
+trigger1 = roundstate >= 2
+trigger2 = RoundState = [3,5]
+var(57) = 0
+v = 57
+value = 900
+ignorehitpause = 1
+
+
+[State -2, REJY2505];---------------------> BARRA GUARD CRASH (EXPLOD)
+type = Helper
+triggerall = RoundState >= 2
+trigger1 = numhelper(775055) = 0
+id = 775055
+name = "crash"
+sprpriority = -1
+pos = 0,0
+postype = p1
+stateno = 775055
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+
+
+
+;[State -2, REJY2505] ;---------------------> AUMENTA LA BARRA EN SIERTO TIEMPO
+;type = VarAdd
+;triggerall = var(57) < 600
+;trigger1 = (gametime%400)=1;
+;persistent = 0
+;var(57) = 15
+;ignorehitpause = 1
+
+;[State -2, REJY2505] ;---------------------> AUMENTA LA BARRA EN SIERTO TIEMPO
+;type = VarAdd
+;triggerall = var(57) < 400
+;trigger1 = (gametime%200)=1;
+;persistent = 0
+;var(57) = 15
+;ignorehitpause = 1
+
+[State -2, REJY2505] ;---------------------> AUMENTA LA BARRA EN SIERTO TIEMPO
+type = VarAdd
+triggerall = var(57) < 900
+triggerall = stateno = [5000,8999]
+trigger1 = (gametime%10)=1;
+persistent = 0
+var(57) = 15
+ignorehitpause = 1
+
+
+
+
+;ignorehitpause = 
+;persistent = 
+;ignorehitpause = 
+;persistent = 
+
+;[state 1355, VarAdd]
+;type = VarADD;add
+;triggerall  = p2stateno = [200,549]
+;TRIGGER1 = TIME = 10
+;trigger1 = var(57) > 0 ;MAX
+;trigger1 = stateno = [150,152]
+;var(57) = -50
+
+[State -2, REJY2505] ;---------------------> QUITA BARRA SEGUN EL GOLPE
+type = VarAdd
+;triggerall = var(47) < 900
+triggerall = p2stateno != [2000,3900]
+triggerall  = p2stateno = [200,1999]
+triggerall = GetHitVar(hitshaketime) >= 9
+trigger1 = stateno = [150,152]
+var(57) = -8
+ignorehitpause = 1
+
+
+
+;[State -2, REJY2505]  ;---------------------> QUITA BARRA SEGUN EL GOLPE
+;type = Varadd
+;triggerall = projhit = 1
+;triggerall = p2stateno != [2000,3900]
+;triggerall = GetHitVar(hitshaketime) = 5
+;trigger1 = stateno = 150
+;trigger2 = stateno = 152
+;var(57) = -6
+;ignorehitpause = 1
+
+[State -2, REJY2505] ;---------------------> CAMBIA DE ESTADO (SE ROMPE EL BLOKEO)
+type = ChangeState
+trigger1 = var(57) <= 0
+value = 9000
+ctrl = 0
+ignorehitpause = 1
+
+
+
+[State -2,AI]
+type = null;VarSet
+triggerall = !ishelper
+triggerall = !var(59)
+triggerall = RoundState = 2
+trigger1 = stateno = 215 && movehit
+;trigger1 = stateno = 650 && movehit
+;trigger2 = stateno = 1400 && movecontact
+var(59) = 1
+
+[State -3, ???????????]
+Type = VarSet
+triggerall = !ishelper
+Trigger1 = NumEnemy = 0
+Trigger2 = !InGuardDist
+var(55) = 0
+ignorehitpause = 1
+
+
+;==========================================
+;==============================================================================:
+;                            Stun!!!  by HDmarx
+;==============================================================================:
+
+[State -2, Stun!] ;---------------------> COMIENZA LA BARRA
+type = varset
+trigger1 = var(47) = 0
+var(47) = 900;900
+v = 47
+value = 900
+ignorehitpause = 1
+
+[State -2,StunReset] ;---------------------> SE RESTAURA A 0
+type = varset
+trigger1 = var(47) < 0
+trigger1 = roundstate < 2
+trigger2 = RoundState = [3,5]
+var(47) = 0
+v = 47
+value = 0
+ignorehitpause = 1
+
+[State -2, Stun900] ;---------------------> SE RESTAURA A 1000
+type = varset
+trigger1 = anim = 305
+trigger1 = roundstate >= 2
+trigger2 = RoundState = [3,5]
+var(47) = 0
+v = 47
+value = 900
+ignorehitpause = 1
+
+
+[State -2, StunExplod];---------------------> BARRA STUN (EXPLOD)
+type = Helper
+triggerall = RoundState >= 2
+trigger1 = numhelper(775060) = 0
+id = 775060
+name = "STUN!"
+sprpriority = -1
+pos = 0,0
+postype = p1
+stateno = 775060
+helpertype = normal
+pausemovetime = 99999999
+supermovetime = 99999999
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+
+
+
+
+
+[State -2, StunGameTIme] ;---------------------> AUMENTA LA BARRA EN SIERTO TIEMPO
+type = VarAdd
+triggerall = var(47) < 900
+triggerall = p2stateno != [2000,3900]
+trigger1 = (gametime%35)=5;
+persistent = 1
+var(47) = 15
+ignorehitpause = 1
+
+[State -2, StunDefenseGametime] ;---------------------> AUMENTA LA BARRA EN SIERTO TIEMPO
+type = VarAdd
+triggerall = var(47) < 900
+triggerall = p2stateno != [2000,3900]
+triggerall = (gametime%35)=2;
+trigger1 = stateno = [120,159]
+persistent = 1
+var(47) = 15
+ignorehitpause = 1
+
+[State -2, Stun EspecialModeBar] ;---------------------> AUMENTA A BARRA COM ESPECIAL (in special mode)
+type = VarAdd
+triggerall = var(47) < 900
+triggerall = p2stateno = [2000,3900]
+triggerall = 1
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+var(47) = 20
+ignorehitpause = 1
+
+
+;===============================================================================================
+;DefiniÁıes de Golpes que tiram mais ou menos barra Stun  By RikTaym
+;===============================================================================================
+
+
+
+;Golpes Normais Fraco Padrıes
+[State -2, GolpesFracos Stun] 
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = GetHitVar(hitshaketime) = 5
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+;golpes fracos n„o obedecem:
+trigger1 = enemy, stateno != [210,219]
+trigger1 = enemy, stateno != [240,249]
+trigger1 = enemy, stateno != [410,419]
+trigger1 = enemy, stateno != [440,449]
+trigger1 = enemy, stateno != [610,619]
+trigger1 = enemy, stateno != [640,649]
+trigger1 = enemy, stateno != [650,669]
+trigger1 = enemy, stateno != [300,329]
+;golpes especiais n„o obedecem
+trigger1 = enemy, stateno != [1000,1999]
+
+var(47) = -45
+ignorehitpause = 1
+
+
+
+
+;Golpes Normais Fortes Padrıes
+[State -2, GolpesFortes Stun] 
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = GetHitVar(hitshaketime) = 5
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+;golpes fracos n„o obedecem:
+trigger1 = enemy, stateno != [200,209]
+trigger1 = enemy, stateno != [230,239]
+trigger1 = enemy, stateno != [400,409]
+trigger1 = enemy, stateno != [430,439]
+trigger1 = enemy, stateno != [600,609]
+trigger1 = enemy, stateno != [630,639]
+trigger1 = enemy, stateno != [651,669]
+;golpes especiais n„o obedecem
+trigger1 = enemy, stateno != [1000,1999]
+
+var(47) = -80
+ignorehitpause = 1
+
+
+;Golpes Normais que tiram mais barra com quedas especiais ID 651
+[State -2, Golpes ID651] 
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = time = [1,5]
+trigger1 = statetype != L
+triggerall = stateno != [5248,5300] ; n„o funciona no dizzy state
+triggerall = GethitVar (chainID) = 651
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+;golpes  n„o obedecem a esse varadd
+var(47) = -35
+ignorehitpause = 0
+
+
+;Golpes especiais que tiram pouca barra sem quedas especiais ID 1000
+[State -2, Golpes Especiais1 ID1000]
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = GetHitVar(hitshaketime) = 5
+triggerall = GetHitVar(ChainID) = 1000
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+
+var(47) = -100
+ignorehitpause = 1
+
+;Golpes especiais que tiram MUITA barra sem quedas especiais ID 1050
+[State -2, Golpes Especiais1 ID1000]
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = GetHitVar(hitshaketime) = 5
+triggerall = GetHitVar(ChainID) = 1050
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+
+var(47) = -160
+ignorehitpause = 1
+
+
+
+
+;Golpes especiais que tiram pouca barra COM quedas especiais ID1400
+
+[State -2, Golpes Especiais1 ID1400]
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = time = [2,2]
+triggerall = stateno != [5248,5300] ; n„o funciona no dizzy state
+triggerall = GethitVar (chainID) = 1400
+trigger1 = movetype = H
+trigger1 = statetype != L
+trigger1 =  stateno != [120,159]
+;golpes  n„o obedecem a esse varadd
+;trigger1 = enemy, stateno != [200,699]
+var(47) = -66
+ignorehitpause = 0
+
+
+
+;Golpes especiais que tiram BARRA via LieDown ID1450
+
+[State -2, Golpes Especiais1 ID1450]
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = time = [2,2]
+triggerall = stateno != [5248,5300] ; n„o funciona no dizzy state
+triggerall = GethitVar (chainID) = 1450
+;trigger1 = movetype = H
+trigger1 = statetype = L
+trigger1 =  stateno != [120,159]
+;golpes  n„o obedecem a esse varadd
+;trigger1 = enemy, stateno != [200,699]
+var(47) = -66
+ignorehitpause = 0
+
+;Golpes Especiais que tiram Muita barra SEM quedas especiais ID1500
+[State -2, Golpes Especiais3 ID1500] ;---------------------> PERDE BARRA POR GOLPES BAIXO ALGUM BOTAO2
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = stateno != [5248,5300] ; n„o funciona no dizzy state
+triggerall = GetHitVar(hitshaketime) = 8
+triggerall = GethitVar (chainID) = 1500
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+;golpes  n„o obedecem a esse varadd
+var(47) = -250
+ignorehitpause = 0
+
+;Golpes Especiais que tiram Muita barra COM quedas especiais ID1600
+[State -2, Golpes Especiais4 ID1600] ;---------------------> PERDE BARRA POR GOLPES BAIXO ALGUM BOTAO2
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+triggerall = p2stateno != [4000,4999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = stateno != [5248,5300] ; n„o funciona no dizzy state
+triggerall = time = [2,2]
+triggerall = GethitVar (chainID) = 1600
+trigger1 = movetype = H
+trigger1 = statetype != L
+trigger1 =  stateno != [120,159]
+;golpes  n„o obedecem a esse varadd
+var(47) = -250
+ignorehitpause = 0
+
+
+;Golpes SUPER que N„o TIRAM barra SEM quedas especiais ID4000
+[State -2, Golpes Super1 ID4000] ;---------------------> PERDE BARRA POR GOLPES BAIXO ALGUM BOTAO2
+type = VarAdd
+triggerall = p2stateno != [2000,3900] ; super especiais
+;triggerall = p2stateno != [7000,7999] ; golpes especiais
+triggerall  =p2stateno!= [9000,9999]
+triggerall  = p2stateno != [800,999] ; agarrıes
+triggerall = stateno != [5248,5300] ; n„o funciona no dizzy state
+triggerall = GetHitVar(hitshaketime) = 8
+triggerall = GethitVar (chainID) = 4000
+trigger1 = movetype = H
+trigger1 =  stateno != [120,159]
+;golpes  n„o obedecem a esse varadd
+var(47) = 0
+ignorehitpause = 0
+
+
+
+
+
+[State -2, REJY2505] ;---------------------> CAMBIA DE ESTADO (SE ROMPE EL BLOKEO)
+type = ChangeState
+trigger1 = var(47) <= 0
+value = 5248
+ctrl = 0
+ignorehitpause = 1
+
+
+
+
+
+
+
+
+
+
+
+
+;============================================================================
+;--------------------------------------------------------------------------
+ ;POWER UP
+[State -3, POWERup]
+type = varadd
+trigger1 = var(3) > 0 && var(50) = 15
+var(3) = 1000
+ignorehitpause = 1
+persistent = 0
+
+[State -3, 15]
+type = Varset
+;trigger1 = stateno = 3000 ; secial1
+;trigger2 = stateno = 3100 ; secial2
+;trigger3 = stateno = 3300 ; secial3
+trigger2 = stateno = 9200 ; secialSCRETO
+trigger1 = stateno = [2000, 2999] ; special comum
+triggerall = stateno != [2040,2049]
+var(3) = -1000
+ignorehitpause = 1
+
+
+
+[State -3, 15]
+type = Varset
+trigger1 = var(3) != -1000 && var(3) <= 0 && var(50) = 0
+var(3) = -1000;-1600
+ignorehitpause = 1
+
+[State -3, 15]
+type = Varadd
+trigger1 = var(3) > 0
+trigger1 = (gametime%30)=3;
+persistent = 1
+var(3) = -16
+ignorehitpause = 1
+
+[State -3, 1]
+type = removeexplod
+trigger1 = numexplod(1995) > 0
+trigger1 = var(3) < 1
+id = 1995
+
+[State -3, 1]
+type = removeexplod
+trigger1 = numexplod(1997) > 0
+trigger1 = var(3) < 1
+id = 1997
+
+[State -3, 1]
+type = removeexplod
+trigger1 = numexplod(1996) > 0
+trigger1 = var(3) < 1
+id = 1996
+
+
+[State -3, 1]
+type = varadd
+trigger1 = var(50) > 0
+var(50) = -1
+ignorehitpause = 1
+
+[State -3, Brilho normal]
+type = PalFX
+triggerall = stateno != 1355  ;super blow
+triggerall = stateno != 1015  ;super blow
+triggerall = stateno != 1555  ;super blow
+triggerall = stateno != 1915 ;spuerblow 
+triggerall= stateno != 1955 ; Super blow
+triggerall = stateno != [1855,1857] ;spuerblow
+triggerall = stateno != [5000,5060]
+triggerall =stateno!=[10000,11999]
+trigger1 = (GameTime%2)=0
+trigger1 = Var(3) > 0
+time = 1
+;invertall = 0
+;color = 1
+add = 130,110,40
+ignorehitpause = 1
+
+[State 0, Brilho Super Blow]
+type = PalFX
+trigger1= time = [0,22]
+trigger1 = stateno = 7355   ;super blow
+trigger2= time = [0,68]
+trigger2= stateno = 7015  ;super blow
+trigger3= time = [0,22] 
+trigger3= stateno = 7915  ;super blow
+trigger4= time = [0,22] 
+trigger4= stateno = 7555  ;super blow
+trigger5= time = [0,22] 
+trigger5= stateno = [7855,7856]  ;super blow
+trigger6= time = [0,115] 
+trigger6= stateno = 7955 ; Super blow
+triggerall = stateno != [5000,5060]
+triggerall =stateno!=[10000,11999]
+triggerall = (GameTime%2)=0
+;trigger1 = Var(3) > 0
+time = 30
+add = 110,30,30
+mul = 256,256,256
+sinadd = 100,20,20,3
+invertall = 0
+color = 256
+
+
+;CondiÁ„o para HOLDING Segund„o Soco
+[State -3, Cameras Lentas COND0]
+type = pause
+triggerall = stateno = 3011
+;triggerall = movehit 
+trigger1 = timemod = 4,0
+trigger1 = time >= 40
+time = 1
+
+;CondiÁ„o para Segund„o Soco Segurando atÈ o fim
+[State -3, Cameras Lentas COND1]
+type = pause
+triggerall = stateno = 3013
+triggerall = movehit 
+trigger1 = timemod = 2,0
+trigger1 = time <= 80
+time = 1
+
+;COndiÁıes para especiais Kurae normais
+[State -3, Cameras Lentas COND2]
+type = pause
+triggerall = stateno = [2000,2104]
+triggerall = movehit 
+trigger1 = timemod = 2,0
+trigger1 = time <= 40
+time = 1
+
+;CondiÁıes para especiais Kurae super
+[State -3, Cameras Lentas COND3]
+type = pause
+triggerall = stateno = [3000,3003]
+triggerall = movehit 
+trigger1 = timemod = 2,0
+trigger1 = time <= 80
+time = 1
+
+[State -3, Cameras Lentas COND4]
+type = pause
+triggerall = stateno = [2200,2205]
+triggerall = movehit
+triggerall = hitcount > 4
+trigger1 = timemod = 2,0
+trigger1 = time <= 80
+time = 1
+
+
+[State -3, Sombra Brilhante]
+type = Afterimage
+triggerall = stateno != 1355  ;super blow
+triggerall = stateno != 1015  ;super blow
+triggerall = stateno != 1555  ;super blow
+triggerall = stateno != 1915 ;spuerblow 
+triggerall= stateno != 1955 ; Super blow
+triggerall = stateno != [1855,1857] ;spuerblow
+trigger1 = (GameTime%6)=0
+trigger1 = Var(3) > 0
+time = 30
+length = 6
+PalBright   =   0,  0,  0
+PalContrast = 128,128,128
+PalAdd      =   120,100,40
+PalMul      =  1,1,1
+FrameGap = 2
+Trans = Add1
+
+
+
+[State -3, 1]
+type = PalFX
+trigger1 = var(50) > 6 && gametime%2 = 0
+time = 1
+add = 255,255,255
+ignorehitpause = 1
+
+[State -3, 1]
+type = modifyexplod
+trigger1 = numexplod(1997) > 0 && var(3) > 0 && teamside = 1
+id = 1997
+scale = var(3)/769.0,1;769.0,1
+ignorehitpause = 1
+
+[State -3, 1]
+type = modifyexplod
+trigger1 = numexplod(1997) > 0 && var(3) > 0 && teamside = 2
+id = 1997
+scale = var(3)/-769.0,1;769.0,1
+ignorehitpause = 1
+
+
+[state -3, í èÌéû]
+type = VarSet
+trigger1 = var(3) <= 0 ;MAX
+trigger2 = var(15) <= 0 ; COUNTER
+fvar(1) = 1
+
+[State -3, MAXî≠ìÆíÜ]
+type = VarSet
+trigger1 = var(3) > 0 && stateno!= [2000,3999]  ; MAX
+trigger1 = var(3) > 0 && stateno!= [9000,9999]  ; MAX
+trigger2 = var (15) > 0 && stateno!= [2000,3999]; COUNTER
+trigger2 = var (15) > 0 && stateno!= [9000,9999]; COUNTER
+fvar(1) = 1.60
+
+[state -3, AttackMulSet]
+type = AttackMulSet
+trigger1 = 1;time = 0
+value = fvar(1)
+
+;---------------------------------------------------
+
+;Troca de defesa para fracos, mÈdios e fortes
+
+[State -2]
+type = varset
+trigger1 = (P2StateNo = [200,209]) || (P2StateNo = [230,239]) || (P2StateNo = [400,409]) || (P2StateNo = [430,439])
+trigger2 = (P2StateNo = [600,609]) || (P2StateNo = [630,639])
+;trigger3 = P2StateNo != [300,399]
+var(54) = 1
+ignorehitpause = 1
+
+[State -2]
+type = varset
+trigger1 = (P2StateNo = [210,219]) || (P2StateNo = [240,249]) || (P2StateNo = [410,419]) || (P2StateNo = [440,449])
+trigger2 = (P2StateNo = [250,269]) || (P2StateNo = [450,459]) || (P2StateNo = [700,999])
+trigger3 = (P2StateNo = [610,619]) || (P2StateNo = [640,649]) || (P2StateNo = [650,659])
+trigger4 = P2StateNo = [300,399]
+trigger5 = P2StateNo = [1000,9999]
+var(54) = 2
+ignorehitpause = 1
+
+;[State -2]
+;type = varset
+;trigger1 = P2StateNo = [1000,9999]
+;var(54) = 3
+;ignorehitpause = 1
+
+
+;[State Screto, Explod Secreto]
+;type = Explod
+;triggerall = stateno = [9203, 9207]
+;trigger1 = wintime = 0
+;anim = 9900
+;ownpal = 1
+;pos = 0,0
+;postype = left
+;bindtime = 0
+;ontop = 0
+;persistent = 0
+;scale = 2,1.1
+;removeongethit =1
+;ignorehitpause =1
+
+;ComboVariations By NotHitBy
+[State -3, COMBOS CONDITIONS NotHitBy]
+type = NotHitBy
+trigger1 = pos Y > -90
+;trigger1 = time > 38
+triggerall = stateno = [6000,6050]
+trigger1 = enemy, stateno = [1300,1359]
+value = SCA,NA,SA
+
+
+[State -3, COMBOS CONDITIONS NotHitBy]
+type = NotHitBy
+;trigger1 = time > 38
+trigger1 = stateno = [6200,6250]
+;trigger1 = enemy, stateno = [1300,1359]
+value = SCA,AA,AP,AT
+
+
+
+[State -3, COMBOS CONDITIONS NotHitBy DIZZY]
+type = NotHitBy
+;trigger1 = time > 38
+trigger1 = stateno = [5248,5299]
+;trigger1 = enemy, stateno = [1300,1359]
+value = SCA,AA,AP,AT
+
+;persistent = 
+
+
+
+
+
+
+
+[State 0, PalFXWiz]
+type = BGPalFX
+trigger1 = stateno = [9203, 9206]
+time = 200 
+add = -104,-104,7
+mul = 256,256,256
+sinadd = 56,56,0,20
+invertall = 0
+color = 10
+ignorehitpause = 1
+persistent = 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Iori" | p4name = "Iori"
+Value = 1
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Kensou" | p4name = "Kensou"
+Value = 2
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Joe" | p4name = "Joe"
+Value = 3
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Robert" | p4name = "Robert"
+Value = 4
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Benimaru" | p4name = "Benimaru"
+Value = 5
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Shingo" | p4name = "Shingo"
+Value = 6
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Kyo" | p4name = "Kyo"
+Value = 7
+
+;victory quotes
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Mary" | p4name = "Mary"
+Value = 8
+
+
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Ryo" | p4name = "Ryo"
+Value = 9
+
+
+[State 0, VictoryQuote]
+Type = VictoryQuote
+Trigger1 = p2name = "Kim" | p4name = "Kim"
+Value = 10
+
+;--------------------------------------------------------------

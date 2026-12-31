@@ -1,0 +1,40 @@
+;Troy Otto's note
+;This character has been developed by me as a project for fun, means I have no rights take credit for the whole character as it belongs to SNK company. I am taking the credits of the M.U.G.E.N character with sprites, codes and the voice.
+;Shingo is NOT the main character of the game since every character has their own story, but he is my hardest project ever so I put him as the posterboy.
+;The ship between Sayori (A char Doki Doki Literature Club By Salvato Team) is canon in KOFM-LV3 meanwhile there's no such thing in KoF series.
+
+[Info]
+Name = "Shingo-LV3"         ;This is mostly used for ChangeState commands.
+DisplayName="Master Shingo" ;The .exe will read this name and display it.
+VersionDate = 30,03,2018    ;Quite a long time. Isn't it?
+MugenVersion = 1.0          ;ZOOMS!
+Author ="David Demianoff"   ;He is a legend. Credit him no matter what.
+;Redesign = OttomanKusanagi ;Me BOI
+Pal.Defaults =1,2,3,4,5,6   ;Palettes in order.
+;LocalCoord = 427,240        ;For 16:9 MUGEN's mostly.
+
+[Files]
+cmd      =coding/shingo.cmd
+cns      =coding/shingo.cns
+st       =coding/shingo.cns
+stcommon =common1.cns
+sprite   =files/shingo.sff
+anim     =coding/shingo.air
+sound    =files/shingo-otto.snd
+pal1     =pal/shingo04.act
+pal2     =pal/shingo04.act
+pal3     =pal/shingo04.act
+pal4     =pal/shingo04.act
+pal5     =pal/shingo04.act
+pal6     =pal/shingo04.act
+pal7     =pal/shingo04.act
+st1=     coding/attacks.cns
+st2=     coding/specials.cns
+st3=     coding/hypers.cns
+st4=     coding/misc.cns
+
+[Arcade]
+intro.storyboard  =Story\intro.def
+ending.storyboard=ending/ending.def
+
+;-------------YARE YARE DA ZE-------------;

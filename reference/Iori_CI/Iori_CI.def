@@ -1,0 +1,39 @@
+[Info]
+Name         = "Iori_Cl"
+DisplayName  = "Iori_Cl"
+VersionDate  = 11,2,2019
+MugenVersion = 1.0
+Author       = "AQ"
+Pal.Defaults = 1,2,3,4,5,6
+Localcoord = 427,240
+[Files]
+Cmd      = state\Iori.cmd
+Cns      = state\Iori.cns
+St         = state\Iori.cns
+St0      = state\Iori-N.cns
+St1      = state\Iori-S.cns
+St2      = state\Iori-H.cns
+St3      = state\Iori-2-3.cns
+St4      = state\helper.cns
+st5      = state\State-AI.cns
+StCommon = state\common1.cns
+Sprite   = Iori.sff
+Anim     = Iori.air
+Sound    = Iori.snd
+
+;---カラーパレット---
+
+[Palette Keymap]
+a = 1
+b = 2
+c = 3
+x = 4
+y = 5
+z = 6
+a2 = 7
+b2 = 8
+c2 = 9
+x2 = 10
+y2 = 11
+z2 = 12
+

@@ -1,0 +1,37 @@
+{
+  "chars": [
+    {
+      "name": "Yashiro2",
+      "command": "~U,B,D,F,U,D",
+      "holdstart": 1,
+      "unlocked": false,
+      "unlocksnd": "1,0,100",
+      "hidden": 1,
+      "anim": [
+        "1,0, 0,0, -1"
+      ]
+    },
+    {
+      "name": "Chris2",
+      "command": "~U,B,D,F,U,D",
+      "holdstart": 1,
+      "unlocked": false,
+      "unlocksnd": "1,0,100",
+      "hidden": 1,
+      "anim": [
+        "2,1, 1,0, -2"
+      ]
+    },
+    {
+      "name": "Shermie2",
+      "command": "~U,B,D,F,U,D",
+      "holdstart": 1,
+      "unlocked": false,
+      "unlocksnd": "1,0,100",
+      "hidden": 1,
+      "anim": [
+        "2,1, 1,0, -2"
+      ]
+    }
+  ]
+}

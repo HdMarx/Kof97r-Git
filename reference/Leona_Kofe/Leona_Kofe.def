@@ -1,0 +1,35 @@
+;***************************************************************************;
+;******************* Created in Fighter Factory Ultimate *******************;
+;*******************      http://www.virtualltek.com     *******************;
+;***************************************************************************;
+
+[Info]
+name = "Leona Heidernxxx"
+displayname = "Leona Heidernxxx"
+versiondate = 15,03,2008
+mugenversion = 04,01,2001
+author = "Swipergod"
+pal.defaults = 4
+
+[Files]
+sprite = files\Leona.sff
+anim = coding\Leona.air
+sound = files\00Leona.snd
+cmd = coding\king.cmd
+cns = coding\king.cns
+stcommon = common1.cns
+st = coding\king.cns
+st1 = coding\attacks.cns
+st2 = coding\specials.cns
+st3 = coding\hypers.cns
+st4 = coding\misc.cns
+pal1 = pal\Leona06x.act
+pal2 = pal\Leona06x.act
+pal3 = pal\Leona06x.act
+pal4 = pal\Leona0Ax.act
+;pal5 = pal\Leona0Ax.act
+;pal6 = pal\Leona0Ax.act
+
+[Arcade]
+intro.storyboard = 
+ending.storyboard = 

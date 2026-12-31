@@ -1,0 +1,64 @@
+;=============================================================================================;
+;Definition File for LB Rugal                                                                 ;
+;By Vans.                                                                                     ;
+;=============================================================================================;
+; Player information
+
+[Info]
+name ="Rugal Bernstein"
+displayname ="RUGAL BERNSTEIN"
+versiondate =02,05,2015
+mugenversion =1.0
+author ="Vans"
+pal.defaults =4,5,6,1,2,3
+
+; Files for the player
+[Files]
+ai=AI.ai
+cmd=command.cmd
+cns=constants.vns
+stcommon=common1.cns
+sprite=sprite.sff
+anim=animation.air
+sound=sound.snd
+st=Rugal.vns
+st1=config.txt
+st2=Rugal_LB.def
+st3=overrides.vns
+st4=buffering.kofy
+st5=Yillion_System.cns
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=
+
+[Palette Keymap]
+x = 1
+y = 2
+z = 3
+a = 4
+b = 5
+c = 6
+x2 = 7 
+y2 = 8
+z2 = 9
+a2 = 10
+b2 = 11
+c2 = 12
+
+;=================================================;
+;Mode Select                                                                                                        ;
+;=================================================;
+; Initialize (at the start of the round)
+[Statedef 5910]
+type = S
+;0 - Final Edition Rugal
+;1 - Unlimited Match Omega Rugal
+[State 190, Dipswitch]
+type = Null
+trigger1 = (var(10) := 0) 
+persistent = 1
+[State 5900, SUPMAN] ;Mode check
+type = ChangeState
+trigger1 = !time 
+value = 5900

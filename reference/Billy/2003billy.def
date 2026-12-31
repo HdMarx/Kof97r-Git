@@ -1,0 +1,37 @@
+; ここにキャラ情報を書いてください
+[Info]
+name = "Billyxxxx"        ;キャラの名前
+displayname = "Billyxxxxx" ;表示されるキャラの名前
+versiondate = 11,22,2000    ;キャラの更新情報
+mugenversion = 11,22,2000   ;キャラが動くmugenのバージョン
+author = "ahuron"         ;キャラの製作者名
+pal.defaults = 1      ;敵としてでるキャラのパレット
+
+; Files for the player
+[Files]
+cmd     = 2003billy.cmd   ;キャラのコマンド
+cns     = 2003billy.cns   ;キャラのプログラム
+st      = 2003billy.cns   ;基本動作、必殺技、特殊ゲージ、-2、-3
+st2     = 2003billy2.cns  ;モード超必殺技
+st3     = 2003billy3.cns  ;表示エフェクト
+stcommon = common1.cns 
+sprite  = 2003billy.sff   ;キャラの絵
+anim    = 2003billy.air   ;キャラの動き
+sound   = 2003billy.snd   ;キャラの音
+pal1    = 2003billy2.act  ;キャラの色（最大１２個）
+pal2    = 2003billy4.act
+pal3    = 2003billy6.act
+pal4    = 2003billy.act
+pal5    = 2003billy3.act
+pal6    = 2003billy5.act
+
+pal7    = 2003billy6.act
+pal8    = 2003billy4.act
+pal9    = 2003billy2.act
+pal10   = 2003billy5.act
+pal11   = 2003billy3.act
+pal12   = 2003billy.act
+
+[Arcade]
+intro.storyboard = D:\MUGEN\extrastuff\add-ons\Intros&Endings\kof2003intro/Kof2003.def
+;ending.storyboard  = 

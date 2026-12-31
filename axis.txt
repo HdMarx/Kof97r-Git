@@ -1,0 +1,2 @@
+X axis: 40
+Y axis: 102

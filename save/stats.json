@@ -1,0 +1,292 @@
+{
+  "modes": {
+    "versus": {
+      "playtime": 912.09
+    },
+    "arcade": {
+      "playtime": 88661.4,
+      "clear": 155,
+      "clearcount": {
+        "robert": 7,
+        "chonrei": 1,
+        "iori": 43,
+        "kyo": 18,
+        "benimaru": 17,
+        "chang": 3,
+        "terry": 2,
+        "mary": 4,
+        "yuri": 2,
+        "ralf": 3,
+        "yashiro": 11,
+        "shingo": 2,
+        "kim": 28,
+        "yamazaki": 2,
+        "mai": 1,
+        "ryo": 5,
+        "maki": 1,
+        "chris": 5
+      },
+      "ranking": [
+        {
+          "score": 3916700,
+          "time": 905.73,
+          "name": "EDC",
+          "chars": [
+            "yashiro",
+            "iori",
+            "ryo"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 3
+        },
+        {
+          "score": 3374900,
+          "time": 1017.35,
+          "name": "DBB",
+          "chars": [
+            "iori",
+            "yamazaki",
+            "kim"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 5
+        },
+        {
+          "score": 3019100,
+          "time": 953,
+          "name": "DD ",
+          "chars": [
+            "ryo",
+            "robert",
+            "kim"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 4
+        },
+        {
+          "score": 2980700,
+          "time": 955.57,
+          "name": "EAB",
+          "chars": [
+            "kim",
+            "yashiro",
+            "iori"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 3
+        },
+        {
+          "score": 2962900,
+          "time": 963.38,
+          "name": "DBB",
+          "chars": [
+            "mary",
+            "chonshu",
+            "ralf"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 4
+        },
+        {
+          "score": 2960000,
+          "time": 884.73,
+          "name": "DCD",
+          "chars": [
+            "kyo",
+            "chonrei",
+            "yamazaki"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 5
+        },
+        {
+          "score": 2888700,
+          "time": 965.03,
+          "name": "A",
+          "chars": [
+            "chris",
+            "iori",
+            "kyo"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 3
+        },
+        {
+          "score": 2821300,
+          "time": 770.97,
+          "name": "DBB",
+          "chars": [
+            "yuri",
+            "mary",
+            "terry"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 5
+        },
+        {
+          "score": 2655400,
+          "time": 859.7,
+          "name": "CAA",
+          "chars": [
+            "kim",
+            "kyo",
+            "iori"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 6
+        },
+        {
+          "score": 2637200,
+          "time": 1139.53,
+          "name": "CBC",
+          "chars": [
+            "yamazaki",
+            "kim",
+            "yashiro"
+          ],
+          "tmode": 2,
+          "ailevel": 8,
+          "win": 8,
+          "lose": 0,
+          "consecutive": 4
+        }
+      ]
+    },
+    "training": {
+      "playtime": 0
+    },
+    "survival": {
+      "playtime": 3548.37,
+      "clear": 6,
+      "clearcount": {
+        "robert": 1,
+        "iori": 1,
+        "athena": 1,
+        "mai": 1,
+        "kyo": 1,
+        "yashiro": 1
+      },
+      "ranking": [
+        {
+          "score": 554500,
+          "time": 679.27,
+          "name": "25A",
+          "chars": [
+            "iori"
+          ],
+          "tmode": 0,
+          "ailevel": 8,
+          "win": 25,
+          "lose": 1,
+          "consecutive": 25
+        },
+        {
+          "score": 640300,
+          "time": 595.22,
+          "name": "CAA",
+          "chars": [
+            "kyo"
+          ],
+          "tmode": 0,
+          "ailevel": 8,
+          "win": 23,
+          "lose": 1,
+          "consecutive": 23
+        },
+        {
+          "score": 346700,
+          "time": 567.05,
+          "name": "DBB",
+          "chars": [
+            "mai"
+          ],
+          "tmode": 0,
+          "ailevel": 8,
+          "win": 16,
+          "lose": 1,
+          "consecutive": 16
+        },
+        {
+          "score": 368500,
+          "time": 507.15,
+          "name": "16A",
+          "chars": [
+            "robert"
+          ],
+          "tmode": 0,
+          "ailevel": 8,
+          "win": 15,
+          "lose": 1,
+          "consecutive": 15
+        },
+        {
+          "score": 217800,
+          "time": 577.52,
+          "name": "DCB",
+          "chars": [
+            "athena"
+          ],
+          "tmode": 0,
+          "ailevel": 8,
+          "win": 15,
+          "lose": 1,
+          "consecutive": 15
+        },
+        {
+          "score": 139300,
+          "time": 246.88,
+          "name": "A",
+          "chars": [
+            "yashiro"
+          ],
+          "tmode": 0,
+          "ailevel": 8,
+          "win": 6,
+          "lose": 1,
+          "consecutive": 6
+        },
+        {
+          "score": 194300,
+          "time": 375.28,
+          "name": "A",
+          "chars": [
+            "yashiro"
+          ],
+          "tmode": 0,
+          "ailevel": 8,
+          "win": 3,
+          "lose": 1,
+          "consecutive": 3
+        }
+      ]
+    }
+  },
+  "playtime": 93121.86
+}

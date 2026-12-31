@@ -1,0 +1,2431 @@
+;===========================================================================
+; Visual Kreations King AI Add-On, Copyright Visual Kreations & Friends 2001
+; File format based on Orochi Herman's Shadow Dio CONSTANT.CNS
+;
+; Not for copying or redistribution.  Do not modify.  Do not even view this.
+;===========================================================================
+
+; Garbage - Version 0.1
+
+;===========================================================================
+[Statedef 9999] ; By Yongming
+;===========================================================================
+;asd1240912h409124
+anim = 0;asoihdaiosdhaiosda
+;asoihdaosawdiophawiodhawiodhaiowhd
+ctrl = 0;awdoihawdioawhiadhwidhiodh
+;asipdhaosidaawdihawdioawhdioahdioa
+[State 9999, 1];awdoiawhdioahdioahawiod
+;asdopajsdopasdasodawdjioawoidwiodjw
+type = Turn;awdiohawdiawhdiaoawhdwiohad
+;asidphasidahsdiahdhadoiashoashaiodha
+trigger1 = facing != parent, facing
+;aspodjaspdajsdopsjdopasjdopsjdop
+;asdihasdiohasiodhasiodha
+[State 9999, 2];awodhiawiodhaiodhaioha
+type = Assertspecial;awodhawodhawodhia
+trigger1 = time >= 0;awduioawhdoawhdioawh
+flag = invisible;awdiohawdioawdioahdowhiawod
+;asiodhasodha812h4012h4awdijawdioawjdaw
+[State 9999, 3];wadoihawdioawhdioah
+type = PlayerPush;awdoihadiohwdadoiwah
+;asidaosasdiohasiodhaioawdjawdpawj
+trigger1 = time >= 0;awdoihawdiohadioawhd
+value = 0;awdohawodiawhdiawhioahioahaw
+;asdas09asjd09sdja90jawdpioawddaw
+[State 9999, 4];awdohiawdiohadoawhdioawh
+type = NotHitBy;awdoiawhdioawhioadhwioha
+;asdhas09dajs0d9sawdoiawhdioawhdioahdawi
+trigger1 = time >= 0;awdiohawdioawhdioa
+value = SCA;awdiohawdioawhdiowhda
+;asdpjasdajsdj9ajsd0
+[State 9999, 5];awdoiawhdaiodhawodia
+type = ParentVarSet;awdoiawhdoawihdaw
+;asjaspdjapdioajspodjasawdhioawdoawdawiodh
+triggerall = var(49) = 0;awdiohawdiohawia
+;asd9pashdas9dhaoidhadiohaoisdhaioh
+triggerall = parent, RoundState = 2
+;s0fhs0e9fhse90fsh0efsjefijei
+trigger1 = parent, command = "a"
+trigger2 = parent, command = "b"
+;asd9pashdas9dhaoidhadiohaoisdhaioh
+trigger3 = parent, command = "c"
+;asodjkasopdasopdasopdapodjaopdja
+trigger4 = parent, command = "d"
+;asd9pashdas9dhaoidhadiohaoisdhaioh
+trigger5 = parent, command = "s"
+;asidasiodjasidjadjasdiojdiojasd
+trigger6 = parent, command = "FF"
+trigger7 = parent, command = "BB"
+;asdiahsdioadoasdhoaidhasiodhaihas
+trigger8 = parent, command = "holdfwd"
+trigger9 = parent, command = "holdback"
+;asdoiahdioasdhioashdioshdioahosihdasioh
+trigger10 = parent, command = "holdup"
+;asiodhasiodhasiodahsoidajsoidajsodi
+trigger11 = parent, command = "holddown"
+;asihdaiosdhasoidhaosidhoaishodi
+trigger12 = parent, command = "ab"
+trigger13 = parent, command = "cd"
+;asoidhasodihasiodhasiodhaosihdoih
+trigger14 = parent, command = "z"
+var(50) = 1;asdiophasdioahsdiohasdio
+;asidhasiodhasiodhisohdioshiodhs
+[State 9999, 6];awiodhawiodhadoawidhaoihoawd
+type = ParentVarSet;asidophasdioahwiodhawoid
+;aspiodhasdhaiosdhaoshdioashdoiahs
+triggerall = parent, var(50) = 1;asdphasiod
+;asodihasiodhasiohaioshadoshiodhaioho
+triggerall = parent, RoundState = 2;asdiophasdioahsdioa
+;asidphasdiohasdihasiodhaihsdasdioahdoash
+trigger1 = (command = "a" && parent, command = "a")
+trigger2 = (command = "b" && parent, command = "b")
+;asidhasodiahsdioashdoiashdaoisdaosidjasoidasnodi
+trigger3 = (command = "c" && parent, command = "c")
+;asidhasiodasdoiasjdioashd0924j10294j12904j12904124
+trigger4 = (command = "d" && parent, command = "d")
+;01294120941j209jfd0912j4901j249012j49012j9014j290
+trigger5 = (command = "s" && parent, command = "s")
+;9-2j4129j41290me209md092e1092e9012eu2ue9012u09eu90u
+trigger6 = (command = "FF" && parent, command = "FF")
+;awd0ja09me0912310920914j209m09mas0d9sd09asd90ahsd90ah
+trigger7 = (command = "BB" && parent, command = "BB")
+trigger8 = (command = "holdfwd" && parent, command = "holdfwd")
+;lasdajs-9djas9djas90dja09m14024i14h12io412g424io24j29081j01e1j209
+trigger9 = (command = "holdback" && parent, command = "holdback")
+;lasdajs-9djas9djas90dja09m14024i14h12io412g424io24j29081j01e1j209
+trigger10 = (command = "holdup" && parent, command = "holdup")
+trigger11 = (command = "holddown" && parent, command = "holddown")
+;lasdajs-9djas9djas90dja09m14024i14h12io412g424io24j29081j01e1j209
+trigger12 = (command = "ab" && parent, command = "ab")
+;lasdajs-9djas9djas90dja09m14024i14h12io412g424io24j29081j01e1j209
+trigger13 = (command = "cd" && parent, command = "cd")
+;09h2490m09dhf90ashf90ahfiahasiofhanoqwifqwfhqwioqwhioq
+trigger14 = (command = "z" && parent, command = "z")
+;aosdkapsodkaposdkopasdpaosdapsodhapwaw[-0djawopdj
+var(50) = 0;apwdjawp9dahapwdhawpdoajo
+;awdiaoidawodijawoidjaawdjawopdjawopdjawopjdojwdopawj
+[State 9999, 7];asdijasodiahdioahsd
+;adoiandoiandioanasidhasiodhasodih
+type = VarSet;asdoihasdioahawdjopawpdawjdoawjdopawj
+;asjdapsidjaiosaiosdhaajwpdoawjdoawjdopawjdopaj
+trigger1 = var(49) = 1;asdioahsdoiahsdio
+var(49) = 0;aspdioaspasjdpojdopadjs
+;asoidhnaiosdhaawopdjawopdjawdawiohdawiodhawiodhaioda
+;aspidasiodhasiohaiodhawdpawojdopawdopajdawopjd
+[State 9999, 8];asdioahsdioahd;awdiawhdoawhdawiodha
+type = VarSet;asodihasiodhasdioahois
+triggerall = var(49) = 0;awdoiahwdoiawhdawod
+triggerall = parent, RoundState = 2;awdiohawdioa
+trigger1 = parent, command = "a";awdoiahwdoa
+;1d902h10d91d90j0912j901d901d12jd912jd901d12
+trigger2 = parent, command = "b";awodhiawd
+;aso9jdfasdja90sd9asjdasjdasj90dj90asd9asjd9a
+trigger3 = parent, command = "c";adhioawdioah
+;1d902h10d91d90j0912j901d901d12jd912jd901d12
+trigger4 = parent, command = "d";awdoiwdoiha
+;1d902h10d91d90j0912j901d901d12jd912jd901d12
+;asidhas8odhas9dja9dja90d9adj90adj9adj90a
+;1d902h10d91d90j0912j901d901d12jd912jd901d12
+trigger5 = parent, command = "s";awdiohadw
+;1d902h10d91d90j0912j901d901d12jd912jd901d12
+trigger6 = parent, command = "FF";awdiohawda
+;as-d9jas9-djasdja-dsa-dsjdaj0dsa-0dajdasdj-0a
+trigger7 = parent, command = "BB";awdoihawd
+trigger8 = parent, command = "holdfwd";awdioahwd
+;1d902h10d91d90j0912j901d901d12jd912jd901d12
+trigger9 = parent, command = "holdback";awdoiahwd
+;102aws9as9d90sd90asd90ashd9ashd9009jsd9sjd90jd09
+trigger10 = parent, command = "holdup";awdoiahwd
+trigger11 = parent, command = "holddown";awdoiahwdoia
+;09h1209dh1209dn1290d1029d0912yh09dy12d
+trigger12 = parent, command = "ab";awdioahwdioh
+;1dn120d1n20d12hd120h210h10d912h12h9012h901h1290hd
+trigger13 = parent, command = "cd";awdoahwdo
+trigger14 = parent, command = "z";awoidhawodia
+;awd0h291ej12d2j9d12j9-129-dh912hd12d912hd9-1hd
+var(49) = 1;awidhaw8ne1092e0129e9012ej012j290e2j
+;ashas90hasdhsadhsdhadhasdhakwdawdhawdw9adaw
+[State 9999, 9];asdihasiodhasiodhas
+type = Destroyself;asd90ahsd90ahw09hd90awd
+trigger1 = parent, ctrl = 1;awd9hd90ahd90awha
+;awd90awjd90awd90awj9awdwhadwahw90ahwd9hawdh0
+;===========================================================================
+[Statedef -3] ; By Yongming
+;===========================================================================
+;0912h49012j4912j4912j012j49
+[State -3, Initialization];124h
+type = Helper;1240h120412h914h4
+triggerall = roundno = 1;124h12o
+triggerall = anim = 0;12o4ih12io4h1
+trigger1 = NumHelper(9999) = 0;2io4h1oi2
+trigger1 = movetype != H;124hio12io4h1
+trigger1 = ctrl = 0;124hio12io4h1
+trigger1 = RoundState = 2;12h4oi12h4io2
+name = "Yongming's Trigger";ih124io12hio
+id = 9999;124iph124ioh124ioh2io4hio124
+pos = 1000, 1000;12hio4124h1oih2
+stateno = 9999;asdoihasdioahsdoi
+helpertype = normal;asdipahsdoash
+keyctrl = 1;asdpsdpiasidasiod
+;as09dh09h0913jd09123jd019j29d01j902j
+;===========================================================================
+;[Statedef -1] By Visual Kreations
+;===========================================================================
+;aw09dhaw0dhadwaasdpihoda
+[Statedef 102];asipjdaiopsjd
+;a9-whd9ahwd90ahd0asjdasjd
+type    = S;asodihasiodhasioda
+;awoihdawiodhaioasdioahsdoiahsdo
+physics = N;asiodhasiodhasiodh
+;aoihdoiawhdoiahwiodhapsodjapsojda
+velset = const(velocity.run.fwd.x), 0
+sprpriority = 1;asdjasdihasdoihsd
+;asoidhasiodhaoiasdiasdioahsdioh
+ctrl = 0;asdiohasdiosdioasdiohaioh
+[State 100, NoWalk];aoishdaiosd
+;asdiaohsdioashdioashdoiashd
+type = AssertSpecial
+trigger1 = 1;asiodhasiodha
+flag = nowalk;oasoihdaosihdioasd
+[State 100, DashSound];'asd9019901d
+type = PlaySnd;2109dh9012j019dj1209j
+trigger1 = time = 0;1029h4102h
+;aoishdoiashdioa12490124091asfam
+value = 3,4;a0s9fha09wfj0a9fjaw
+loop = 1;af08whaf0awfawfhfaw
+channel = 11;awfiahwfioawhfioaw
+[State 100, 1];awfiohawfioawh
+type = ChangeAnim;awfoiawhfoawih
+;asihdaioshdasihdoaasfasfs
+trigger1 = Time = 0;awfoihawfioa
+value = 100;afoihoishfoiashfio
+[State 100, 2];asfoihasfioashfoia
+type = ChangeState;asfhioasofihasf
+triggerall = RoundState = 2;asfihoasfoia
+;asoidasod8ahsdoa8hsdoa8shdoah
+triggerall = Var(50) = 1;asfioahsfoahisf
+;asiodhaiosdhasiodhaioshdaoihs
+triggerall = time >= 6;asfiohasofashfa
+;asdiahsdioah802h01240129j
+trigger1 = p2movetype = A
+;0ashdasdhadhoashdashdioshd
+trigger2 = p2bodydist x < 24
+;a9wh90h9009aj90ajwd0ahwd0a
+value = 101;asfihasofihasf
+[Statedef -1];asfioashfoashfioashfa
+;awoidhasiodhaioshdasfoihasfioahsfoiah
+[State -1, Flying Purple];lasfoihasfoihasf
+type = ChangeState;asfoihasfiohasfioh
+value = 780;lasoifhasofhasofhaawihdawidhawiodhawioha
+triggerall = RoundState = 2;asdoihasodiahdioahosihdasiodasiodhas
+;oaihwiohasiohioasgfiogasioasidhasiodhasiodhaiodhasiohadioashdio
+triggerall = var(50) = 1;asdiahsdioahsdiohdioashioahdioahoihd
+triggerall = statetype != A && var(7) = 0 && power >= 1000
+;apoooooooooooooooooooooooooooajjjjjjjjjsndalksdnaskldlknskld
+triggerall = p2bodydist x > 56;asoidhasiodhadasdiahdioashdioah
+triggerall = p2movetype != A;asdiphasdioashdihsiodhasiodhioha
+;oaposihfaioshfioashfioasiofhasifhasifhioashfiohiosfhahosiaf
+triggerall = power >= 1000+life;awdiohawiodhaioawhioahdioah
+triggerall = random < 750;awodihawodhawdiowhdioahwiodaiodwad
+;oaposihfaioshfioashfioasiofhasifhasifhioashfiohiosfhahosiaf
+trigger1 = ctrl = 1;awdohiawdioawhdioahioahdaohdawiodhaodh
+[State -1, Johnny Red Green];asodhasodihasodihasodihoiha
+type = ChangeState;asodihasodhasdohasodasodhasiods
+value = 770;asdoihasdioashdasdioashdiohaiohsaiodh
+triggerall = RoundState = 2;asipdjasiodjasiodjasiodja
+;osafipashnfipasnfipasfmasipfapishfaipsfhpashf
+triggerall = var(50) = 1;asdouiahdoiahsiodasiodhiosha
+;oaiapsfpashpansidfasghdioasdaoiweaowifanxioc
+triggerall = var(7) > 0;asdasjdaopsdjaopsjdopasj
+triggerall = random < 300;asdoihasdiohadiohasdiohd
+triggerall = p2movetype = A;asdiohasdoaihsdoihaodiha
+;oasawiawoawioawioawioawioioawioawiowioawioawio
+triggerall = p2bodydist x < 16;asdiohasdoaihsdoihaodiha
+triggerall = backedgebodydist > 56;asdiohasdoaihsdoihaodiha
+;zzzzzzzzzzzijasoidfjasdjioajsiodjasidasjdioasjiodjaosidja
+trigger1 = stateno = [150,153];asdiohasdoaihsdoihaodiha
+;Illusion Dance B;asdiohasdoaihsdoihaodihaaisdaiodhas
+[State -1];asdiohasdoaihsdoihaodihaaw]dasdasdas[pdkas
+type = ChangeState;asdiohasdoiahsdasdiohasdoaihsdoihaodiha
+;oaoiwhoiwiiiiiiiiiiiiiiiiiiiiiiiiiiiawoijdaiosjiod
+value = 3000 + ((Var(7) > 0) * 500);asdiohasdoasodhiasdioha
+triggerall = Var(50) != 1;asodihasiodhasidhaihasdhasdhasid
+triggerall = power >= 1000 && command = "Illusion Dance B";asoidhasiodha
+trigger1 = statetype != A && ctrl = 1;asoidhasiodhasiohaiodhasihaio
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;oaf8a0hfnaw0fnawipfawnfpoawmfpoawfawhfpoawfhpoawfpfnawfoawnasdasda
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;o8qoiqnoinaoisnawwoaiwdimaowidmioawmdioawdhawiodhaiowhdioahwdasdasd
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;oaf8a0hfnaw0fnawipfawnfpoawmfpoawfawhfpoawfhpoawfpfnawfoawnasdasd
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+;ogaaaaaaaawoirabwiorabowiraobiorwbaiobaiboriabaomdisma!
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+[State -1, See-Saw of Doom];asdioahsdioashdiasdiasioahdioahioha
+type = ChangeState;aishdioashioashioashiohdsodihsodhisodhisd
+value = 760;asoidhasiodhasidhasdasidhasdasiodhasdasidhhdasdhaoih
+triggerall = RoundState = 2;asodihasiodhaiodhaiohiodhaiohohiaoa
+triggerall = var(50) = 1;asdiohasiohaioshadihsiodhioashioaha
+;oapwoajpwojdopawjdopjadjwjopdwpdjawdojawdiopoidhawiohdioawhda
+triggerall = var(7) > 0;awiorhawiornad90awjd09ajw09djaw90dj
+;oawidnaanklsdawdawd9-awdjaw-dawmd-awmdawdmaw-dawmd-0awmd-0amaw-0d
+triggerall = random < 300;awdiahwdioawdn0aw9da09dawd90amd90adma
+;ogaaaaaaaawoiapsjdpajsdopajsopdawoidhawiodawdiowhdioaha
+triggerall = p2movetype = A;awdoiawdioawdnawiodnwiodnawiowna
+triggerall = p2bodydist x < 16;awdioawhdiawhdiawhioahdioawhioah
+triggerall = backedgebodydist < 24;adoiawhdioahdioawhoadhawoihawoi
+trigger1 = stateno = [150,153];awodihawiodhawiodhaiodhiohadioawh
+[State -1, Funny I didn't see this];awiodahwdiawhowhdoawhdioawhioa
+type = ChangeState;awdioahwdioawhdiawhdioahdiohdoiawodihaioahoiahoia
+;oasidphasipdhaisdiahsiodhasidhioahsadawjdawopdjawopdjawodjaopdajdop
+value = 245;awdiawhdioawhdoawinaw0daw09dma9mdwapiodmawiopdmawopdmawpm
+triggerall = RoundState = 2;awidhwiodhiohdiohadioawhioawdiohdwioh
+;aspdijaspdjapsdjaawdohiawdioawhdioahwiodhawihaiohawiohawdhioad
+triggerall = var(50) = 1;asidhas0dajsdasmdiopasmpdhasdipshpds
+triggerall = var(7) > 0;asdiophasndioasjiadsioadhsiodhsiohoidhaio
+;oasdipajsdpiojaspawdhioawdhaiodhoawdhoadhawihawiohodhawodihada
+triggerall = statetype != A;awdiohawdiohawoiawhdioawhdioawdioadw
+triggerall = random < 300;awodhiasiodhaiohwdiodhaoihaiodhawiodhaioa
+;asoidhasiodhaioshdioadioahsawdopawdpoawhdpawhdpawhdawihwpidhawipdhawipa
+triggerall = p2movetype = A;awdiohawiodawiodhawiodhdiowhaiohdioahoihdw
+triggerall = p2bodydist x < 32;waipdhawidhaiodhaodihawiodhaiohwdiohadowi
+;asoidhasiodhaioshdioadioahsawopdjawdopajdopwjdopawjdopajawpojawpoajp
+triggerall = p2bodydist x > -20;asodihaiodhwioawhdowhdoawdwodhawoih
+triggerall = p2statetype != L;asdoiashdioahsdioashdioadoah
+;aasidhaosmdaoimoiooooooooooooooooooooawfioawhfoawhioawawiofhawioha
+trigger1 = stateno = [150,153];asodihasodhaiodhadiohasdo
+; Illusion Dance D;awfioahwfioahfioawhfioawhiohfwiofwofihwioa
+[State -1];awfoihawiofhawoawoiafowfhowfowhifoahfwiofhawio
+type = ChangeState;awfoiawhfawhfahfawhowahfoaiowhf
+value = 3005 + ((Var(7) > 0) * 500);afuioawfuawhoawfhiwhfwoih
+triggerall = Var(50) != 1;awfoiawhfioawhawhfioawhioawwofihawfioha
+triggerall = power >= 1000 && command = "Illusion Dance D";hawoifhawoih
+;aapasjpdoajspodjaposjdasopdasdosjojapjasodjasdjasdjasdjapsodjapsodja
+trigger1 = statetype != A && ctrl = 1;asdiohasdoashdiohdhasdhasiodhaioh
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;aspodjaop9-wrjpmbkxlmklmklkkkkkkkkkkkkkkkkkkkkkkkmsdlfkmsdklfmsdkl
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;aspodjaop9-wrjpmbkxlmklmklkkkkkkkkkkkkkkkkkkkkkkkmsdlfkmsdklfmsdkl
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;aspogabauaaaaoiajioaaioajoiajoiajioajawa8rahworawoinwodiamnwiodm
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;aspodjaop9-wrjpmbkxlmklmklkkkkfafasfaskkkkkkasfjasfkkkmsdlfkms
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+;aspodjaop9-wrasfihoasiofhasiofhioashfiashfiahofhafihfohiasfhasiaoi
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+[State -1, Can you say I don't like you?];asodhiasiodhasdasiodh
+type = ChangeState;asdiohasiodhaishdihasiohdiashioashioaahdas
+value = 800;asodihasiodashodasiodhioashodiashdioshdiohasiodhas
+triggerall = RoundState = 2;asdiohasiodhasiodhadhasiohaoihaaioh
+;poiujew9tu90u9052039u59023u904390480234902890429023asdpijasiopdjas
+triggerall = var(50) = 1;asdoihasdiohadioshdioshdoshdsiodhohid
+;a034029340923049239042093409240923904230942309420394029349023094
+triggerall = statetype != A  && p2bodydist X < 10;asdiohasiodasiodasioda
+;012490124901240912401929041290412904109240921490124902149012490asdasd
+triggerall = stateno != 100 && (p2statetype = S || p2statetype = C) && p2movetype != H
+triggerall = p2bodydist x > -20;asiodhasiodhasiodhasdhasiodhaidhiodhaod
+triggerall = p2statetype != L;asdiohasodiahoinw01ne9012n0e912n0e91n209e
+;-0124124124124124-148129041209484902490128412l21129je1290je1029je019j
+triggerall = random < 500;asd90has90dasn0d9asnd90ashf09ahw09rha0wfa
+trigger1 = ctrl = 1;aws0dh091901209dh1902hd9012hd190hd190h09h9012h091h
+[State -1, Tenebrous only updated my Gouki, not made it kthx]
+type = ChangeState;asfhaw0f9awhf0awm091hd0912hd091hd019h2d0
+value = 850;9j90fj90q3jf90q3hf9hw09efhsh09fsje90fjs90fjse9j
+triggerall = RoundState = 2;asf90has0fahs0fash0f9asfasfasfasfas
+;fawidpahwiodhawiodhioadmawiodjawiasf9has90fhas90fjafafahafwafaw
+triggerall = var(50) = 1;awfwa0fhaw0f9awhf90awh09f90fjascansioon
+triggerall = statetype != A  && p2bodydist X < 10 ;Near P2asodihasiodahsiodha
+;foaihfoiawmaoialetlailevliahlieary8oust ipiwajdpaowasdp0asudspidasidaisda
+triggerall = stateno != 100 && (p2statetype = S || p2statetype = C) && p2movetype != H
+;-01asdfhasiodasniodasdoagwuorgaw8orya8o34ho3irh238fnasuifashriuguasdasda
+triggerall = p2bodydist x > -20;aspdihasidohasdiohasdsdaosjdopasjdpasojdopasjd
+triggerall = p2statetype != L;asdaishiohdasiodhoidhsiodhasiohadohadioashoidh
+triggerall = random < 500;asd[oasjdsjpdjasodjasdopajdopasjpojspodjasopdj
+;abuoabaowbawaoidontoufuiduculiahwrilhailloaorkaworjh
+trigger1 = ctrl = 1;asdihasidoahsdioashdioashdaioshdaosidhaiohsd
+;Silent Flashashidahsiodhasiodahsodihaoidhaosidhiohsdaiohoih
+[State -1];asodihasdioahsiodhasiodhaioshioashdioashdioahdoshi
+type = ChangeState;ashdioashdioashdioashdiohdioashdohids
+value = 3100 + ((Var(7) > 0) * 500);asidhoasiodhasiodhaiodhdioash
+;fasipdoahsiopdamsiodashdiohaoioicnorapasodihasodihasiodhaiodhodias
+triggerall = Var(50) != 1;asdiohasdiashdishioshdiashasdhashdioaha
+triggerall = power >= 1000 && command = "Silent Flash";asdoihasdioashdioa
+trigger1 = statetype != A && ctrl = 1;asidhasoidhasiodhasihaiohadioasioahd
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;fapworuaw09ruaw9prp9aw9p49p218p419p4j12np41m49p12jp194j12491jasdiajsd
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;fapworuaw09ruaw9prp9aw9p49p218p419p4j12np41m49p12jp194j12491jasdahiosda
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;fapworuaw09ruaw9prp9aw9p49p218p419p4j12np41m49p12jp194j12491jasdioahsdoi
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;fapworuaw09ruaw9prp9aw9p49p218p419p4j12np41m49p12jp194j12491jasdaosdad
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;fapworuaw09ruaw9prp9aw9p49p218p419p4j12np41m49p12jp194j12491jasdhioadhio
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+[State -1, This is a comment];asdiohasdioahdioashdoiashasiodhasidhsodihoah
+type = ChangeState;asdoahsdoiashdioashiadiahdioahdiohsoihoihadioashd
+value = 120;asdiohasdiohadioshaoihoasihdioahdoiahsdhasdohasoidhoasihd
+;fapworuaw09ruaw9p-294u1-294j12asdasdhasiodhasiodhasoishaioshaiodhs
+triggerall = RoundState = 2;asdioahsdioashdioashdoahdasiodhasidhasiodha
+;fapworuaw09ruaw9prp9aw9p4asdiahsdioasdhioahsdiohasoidhaosihdaosihd
+triggerall = alive = 1;asdiashdioahsdioahdioashdioahdioshdiohdsdosihd
+triggerall = Var(50) = 1;asdoajspdojapwodjpaowjdpawodpawojdpawodjpojawdpo
+;fgabwerouiawor8214u012941j2awdihwdioawhdioawhioahwiodoahawiodhwiohwiohd
+triggerall = p2movetype = A;asoihdasiodhaioshdaioshioasdasiodhasidhaodha
+;fgabwerouiawor8214u012941j2asodiasiohasiodhaioshdioahoashahioaodhidoihas
+triggerall = p2statetype != C;awdoihawdawhdiawhoadoawhdoaihwiodhawioa
+trigger1 = statetype = S;adjawdiojawiodaiowhdahodiawdwadioahowhid
+trigger1 = ctrl = 1;adoiawhdioawhdiahwidhawiodhwiohaiowhadiowhdioahohdaw
+;Mirage Danceawdoiawhdioawhdioawhawidhawiodhaiodhiodhdiohawoaihwd
+[State -1];awoidhawodhawodihawioahdoawhdawiodhwiodhawdiowhdiohoih
+type = ChangeState;awdoiawhdioawhdioawhioadawiohdoihwoaidhawiodhwiodhoaiwh
+value = 1600;awdoihawdiwhioawhdioahioadhwiodhawidhaiohwiodhwidaowhdoiawh
+triggerall = Var(50) != 1;awdiohawdiawodiawhdiohodihodiawhdoahoawidhowhidid
+triggerall = command = "Mirage Dance";awdioawhdioawhdioawhioahdioahdawiohaod
+;-2149-41mopfmdsfpo,aspofahs9124-124912-49124-194-`-awdipawdjpawdjwpaoj
+triggerall = p2bodydist x < 30 && p2statetype != A;awdoawihdoawdhioadhwaodhiw
+trigger1 = statetype != A && ctrl = 1;awdoawihdwiodhawiodhawidhawioawioda
+;in12iofoihsafiou40189u09u90joifmodisf0394u1092j09ja09a0ja90ja90a
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;megapojaepfoaw90au400afjafaphsousudoianionoicaoiheaiooeatoihsoih
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;megapojaepfoaw90au400afjafaphsousudoianionoicaoiheaiooeatoihsoih
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;megapojaepfoaw90au400afjafaphsousudoianionoicaoiheaiooeatoihsoih
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;megapojaepfoaw90au4a0afjafaphsousudoianionoicaoiheaiooeatoihsoih
+;in12iofoihsafiou40a89u09u90joifmodisf0394u1092j09ja09a0ja90ja90a
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;in12iofoihsafiou40189u09u90joifmodisf0394u1092j09ja09a0ja90ja90a
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+[State -1, Give it a go, then turn around];awdiohawdiohaioawhdiohawiod
+type = ChangeState;awdiohawdioawhawhdiawhiawhiadhwhoiawhiodhoapjsdpja
+value = 131;adiohawdioahdiohwiohwohdwoihiohdwioadaiohawodihdoiwoawidh
+;ih48ofahiafioahfoih35830o1h1ionawdoiahdioawhioadhwiodhawiodhiowhadioa
+triggerall = RoundState = 2;awdiohawdioawhdiawhioahdioawhoihdwiodwhio
+;aspodjaopsdjpasjdopasjdasjopjdopjdopsjdpasjdopajawdioawhdioawhdawiodhdowi
+triggerall = alive = 1;aoiwhdaiowhdoawhdoawhoawihawdwiodhwidhioadhihoh
+;ih0921u4092j4012j04j12049j1jaasdasopdjasopjadopasjdoasjopdjsopdj
+triggerall = Var(50) = 1;asdioajsioasjdioashiashdiohdohdasodiash
+;ih48ofahiafioahfoih35830o1h1ionaspodjaspdjaspdojasopdjasopjaopdjaspdojasp
+triggerall = p2movetype = A;asdiohasdioashdashdioahdioshdiohdsohdodihaodiash
+triggerall = p2statetype = C;asdouahsodashdiashdioaoiadhasiodhdiohaosdhaos
+;dontoaiunfoaiwfoawfioahwoasdpoasjdopasjasopdjasopjaopdjapdosjopasjaspjapo
+trigger1 = statetype != A;asodihasiohaidhasidhoashadhasidhosdhasdhioahdia
+trigger1 = ctrl = 1;asdiawiodhawiodhawdwiodhoidhwiodhawiohaiodhaioawiohawdio
+[State -1, Jumping Jack Eats Rabbit];awdiohawdiawhdiawhdiowhdioahdioawhiodh
+type = ChangeState;awdioawhdioawhdawhdioawhdiohdwhaoiahdiwadhoih
+value = 700;awdhioawoidhawiodhawdoaidhawiohaiodhodhawiodhawiodhoiahwdio
+;iaeapietjhpaejrpawjrpoawjrpaopdawjpodawpodawopdjawodawjpdoawdpawjd
+triggerall = RoundState = 2;adiohawiodawdiawodihawodhawdiohadiowhiodhaw
+;iaw9rapwrjapojapwodjpoaawdpioawjdopawjdopajdawopdjawpdoawjdopwjdopd
+triggerall = var(50) = 1;awdawidaowihdawiodhawiodhawiodhaiodhaoiwhiowha
+;iaaskpfjapsifapsjfpajspfoajspfokawdpoawdpojwopdjpwodjpawjdpoajwpdjoawpodj
+triggerall = statetype != A;awdiohawdiohawiodhawiodhawiodhaiodhawiodhaiohd
+triggerall = p2movetype = A;awdiohawdiohawodiawoidhiodahwiodhawoidhoawi
+;ia09u12j49j124124jpo124po12k4p12k4p1awdjawodpjawdopawjdpoawdjaopwkdjpaw
+triggerall = random < 200;awdiawhdoiawhdoawidhoihdawihdoaiwhdiahwdoihaoihd
+;asindasiodamsiodmasiodmaoisdhaiosdhawpdihawoidhawdiohawiodwodihawodhohia
+triggerall = stateno != 300;adoiawhdioawhdioawhdioahdiohoidhodiwhdoidw
+trigger1 = ctrl = 1;awdoihawdioahdoiawwdnoiwahdoiahwdioawdnaiowdnioawnd
+;aasodja9sdkas9dkapskdawjdioawodihawodhaoiwdahwiodanwiodnaiowdnioawndo
+trigger2 = stateno = 100;awoidhawiodawodiwadoiwahdwioahdioawdhawodhoaiwhdoa
+;Trap Shotadihdioawhdioawdwnodiawdawhodawhoiawhdiahioahwiodhwohdoahwoahwad
+[State -1];awdiohawiohaidhawidhawdhawdhawdhawdhawidhoawdiawhdoidhohoia
+type = ChangeState;awdiohawiodawiodhawidhawidhioawhdioadoawidhiowdhoiwhaoi
+value = 1300;awdiohawdioawodhawodhoawdoiawhdioawhiodhawiodhoaidoawhdoiah
+triggerall = Var(50) != 1;awdawiodhawiodhawidhawidhawiodhwiohawodhw
+;acimtnaoisnodiasslithliaiwhdoiawhdiwhodiwhdiowhdoiawhdioawioahda
+triggerall = command = "Trap Shot";awdiohawdiohawohadioawhioawhawiodhaoi
+trigger1 = statetype != A && ctrl = 1;awdoihawiodhawdiohawodihwodhiaoida
+;asdp9asp9dajsdpajsdpoasdaos,dapsodasjdopasawdoawhidioawhdioawhdoiahwodiha
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;aawsporausp9rsjpaojapodmopsdmaopsdopasdopsdopasdhspdhasdhasdjosdjopj
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+;aawsporausp9rsjpaojapodmopsdmaopsdopasdopsdopasdhspdhasdhasdjosdjopj
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;aawsporausp9apsjdapsdjpasojdsjdpsadjsapdjopdjasopdjojopasdopajsdop
+;aawsporausp9rsjpaojapodmopsdmaopsdopasdopsdopasdhspdhasdhasdjosdjopj
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;aawsSadasdpadmopsdmaopsdopasdopsdopasdhspdhasdhasdjosdjopj
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;aawsporausp9rsjpaojapodmopsdmaopsdopasdopsdopasdhspdhasdhasdjosdjopj
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+[State -1, Sheets of Blue Paper];awodihawiodhawiodhawiohadoiwahdoi
+;aawsporausp9rsjpaojapodmopsdmaopsdopasdopsdopasdhspdhasdhasdjosdjopj
+type = ChangeState;awdiohawdiohawodhawioawhdoawidhaoidahoaihwdiowh
+value = 740;awoidhawiodhawiodhaiodhawidawdioawdhawiodhaiodhoiwhdoih
+;asdpoasjpdojasdpoakspdoaawdhawiodhawiodhawodiawndoiawhdoiwahdoia
+triggerall = RoundState = 2;asiodhasiodhaisdnaiodahsdoiashiodh
+;asidasidajsoidamsioa!!!!!!!!!!!aspdapwdjpawdjapwodjpawojdpaojwdopaj
+triggerall = var(50) = 1;awdoiawhdoiawdnawiodhawdoiawhdiohioahoi
+triggerall = statetype != A;asodihasiodnasdoasidhaiosdansdoiansoda
+;asidhasiodnasdioasdhaiosdasiodnsiodhasodshaodishiodasnodiashdoiasdhaion
+;asiodhasiodnaiosdhaoihdioawhodiahwoidhaiodhawiodhawhaiodhahwaiodhwod
+triggerall = p2bodydist x < 32;awduiohawodhawodawhdhawodawiodhawiodhiowh
+;awiopdhawiodhawoidhawiodhawidhawidhwiodhwadwiodhwiohwaoiwhaoihowiadohiw
+triggerall = p2movetype = A;awdoiawhdoiawdwiadhoawdhwiodhawiodhiwhadioh
+;asdpoasjpdojasdpoakspdoaiahwdiohawoihdadawodihawiodhawiodhawoidhaowida
+triggerall = random < 200;oaiwhdioawdhioawdnawiodawhdioawhdiohdoiahdioahoi
+triggerall = stateno != 300;asdouiahwodawndoiwahdioawhdioawhdioawhawiodhio
+;asdpoasjpdojasdpoakspdoawaodhiawdoawihioahwdoiahdoaiwhdoawihdoaihwoidha
+trigger1 = ctrl = 1;awiodhawiodawdiowhdioandwioadhawiodhawiodahiodhwiodhaiow
+trigger2 = stateno = 100;awdihwadoiawhdioawhiohdowidhoihawiohaoiddoiwhio
+;asdpoasjpdojasdpoakspdoaawoidhawiodhawiodandoaidhawiodhawiodhoaiwdoiha
+;Venom Strikewawdihawdiawdiwjadiowjdioawjdioajdiojdowidjawiodjwoidjdioj
+;asdpoasjpdojasdpoakspdoaawjdoawpdjawpdowjadopjdopawdjwopjawopdjawopdjwpo
+[State -1];awdioawhdiowdwnaodiwahdoawidnawiodhawiodawodihawiodhawiodhioawh
+;asdpoasjpdojasdpoakspdoaawhodiawhdioahdiowhdohdowhdiowhdiowhdowhioawhoi
+type = ChangeState;awidawiodhawiodhawiohaiodhaoipijsafiajifajsfiajsf
+;asdpoasjpdojasdpoakspdoaaoihfioawfhioafhioahwiofhawoiawhfiawhioahioahfaw
+value = 1000;afohiawhfioawhfioawhiofwiafhwfhoawfhioawawhfiohioafoawfhoiho
+;asdpoasjpdojasdpoakspdoaawfiohawofhaofiwhfiohfoaifhwiafwoaifhawiofawoiho
+triggerall = Var(50) != 1;awiodfhawidhioahwiohwioadioawhoidhoawidhioawdoihw
+triggerall = numproj = 0;awiodhaiodhaiodhawihaiodhawiodhoiawhdihoiwdhoiaoh
+;asdpoasjpdojasdpoakspdoaasopdjaopsdjaopsdjaopsdjopasjdopajsdopajsopdj
+triggerall = command = "Venom Strike";asidhasiodhasiodhoashdoasihda
+trigger1 = statetype != A && ctrl = 1;asdoihasdioashdoiahdoshdasiodhsohid
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+;basopdjaspodjopasjdopasjdasjdopjopajopjpdasjoajpdajspdjapo
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+[State -1, Johnny ate Momma's Pie];apshdiasohdioasdhnoishdaoisdhioh
+;bet yoiashdaiosjdoaisjdioasdjioajsdioajsoidjasiodsiodjaiosjd
+type = ChangeState;asdihasdiohasdioasdioasndioshdioashdoashodiha
+value = 225;aiowhdaiowdmnawoidhawodwhaoiwhioadhoiahwiodwadoiwha
+triggerall = RoundState = 2;awiodhawoidhawioawhdiowdawidhwoid
+;asodihasiodahsodhasodhaoisdoiashdioashdawduioawhdioahdioawhodih
+triggerall = Var(50) = 1;awiodhawiodhawiodhwoidhaiowdhidhwiodh
+;asodihasiodahsodhasodhaoisdoiashdioashdawkodawkpdoajwopdj
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42awiodhawoidha
+triggerall = p2bodydist x < 12;awdohawdoiawhdioawdnawiodhawiod
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42awhdoiawhdaio
+triggerall = p2bodydist x > -20;awodihawodiwadawiodhioawdoai
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+triggerall = p2statetype != C;awoidhawoidnawdoiawdoihnd
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+triggerall = p2statetype != A;awdioawhodwandiownadioawn
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+triggerall = p2movetype != A;awidhawiodnawoidanwiodan
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+triggerall = statetype != A;awdiawhdiowndoiawndoiand
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+triggerall = random < 500;awiodhawdioawndioawndawiondaw
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+triggerall = stateno != 300;awdoiawdoiawndioawndioan
+triggerall = p2statetype != L;awiodhnawiodnawoidawnod
+trigger1 = ctrl = 1;awidawoidawnodiawndoiawdnoawidnawiod
+;aaw-9ruaspodjasopdjapsodam,opsdaOP!POJpoJMsopdmaspoda
+[State -1, Merry Christmas and a Happy New Year];awdoawodia
+type = ChangeState;awiodhawiodawnodiwandioawnioadnwadawnoi
+value = 235;awoidawiodawndioawndioawnoaidnwoiddiowndaoindwoai
+triggerall = RoundState = 2;awiodahniodnawoidnawiodnaion
+;aaw-9ruaspasdajsdopamsdopasawdioawoidawdiawndiowndiown
+triggerall = Var(50) = 1;awodiawdoiawndoawidnawiondawiodna
+triggerall = p2bodydist x < 16;awoidnawodiawndoawindwoaidna
+;sasipdajspdjaspodasmdpa,saopwdjapiwdhaophdioawhdiohaiodhawiodah
+triggerall = p2bodydist x > -20;awodihawiodandoawidnawiodanwo
+triggerall = p2statetype != A;awodihawdioawndioawdnwioadnawiodna
+;aaw-9ruaspasdajsdopamsdopasawpodjaopwdjawpodjawopdjawopdwjaopawj
+;REIROMREIROMREIROMREIROM;awdoiawhdioandoiawdnoawidnawiodnawiodn
+triggerall = statetype != A;awdoiawndoawidnwoidwahdowaidawndoiawnd
+;aosuihdoasihdaosidmasoidaawdoihawodihawoidhaowidhaiodhoawdhoiawhdoi
+triggerall = random < 500;asoidhasiodansoidhawiodhaiowdnawiodhawodi
+triggerall = stateno != 300;awouidawodinawiodanwodianwodianwoidna
+triggerall = p2statetype != L;awdoiawhdoawidnwaoidnawodinawiodnioawnd
+trigger1 = ctrl = 1;awdoaiwdhwoidnawiodawhodiawdnawiodndioadnawiodnoi
+;asoidhasdoiasndoiasdahOI!H!!;aoiwhdoawihdawdnawiodawdnwoadnawiodnaw
+;Double Strikeoihaosidasoidhasoidasiodasndioadoasidaiosdnaoind
+[State -1];oihawoiawnodfiawhdfoiawdnawoidhawodihawdoiawhdoiahwioa
+;asoidhasdoiasndoiasdahOI!H!!awdhawdawhdioawhdioawhdoihdioawhioha
+type = ChangeState;awoihdawiodnawodiawhdowiahwaiodhawiodhaiodh
+value = 1050;aoiwhfioawfnwioafnwoaifnaoifwnaofinawfionfownawa
+;-03k34k104k1024-14k212k412-4k124kawfiawhnfioawfnawiofnawoiawnf
+triggerall = Var(50) != 1;awifhioawhfawiofnaiofniofnwiofwniofawniofa
+triggerall = numproj = 0;awiofhwaofiwnafawiofaiofanfionfioawnaiofnawio
+triggerall = command = "Double Strike";aowihfaiownfaoifnaoifnaofin
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdjawfjapiofjwiopj
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42awiaoifhaiofhwaiof
+trigger1 = statetype != A && ctrl = 1;awofhiawiofawofinafioawnaofinwfoi
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdjawfhioaiofaw
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42ajfopiajwopfjaopwjf
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0;aio
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0;awifpj
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdjpioawfhawfioahafiowh
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdjafafwafawf
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdjawfoihawfoi
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42awofhiawofhawofhiaw
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdjawohfawiofhaf
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42aoihwfoawhwiohwoafiha
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42awfhoawohif
+;Mirage Kick Aawihfioawhfiofhioahoaihoafhwiofhaiofhawowifha
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoas
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+[State -1];awfhioawfoawoihofiaawifhawiofahiofahioawhfiowhfioah
+type = ChangeState;aofhiawiofhaiofhawifhawifawihawfifhawhawio
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoas
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+value = 1400;awiofhawiofhawiofhawiohaiofhoihawfiohfiowhfio
+triggerall = Var(50) != 1;awfiohawiofhawiofhawiofhofhiwiowfha
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoas
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+triggerall = command = "Mirage Kick A";awoifhawiofhioawhf
+trigger1 = statetype != A && ctrl = 1;awfawahiowfhawfoiwh
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoas
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+;aaw-9ruaw9rjawopjopjawopajdwopdjwopdjawodjawjwojwaopdj
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+;aasdp[ias-0di8-024uj120j412k2k420212u14uj1412j42
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoasaiwhdoaishdioah
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoasasdpojasopdjasdopja
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoasaosidaosidjaiosjdioj
+;asdasudasu9-dasdjasdapojsopdjasdsodjsojsaodjasdjasdjadmk.mdklvdhvodgvuios
+;aaw-aspodjasopdjasopdjasodjaodjaspsodjoasawpdjawopdjopawdjopawjdopawj
+;asdasudasu9-dasdjasdapojsopdjasdsodjsojsaodjasdjasdjadmk.mdklvdhvodgvuios
+;asdasudasu9-dasdjasdapojsopdjasdsodjsojsaodjasdjasdjadmk.mdklvdhvodgvuios
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+;asdasudasu9-dasdjasdapojsopdjasdsodjsojsaodjasdjasdjadmk.mdklvdhvodgvuios
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+;asdasudasu9-dasdjasdapojsopdjasdsodjsojsaodjasdjasdjadmk.mdklvdhvodgvuios
+[State -1, Can you run through a meadow naked?];aoihfaowihfioawhwioa
+type = ChangeState;awfiohawofiaiohawfiohfiahiawfhoihfiowhfoawihoia
+value = 200;awfiohawofhawiohawfiohfawohafiowhfwhafiohafhaohoahoawifh
+;aspodjasopdjaosjpoajsdaopsjdopajopsjawifhioafiowfoiahwiowiofhwafa
+triggerall = RoundState = 2;paowf]a[wf]aw[fa]f[awf][waf][awf]aw[f][a
+triggerall = var(50) = 1;a[fa[wfaw]faw[fa]w[]a[wf][aw][faw[]faw][
+;aspodjasopdjaosjpoajsdaopsjdopajopsjawopfawjkfoafaw]fawafawfawfa][
+triggerall = statetype != A;awdioahwdiohwiodhwohdioawhiodhwadhwoi
+;aspodjasopdjaosjpoajsdaopsjdopajopsjawidhawiodhiodhaiodhawiodhawiodh
+triggerall = p2bodydist x < 18;awfhouiahwfioawhawhfioahwhfoahioaw
+;aspodjasopdjaosjpoajsdaopsjdopajopsjaoirhoaihoihoiahsoihdoahisdoih
+triggerall = p2bodydist x > 12;awfiohawfiohfioawhfiawhoaifawiofhawio
+;aspodjasopdjaosjpoajsdaopsjdopajopsjawfhioawfiohfioawhfioawhiohfwa
+triggerall = p2statetype != A;awoifhawoifhaofiawhfioawhifhwiofhawioha
+triggerall = p2statetype != C;awfiohawfiohfioawhioawfhiofhaifhawiohw
+;aspodjasopdjaosjpoajsdaopsjdopajopsjawd]a[wdaw][daw][daw][d]a[wd
+triggerall = p2statetype != L;awidaiwdhiowdhaoihdawiohoihoihwd
+;aspodjasopdjaosjpoajsdaopsjdopajopsjawdpowpdawjpdojdopawdjpaojdapoj
+triggerall = random < 600;awiodhawoidhoawidhoaidwandioahadioahwiodhai
+;aspodjasopdjaosjpoajsdaopsjdopajopsjjfpajspfajspofjasopfjpaojopfj
+triggerall = stateno != 300;asifaiosfhioasfhiohfofnsoifnaiosfiosm
+;aspodjasopdjaosjpoajsdaopsjdopajopsjasfpoajsfpasfjmspfomfopmaf
+trigger1 = ctrl = 1;asdihasiodhasiodhasiodhasasiodhsiodhsiodhasiodhas
+;aspodjasopdjaosjpoajsdaopsjdopajopsjasohiasiodhasodiasiodahsiodhs
+trigger2 = stateno = 200 && AnimElem = 4, > 0;asihdaioshdaoishdaoishdoaih
+;aspodjasopdjaosjpoajsdaopsjdopajopsjfaowrjpaasdasdjapdjsopjapdojopj
+trigger3 = stateno = 205 && AnimElem = 5, > 0;091240194120909h41209
+trigger4 = stateno = 400 && animelem = 3, > 0;129041029h12094h20h
+;aspodjasopdjaosjpoajsdaopsjdopajopsjfaowrj124h1241h2oi4ho2i4h1ioh24
+trigger5 = stateno = 410 && animelem = 3, > 0;i12h4oi2h4o1hio4ih1o4ih
+[State -1, Red Ring Rico wears glasses];124ih124oi12h4io1h2io4h12ioh
+;wioahrioahwionfaoiwdahwoidhawiodaiofeipoasfiaosfhaiosfhaioshfohasfoih
+type = ChangeState;aspfiaspfjasopajsfopjfopjopjopfjopajfopjopsjafpojopj
+;okasopdopaasfphapfhaspfhaspfoahopfhfopashfoasfopshfophfophfsophfpoh
+value = 205;aspfoasjasopfjaopfjopfsjaopfjasopfjaopfjaopfjsjfaopjfjpo
+;asidhaiosdhaiosgdbioawerhoaiahoisfhioasfhioashfoaihfoihaosifhoih
+triggerall = RoundState = 2;asdoihasiodhaiodansodiasdoiasdoiasdioa
+;asmdoiasmdioahsdioagoiawhoihadioasdisodasdosidnaiosdhaioshdaioh
+triggerall = Var(50) = 1;asiodasdoashdoihodaoishdoiahsdoihasoihdaihda
+;asidhaiohoiao24o2o13j12o31mioiasidhasiodhaodihasodihaodhsoidhasiohdaoih
+triggerall = p2bodydist x < 12;asoidhasiodhasoidhasoidhaoihoishdoih
+;aasidashidasoidaj0924j091j24901j2apsjfpasjfaosjopajfopjaspfojapoj
+triggerall = p2bodydist x > -20;asiodhasiodhasioddaisndaiosndiond
+;08140124h1204912m49012m49012h4asdhioasdhioasdasodiashdosihdoid
+triggerall = p2statetype != C;asoihdaosidhaiodhoasdihasiodhasdashndioa
+;asndioasndioasdoiasdhioashdahdoaishdoaishdoasidhisdhaiodhsoidhoih
+triggerall = p2statetype != A;asoihdaiosdhasidhasiodasiodaoihasiodha
+;asdoiashdioasdaosidnaoisdmaiosdmaashdoiahsdioashdiashdiashdioasdish
+triggerall = p2movetype != A;asiodhasiodhaiodhaiodhioshdaiohdasiodhaio
+;aspdjasopdiashd0a80sajs0dasdiohasdiohasdiohdiohdioashdiohdiohasiohaioh
+triggerall = statetype != A;asodihasdiohasiodhaodihsiodhasiohasiodh
+triggerall = random < 750;asdiohasodahsodihasiodh soidh aiosdh aiosdhaios
+;aspdjasopdiashd0a80sajs0d\a-osh dasd][sdsohd sdh apsdh spdh ashd 
+triggerall = stateno != 300;asodih asdihsd[sidha[ sidh[s di h[osdih io[dh 
+;aspdiasdiasmdpoamsopdampsodaopsdaipshdas idh] sdh as]dhas]hd a]0s d
+triggerall = p2statetype != L;paishd aspihda dh hsipdh as]0dih sdi]h p 
+;aspdjasopdiashd0a80sajs0dasoidhaso[ diah[doh dio[ ashdi ao[hi do[ih o[ishd
+trigger1 = ctrl = 1;asdihas [idhs[ dihs[d hsod hio[dh aiosdhio[ahs io[h 
+;aspdjasopdiashd0a80sajs0daosidh ao[shd[ois dhio[h daioshdio[ahsdio[h sdio[h
+trigger2 = stateno = 200 && AnimElem = 4, > 0;asoidha [sodiah so[ahi sdio[ h
+;aspidhasidnasidasmdioamdiomasopdmasopdmasopdjasdasihd a[soidh a[iodha[hi d
+trigger3 = stateno = 205 && AnimElem = 5, > 0;asodih as[doh sdo[ih do[hs d
+;aspdjasopdiashd0a80sajs0dasdophia [sdiah d[ash d]pai d]i ad ahsdi] as h
+trigger4 = stateno = 400 && animelem = 3, > 0;asdiophas [dioh d[aiosh d[ioh 
+;aspidhasidnasidasmdioamdiomasopdmasopdmasopdjasdasdo[h asdo[ashi d[aio hdi
+trigger5 = stateno = 410 && animelem = 3, > 0;asiohda[soidh as[odh adio[ h
+;Mirage Kick C;asdhas [dah sd[ioah sdo[sh d]ahdi a]sdh aidhadah sdi]h asp
+[State -1];asodih adioah do[ash doh do[ash io[adhsio hado[ hoasi hdo[h do hi
+type = ChangeState;oi[ashd [aosihd aso[dhaio[h s[disdio[sh do[sh io[ah
+value = 1405;asiodh a[sdioahdo[ah sid[ ahi[dh ai[shd[ioh s[dioh so[idh aio h
+triggerall = Var(50) != 1;asiodh as[odhiasdio[ah dio[ashdioa dashi daso[ da
+;aosidnaiosdnioasdaishdoiahaspihd [shs] dh]dh asp dhiahsdah sd]p shid a ah
+triggerall = command = "Mirage Kick C";a[ioash dio[shd [ish daio[h d[ah da] h
+;aosidnaiosdnioasdaishdoiahasdasd0as[d0asdasdioha [oash id]a shid dp a
+trigger1 = statetype != A && ctrl = 1;adsoihd [asdhi adh a dshai hpsi diah 
+;aosidnaiosdnioasdaishdoiahasdasdmasdasihd as]dahi spdh ps]odh a]psh ]pah d
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0;asihd
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904asdasdad
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0;asdhai 
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0;asdiha s
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+;asidphasipdanspodamnsopdaspdasudpas9da904091249012094129040129904
+[State -1, Ignorant people should be destroyed];aspdiha sidha [d a
+type = ChangeState;asoidh as[dh asiphap hs hd hdp hipahdipashd d a
+;asidoiahsdioashdioa;asodhi asodhasiodh ad hiodh s[ dhsio dhas hdi
+value = 215;asidph asihpdhaidh asdh adsh[idpsh p hdph sdphi aipsh
+triggerall = RoundState = 2;asiodh [asdiohas dowdhoah dawiodawo[dh
+;aspdhasdpashdpoasjdpaosdmpoasmdawipdh awpidh aw]h ah i]d hw dhp a
+triggerall = Var(50) = 1;awoi[dh aw[diwh d]wadhi aw]dh wda] haw] dh
+;oooooooooooooooooooooooooooawidh waphi a] hd] whid da wd aw]iah wd
+triggerall = p2bodydist x < 16;awdhiaw dawh ]a wdhiap wdhpwh daadw
+;asdnasdpioasdmopasmpdomasopdmaopsdmawdoawhid ]awpdhi aw]ad a]h ]a
+triggerall = p2bodydist x > -20;aw[dhiaw ddhi  a dhawdhi]wh d]ah w
+triggerall = p2statetype != A;awphid aw]pdihwa daw hd hai]dh w]h 
+;asdnasdpioasdmopasmpdomasopdmaopsdmaspdjas]doa]dop asd] as]d a
+triggerall = p2movetype != A;ipaosyhd][ahisd]asihda]shd]hd]hd
+;asdnasdpioasdmopasmpdomasopdmaopsdmasidphasdahdahsdh[dasd]adha]dha]
+;asidnasidmasopdashdpashdpahsdapsdposhdopahsdophasopdh
+triggerall = statetype != A;aod[ihas[doahsdi[ahio[hsdio[hsio[h
+;asodjasodasjdopasjdopasjopjsodpjaasd[asda[pdkadask[dpkdp[as
+triggerall = random < 750;asidha[sdhada]hdas]dh]dshads]adhas]dhas
+;asdnasoidnasiodmaiosmdaiosdahsasidhasd[ashdashdishdsdhi[asdhi
+triggerall = stateno != 300;adoiahsd[oashdo[ashaso[dihasdio[hd
+;asdnasoidnasiodmaiosmdaiosdahsasdhioas[ddhasio[dahdo[ashd
+triggerall = p2statetype != L;asdihas[dashdi[ashi[ashd[ash[aidhs
+;asdnasoidnasiodmaiosmdaiosdahsasdoiahsd[oashdioahdio[ashdioa
+trigger1 = ctrl = 1;asiodh[a[oidhaio[sdhaio[shdoaishdaohd[ohi
+;asdnasiopdasiodtypencoianociasiocahaphsi ]sdhai  hisp hda
+trigger2 = stateno = 200 && AnimElem = 4, > 0;asipdh a[sdha s[dh
+trigger3 = stateno = 205 && AnimElem = 5, > 0;aspdhia d[iha [sdhi 
+;fawrawoifhtsijpamapiecensihfoihtoiasdiohaaspidh as[dha d[oh asdh 
+trigger4 = stateno = 400 && animelem = 3, > 0;aosidh aso[dh aiohd
+;fawrawoifhtsijpamapiecensihfoihtoiaspidha s]h ashda daa]pso a]
+trigger5 = stateno = 410 && animelem = 3, > 0;asopidh asio[haidh 
+[State -1, Video Games don't make kids violent];asiodh [asidhio[dha
+type = ChangeState;aspidh a[sdha iph asidhs iodhsiodh oish doiah i
+value = 400;asiphd osdh asiodh asih diosh i[ash odh o[ ho[h soi[ dh
+triggerall = RoundState = 2;asoidh as[dioh io[ah doas[h daio[ dhasio 
+;fawrawoifhtsijpamapiecensihfoihtoiawojdawopdjaopdjwopjdopawjapojpoj
+triggerall = Var(50) = 1;aiodhawiodhiowhodiawhdiowhdoihaaoihdaodiha
+triggerall = statetype != A;aw[hidawpdh dh] aphipawh p apd hwdh ]dhw
+;fawraspodkaspdoakspdoakspdokaapowjd aw]pd w]pahd]ph dawdhwpahd apdh
+triggerall = p2bodydist x < 16;awdoihaw dio[ahdioawhio[h dih ad[ hid
+;asdhoaisdasodiamsoidamsiodmaosidmaiomawidh aw[dawdawh d[ah da[ hdd[ h
+triggerall = p2bodydist x > -20;awidha w[diawh di[whd[ah awdha[h awid
+;juamspdiasndiasboiepicepisihfoihtawdiophaw d]ahi d adhd aw]dh awh da
+triggerall = p2movetype != A;lawdiaw[dawhd awpdhia]hadh]]dh awda
+triggerall = p2statetype != A;awdipha wd[hi da[dh[dwaidhaw[dhawdh awd
+;asipjdapsjdaopsdjaopsjdopasjdopaawodhi awdo[hwdioahioawdawh awd
+triggerall = random < 500;awdiohaw [ioawhah dawio[ hdio wdo[ awh
+;asdhoaisdasodiamsoidamsiodmaosidmaiompoajsdpajsdpoajsdopajdopajdopaj
+triggerall = stateno != 300;aosihdasiodhoidhaodhdioahdohdsoahdoih
+;asdhoaisdasodiamsoidamsiodmaosidmaiomafhioawho[awhioawdhawidhaw
+trigger1 = ctrl = 1;awpdihawdihadiahdahd[awhdawhdawio[dawhawiodh
+trigger2 = stateno = 200 && AnimElem = 4, > 0;awdopihawo[ahdioah
+;jachasidaoisdmasiopdasdiashdioashdioasdma09m09241m2awdihawdhaihd
+trigger3 = stateno = 205 && AnimElem = 5, > 0;awdiohao[dhdoahdawo
+;jachasidaoisdmasiopdasdiashdioashdioasdma09m09241m2awihdiawhih
+;jajsiopdasopdaspodasdjasodjopasdjopasjdojawadihawdioahdoihawd
+trigger4 = stateno = 400 && animelem = 3, > 0;awdpaw[dahidhdawdh
+;jachasidaoisdmasiopdasdiashdioashdioasdma09m09241m2wadawhdoadhadhah
+trigger5 = stateno = 410 && animelem = 3, > 0;awdipawdawdhiawdihad
+;Tornado Kick Bawdohiawdowhdowdhoawhoawidhawihiodhaioawhdioawhiad
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaaawdawdwadaw
+[State -1];awdiohawdo[whdoihioahwao[dhawo[daiohi[dohado[wdh[awoh
+;apiwhd awdh ai[dhawd[ awo awhi io[ adhwi da[  hdawi hi[ had[woa 
+type = ChangeState;awdihawdi[ahdi[awdhwhwadihaw[dhawidwhd[a
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaaawdawdawdaw
+value = 1100;awdiawhdioahawiodhaiohdiowhdioawhioahwiohoawidhawioha
+triggerall = Var(50) != 1;wdioahdiowdhwiodhwaidawndaoidnawoda
+triggerall = command = "Tornado Kick B";awdoawihdoawidnawiodwandon oaiw di
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+trigger1 = statetype != A && ctrl = 1;ap[dkpa wawk oawdj awdj a
+;apiwhd awdh ai[dhawd[ awo awhi io[ adhwi da[  hdawi hi[ had[woa 
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+;Tornado Kick D;oisah d[asoh dai dha ioa[ dhai dhai[ hai[h sdo
+[State -1];asoidh aso[dh asdhaio[shdio as[hdio[sh[ aioasodhi[ a
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+type = ChangeState;asoihd aso[dhasio[ hiohao[hido[ashdo ahias
+;jnasipdhasiodjasiodmasidmasmoidmaiosdmioadioamaidmsiodm
+value = 1150;asdoiash do[ashio[h io[dhsio[ ho hdio[ ashdioh
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+triggerall = Var(50) != 1;asipdh as[dh asio[dhao[ sdhaiohd
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+triggerall = command = "Tornado Kick D";asidh as[dohas[doa 
+;jnasipdhasiodjasiodmasidmasmoidmaiosdmioadioamaidmsiodm
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+trigger1 = statetype != A && ctrl = 1;aspid asdhia sdo[ahi 
+;jnasipdhasiodjasiodmasidmasmoidmaiosdmioadioamaidmsiodm
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaaawfawf
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;jnasipdhasiodjasiodmasidmasmoidmaiosdmioadioamaidmsiodmawfawfwaf
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaaaihfafaf
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;jnasipdhasiodjasiodmasidmasmoidmaiosdmioadioamaidmsiodmawfawf
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaaawfawf
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+;jnasipdhasiodjasiodmasidmasmoidmaiosdmioadioamaidmsiodmawfafw
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaaawfaf
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaaawfaf
+[State -1, Unadulterated violence];awifhawofhawofihfiowhafao
+type = ChangeState;awfihawfoawhfioawhiofhawiohfhafioawhawhof
+;jnasiaaaiiiiiiiiiiiiiiiiieijjjjjjjjjjjjjjjjjasasklasaa
+value = 420;awfipawhopifhwiohwaiofhawiohiowhfioahfiowhfioawh
+triggerall = RoundState = 2;aoihwfoaiwhfioahwiohwiofhwofiha
+;oiashdoiasjdoiasjdioasiodjawfoajfwopajfaopfjawfopawpoawfoaw
+triggerall = Var(50) = 1;awofihawofihawofhiawfanfoawifnaw
+;oiashdoiasjdoiasjdioasiodjafiphawfiwanfwaifwafhwioafofihaw
+triggerall = statetype != A;awfoihwfioahfwnafioawnfioawnaw
+;oiashdoiasjdoiasjdioasiodjaowfjapfoawfopawjfopawjawopfjawjaw
+triggerall = p2bodydist y < 8;awfpajwfpwajfopawjfopawjwopfjaw
+;oiashdoiasjdoiasjdioasiodjawfioawhfioawfwioafnwafowiafhawiof
+triggerall = p2bodydist x < 16;awfiawhfioawfawnfiowajfpoawm
+triggerall = p2bodydist x > -8;awfoihawiofawfwafmawpofawpfomawf
+;asodjaspodajspodjasopdjpaosjpdoawfiopawhfipawjfopfmwaopfma
+triggerall = stateno != 300;awfphawfpwafpwoafjawopfawfpowafwa
+;oiashdoiasjdoiasjdioasiodjawfpoawjfwopfwpfoawmfpawofwmfpoaw
+;asodjaspodajspodjasopdjpaosjpdoawoidhwoaihdoiwadwioadaio
+;deuecdeuecdeuecdeuecdeuecdeuecdeuecdeuecawdwoajdoawpdjawopdjad
+triggerall = p2statetype != L;awfpoajfpafjopawjawopfjawopjapfja
+triggerall = p2movetype != H;fipawhfiafafmnapfnwapfoafwopafm
+;ioasdioajsidjaiosdjaijdasioawdihoawdiwhdpwadhawipdhaiphdpaw
+trigger1 = random < 500;wdpiawhdwipdwadwadpwajdapodjawpjpaowj
+trigger1 = p2statetype = A;asiopdhasiodhasiohadiohasodhadoah
+;ioasdioajsidjaiosdjaijdasiasdiahsdioahidahsdihasodhasiodahdohia
+trigger1 = ctrl = 1;apisdpashdapshdipahsdpahdashdashdpashdadhia
+;ioasdioajsidjaiosdjaijdasioasdihasdoasdoasihdiohdasiodhasiodaoh
+trigger2 = p2bodydist x < 8;asdspdasjpodjasopdjaopdjaspdjasdopj
+trigger2 = random < 100;aspdjaspdojaspdjaspdojaspodjaposjdapoj
+;asodjaspdasjpdoaksdpaosdasopdaopdssopdaspodjaspdjasopdjopjpaoj
+trigger2 = p2statetype != A;asdpiasjdpasdjaodjasdopasjdopjd
+trigger2 = statetype = C;asdpiasdpaosjdsopdjasopdjasopdjasopja
+;deuecdeuecdeuecdeuecdeuecdeuecdeuecdeuecasdpiahsdpaishda
+trigger2 = ctrl = 1;asdiophasdioahdiohdioahdioashdioashdioash
+;aosidaiovkvkvkvkvkvkvkvpaosdjaopsdjaopsdjkpoaskopaasdasda
+[State -1, Don't believe anything Jin says];asdiophasdioah
+;deuecdeuecdeuecdeuecdeuecdeuecdeuecdeuecasdasdadsad
+type = ChangeState;aspdaspdjapodjasopdjasopdjaspodjaspjd
+;oisoiasjdioasjodiawdasdjpoasjdopajsdopajsdpojpsdojapodjapoj
+value = 410;asdpiahdpasdpoasjdopasjopasjopadjopjdaopjaopdj
+;asoidhasoidasiodhaioshdasdiophasdioahsdoahdioshdohadaiohd
+triggerall = RoundState = 2;aspdhaspdhapodaspdoasdopjadopajd
+triggerall = Var(50) = 1;asdopjasdopajopdajspdojasopdjaopjdpao
+;asidasiodasoidhsiohdoihsaodihasdiahsdiaopsdpaojdsapodjopa
+triggerall = statetype != A;aspdjapsodjaosdjasopdjpajosdpoja
+;asdiansoidansodiasdhaiosdaohsdasdphasdpaspdoasjdopjspodjaopsd
+triggerall = p2bodydist x < 24;aspodjaspodjasopdjasopdjapsoaj
+triggerall = p2bodydist x > -20;asdoiahsdoahdsoahdaosihd
+;asdopasjdpoasjdopsjdopsja[oda[wdak[kd[adwp[dkawp[kdp[kdk
+triggerall = p2statetype = S;awdpjawpdojawdopawjopadjawopdjaw
+;pfogkdfpkdopgdfmgdfpmgopdfmpawdpajwdpoawjdopawdpwodpawodj
+triggerall = random < 300;awdiopawjhdpawjdopawdjwopjdapjodw
+;sdipgsmvosdhvsdvhsd0vhsd0v9dsvawdawjopdawpodjawopjawdpawj
+triggerall = stateno != 300;awdpoajwdopajdopajdpawodjawop
+trigger1 = ctrl = 1;awdawopjdawpdjawopdjawopdjaopjawpdjoaw
+;sdvioshdfiosdfnosdiawdjoawdawjdopawdpawjdaopjawpodjawpodjaw
+trigger2 = stateno = 200 && AnimElem = 4, > 0 && p2bodydist x > 16
+;f0a9sfja90sfja90sfja9fjas90fjasjafasj09asfasj900913j5012905190
+trigger3 = stateno = 205 && AnimElem = 5, > 0 && p2bodydist x > 16
+;091240124j90121029j01d9j209rj1902rj19j904j9012j10412j90124
+trigger4 = stateno = 400 && animelem = 3, > 0 && p2bodydist x > 16
+;12094j12094129041290412901j421j492j492j9021j1j4901290290124j4129j
+trigger5 = stateno = 410 && animelem = 3, > 0 && p2bodydist x > 16
+;Surprise Roseaw[dojawdojawdojawopdjawojaopjawopjajoawdojawpawj
+;-051k5k125k12k5awd[oawkdwakdwodwaopdjwodawodawodjopdawopja
+[State -1];awdpjawopdjawopdjawopjopjapdjawdopawjoajdopawjopajdaw
+type = ChangeState;awdiawdpwadopawjdawjdopwjdoawjdoawjdajdpawjda
+value = 1200;awdpoawjdopawjdoawjawjdopawjdopajdopajpawdawopjpoja
+;125j195j190j9051j290ap[skdp[askdaskdasp[kdasp[kdasp[dkasp[dksp[dka
+triggerall = Var(50) != 1;asdojasdoasjopdjaopjadopjadopjadopajdopaj
+triggerall = command = "Surprise Rose A";asodpjasopdjasopjadopasjdopsj
+;12-59j12-52j1-1j5-0j525j12-5j15j112j-0125j12j21j121jm2d-01m2
+trigger1 = statetype != A && ctrl = 1;asdopajsdopajopjasopdasdopja
+;12094129041j904124j1294j124j12901290412asdojasdopadopsjopajdpoajop
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;l124=12-4j12-4j12-4j12-04j14j1-04j124j14jas[dkasdask[dpakdp[ak 
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;l124=12-4j12-4j12-4j12-04j14j1-04j124j14jas djopasd opasj dopj sad 
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;12094129041j904124j1294j124j12901290412 aspdojas dopaj opasjopdj 
+;l124=12-4j12-4j12-4j12-04j14j1-04j124j14jaosjd apsodj asopjaopdj a
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+;12-59j12-52j1-1j5-0j525j12-5j15j112j-0125j12j21j121jm2d-01m2
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;12-59j12-52j1-1j5-0j525j12-5j15j112j-0125j12j21j121jm2d-01m2
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+; Surprise Roseapsih aasopdj asopjdojaop jao jsopdjopdjsopjaopdj a
+[State -1];asdpjas diasjdiashdio shdi do as ado ashdio aasiodha h
+type = ChangeState;adiaj sioah sioashioashdio ashdasdo hadio ahdo h
+;21-49j124-12j4924j;asdia dioash dioashioahioadhioh oaidhaodh 
+value = 1250;asdpoja sdopasjdasjdopasjdop aj asdajpdoajdopjdpo j
+triggerall = Var(50) != 1;asdia sjdasj pdosjaopjasopdjasop ao jds
+;2194j1294j1290412901j490490j40914asdipajs diopasjpasj dopasjda 
+triggerall = command = "Surprise Rose C";asdopja spdj aspdjasop ja
+trigger1 = statetype != A && ctrl = 1;asdopj aspdjasdopj adopj sdop a
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+;RunFwdioh ioh ioh ioh io fg uif if if if oi fi iu ui hiuhiu huih
+;10241204121uj11j124j-0j1412j11-04j4j12012j12j41240j-12j4j41j424
+[State -1];asidh soidh iodh aodh aiodhaoihdioashdiohdo daio dhas dh
+type = ChangeState;awdio hsidhaioh iowh dioah doi awhd ahwi dh hd
+value = 100;awid awiodh iodh awiodhaiodhoIH OAIWH DIOAH WDIOH DIOAWH D
+triggerall = Var(50) != 1;Wpiodj apwjd OPAWj dpoaj wpDOWAJ dpAOwj dop
+;aspihdaisdhasiodhoasidhoahisAwdioH AWDIOHdioawhioAWHioawh doaih dIOH
+trigger1 = command = "FF";AWPDj asidh aiosdh OSIdh aosidh IOSh daioSH d
+;aspihdaisdhasiodhoasidhoahisAsoidha SIOdh ASIOdh aiodhaoSIH dioASHdoHI
+trigger1 = statetype = S && ctrl = 1;SAdj asid SIOdh aiodh aioSH DOIH ASd
+;aspihdaisdhasiodhoasidhoahisASPODJ Aspdj asIdh SOdh aosdh IOAH Das 
+;RunBack;asodihasodiahsiodshdo iashdi ashodi sdio asi ashdoh
+[State -1];aiph aWOH woih wiorh awioh AWIhroia hrio AHORI haio HR
+type = ChangeState;AWIRH awoirh WIOAHR oAWH RioAWHRIOAH Roih 
+;asmdopaismdioasdhaPOAWJR IOAWRIOARH OAWH RAWIORHAOIAH OIH OAIH r
+value = 105;AWIRPh awiorh AIOHAWORI AOIR HIOAH RoAH ORIH AOIRH 
+triggerall = Var(50) != 1;AWRIH AWROH AWORIH AWORIHW AORIH WOAIHR 
+;aspihdaisdhasiodhoasidhoahisih OIRh waoih rwoirh oawir hwr
+trigger1 = command = "BB";Awpirh aioph aioHA WRIOh aIORH AWIO RHOIWH r
+;-u-41j2-41k412ju1u1u4121u2u-ioh WOIrh aowrih AWIOrh AORHI aORH AWoi r
+trigger1 = statetype = S && ctrl = 1;awfoihaw foiH Wfioha foiawh fIOH W
+;asodjasopdasjpdojasopjposdjopjsdpjasopdjaspdWPAFJ awfh IOFH Oi h
+[State -1, Childhood Environment shapes personality];Aif awoH WFIOh
+;m02914j129041242h190412h9041h490124h12904h901249012h90awdih awdioah 
+type = ChangeState;aiwhf aoiwhf aiofhoihf afio hfio hoi haoi 
+;askdasnidasiodhasoidasawofiha fioawhfoawh fawi fhawio hoih awoih 
+value = 230;awdioawoawh daiodhawohiawod awhio adwiodh odih ioh 
+triggerall = RoundState = 2;asoidh asiodh asioh adioh dioh doash 
+;-214u12j124-j12-4m1201pospoasjdopawdihaw doawidh awioh dioawhdoawh 
+triggerall = var(50) = 1;awdiah wdoawh woihd aoih doaih doawi ho
+triggerall = statetype != A;awdoha wodiawh doawhi dah dioawh dioh
+;-214u12j124-j12-4m1201pospoasjdopawdoihaw dioawh doih doaih dwoah 
+triggerall = p2bodydist y < 16;awdiohaw dioah dawio dohi woiwah 
+;-asidasodiasndioashdoisahdiohaasdioph asdahis dioah doaish doah io
+triggerall = p2bodydist x < 48;aosihd aoidh aosdi haosidhaosih doih 
+triggerall = p2bodydist x > 36;aiwh dawodh awiodh awodhi awdawhdoi h
+;-024u-124j12-04j12412jj12412j0awoidh awodhawdioawhioahoah daodh 
+triggerall = random < 300;asodih asudh asoh doiashdioa hiod aoihio
+triggerall = stateno != 300;asoidh asiodah sdoiah soadhi sodih a
+;asdiphasiodhasiodhasdioasidhasoidh asodih do ashdih aiod hiodh aodh 
+triggerall = p2statetype != L;asodih asioh asdoih dsioh aiodaso hi
+triggerall = p2movetype != H;asdiah sdoasih daiosh dsio dhi asdi ah
+;asdiphasiodhasiodhasdioasidasdoiahs dioash dasidh iodh asdsh adoi
+trigger1 = p2statetype = A;asdiha sdoahi dioash ioadh asiodh a
+;-asidasodiasndioashdoisahdiohaasdoiahs daiohsd oaih doaih sodi oih 
+trigger1 = ctrl = 1;aosihd oasdh aiosdh sioh dsioh dio ashdio shdio h
+[State -1, Just leave me alone and stop bothering me];awodih aoi whd
+;aspojaspodasjopdasjopdaopsdjpaspdiojaspdjaspdjasopdjawiodha doih d
+type = ChangeState;awdioahw doawhi aiodhawiodhaiowh ioah dowhi 
+;-asiasdpkasp[daksp[dawoidh awodih awdih adioawh doawhi doidh odih 
+value = 210;adwodih awodh dioahdioawhdioawhio hdioh awiohd
+;asidaiosjdaiawdoh odiaw hdoi awhdioawh ioah daodh oidh oid hwoahi dw h
+triggerall = RoundState = 2;owha doiawh doawidawiodhawiodh ioh dwioah 
+;021i412j12412j1j4141j1-jj21wdioha doiawh ioah oawih doaidhawiodhawio 
+triggerall = var(50) = 1;awoidh awodh awodi awhdio hdo hdawioh doawh d
+;-asiasdpkaspasdjaopsdja[daksp[dawd awodh aoiwhd oaiwh diohawdiohaoih 
+triggerall = statetype != A;awidh awdioh doawhi dawdhawio dhi wadio
+;912j4912j4901249012j94j1290awpdoawjpdj awopj aopjaopawjdop awj ad a
+triggerall = p2bodydist x < 32;awdioh awdioahiowh ioh awodh awdhi a
+;ah89hansodnasdas0dha0sdh0ahawdaw jdpawjd awopjdawpdj awpdoj poj 
+triggerall = p2bodydist x > 20;ada daphsdipa hwpdaw pdoj awdopaw
+triggerall = p2statetype != C;awdihaw dioawh ioh dawiodhawio h oh
+;asdojasdopasjdopadsopdasdhsaopdadwad wi aioh dwa dhwidh hdo ahwo hd
+;ah89hansodnasdas0dha0sdh0ahapodj wdopj wdop aopjapo jdwop jopj 
+triggerall = p2statetype != L;awiodh awdioah dowh doawh da oha
+;ah89hansodnasdas0dha0sdh0ahawd[wa dwadjw aiopdj ioajp adj
+triggerall = random < 300;awioph dwiodh aiohdioawhdi ahwi io hd
+triggerall = stateno != 300;awdoih awdioawhiodhawio ha
+;asdpjoasdioajpdasjopdjasopdjawipdhaw idha idawhdia hw dhawidh aw
+trigger1 = p2statetype = A;awdiawdioawh iodhawiohwiodhadwahdoaih
+;asdjpaisdj924192j401294awpojd awpdj ado ajpo jop jdop djwa j
+trigger1 = ctrl = 1;awdihaw dioahioawhdiohawi doahwh dioawhah io
+trigger2 = stateno = 200 && AnimElem = 4, > 0 && p2bodydist x < 24
+;0h2i14092409124012j4012412904m1290412094129hf09aj091j4092j490019j
+trigger3 = stateno = 205 && AnimElem = 5, > 0 && p2bodydist x < 24
+;0h2i14092409124012j4012412904m1290412094129hf09aj091j4092j490019j
+trigger4 = stateno = 400 && animelem = 3, > 0 && p2bodydist x < 24
+;Asdpioahsahsdihasdashda12412904m1290412094129hf09aj091j4092j490019j
+trigger5 = stateno = 410 && animelem = 3, > 0 && p2bodydist x < 24
+;0h2i14092409124012j4012412904m1290412094129hf09aj091j4092j490019j
+[State -1, Red Ribbon Army was defeated by Goku alone];awidhawiodh aw
+;asodihasiodasniodasndioasdaghsiodaghsidahsoidasoidhaoi
+type = ChangeState;awoihd awiodhaioh aioawhoahdawoh waio h
+value = 430;oih asohd asodih asiohsioh asdiohdioahoaidh aodhi 
+;-0j12412j41kpoaroundostuohteawiodh awodi aioawh odhi wdio a
+triggerall = RoundState = 2;awodih awdioawhioawhioh dawiohodh a
+;asoidhasiodasoidjasoidasdhaiosawdawdiaw dioawhdoawh dawi dawi 
+triggerall = Var(50) = 1;awdioha wdioawhioawh oaidhaodhi aoi awhio h
+;9214uj12904j1209412j49012j4awodih awdioahdioahoaihawiodhaoh aoih 
+triggerall = statetype != A;asdoiha sdioash ioahioash daio hasdio h
+;asiodhasiodaj891h48912jh4912j4asoidh asodi ahsiodh asodhsiodh 
+triggerall = p2bodydist x < 24;aosihd asohi dasodh aiodhoasi h
+;asidpjasiodamsdioashdoihioasdoiha sodiah sdioah oidhaoihsd o 
+triggerall = p2bodydist x > -20;asdih asdoh asdoah dioh 
+;m90491m4102m41pomsd019241029h41asdouia doahisdioash dioahoih a
+triggerall = p2statetype != A;asodih asiohas dioashdioahsodh a
+;asiodhasiodaj891h48912jh4912j4asdioha siodh asodh aoidh sodh 
+triggerall = p2statetype != C;asdoiha sdoah sdoiahsodi hohi 
+triggerall = stateno != 300;aoishd osidh asidhaiosdhaiosh dohiad
+;asiodhasiodaj891h48912jh4912j4asdpjo aspdoasj dopajdopj asdop j
+triggerall = p2statetype != L;asiopd asodih asiohasiodh asiodh 
+;asiodhasiodaj891h48912jh4912j4asjd aiopsdjaj dapsj dpaj dap
+trigger1 = random < 150;asodih asdioahdioh doh dioah dasio dao
+;masiodansiodnasasdsidopasawodih awdiohdioawhiohawoidh aw
+trigger1 = ctrl = 1;awdiohawdioawhdioawhioah woadh wo hi
+trigger2 = random < 500;awdiohaw dioawhioah wiohwoahi adio 
+;masiodansiodnasasdsidopaawdoipha wdioh dipawhdiwh dioawhdoahd
+trigger2 = p2movetype = H;awdiphaw dipawhdipawhip hipah dawi d
+;masiodansiodnasasdsidopasawidh awiophaipdh aiphawdipwhdip ahd
+trigger2 = prevstateno = 410;awdh awdihawdiohw dioah doahi wdhoa
+;masiodansiodnasasdsidopasawihd awipdhawipdhaipdh awdp a
+trigger2 = ctrl = 1; awdoaiwh daiodh awdi awioahoawhi dad
+;masiodansiodnasasdsidopasawodj awpod awdiawhdipawhi ahd
+;C THROW (close dir+Strong Punch);awdiphaw dipawhipah da
+;iph dh awadh idh waiphawdp hpa] hawip awhdp hpadh awpdh awiph 
+[State -1];awdpiawhd awipdhawihawipdhawiphpdh awiphadi whdip wi
+;awo[-u aod awdphid]ha wa]hapdh awpawh d]h wapdh aw]d awhd] ha
+type = ChangeState;awdiph awdipawhd ipawhdiawhiah ipahdipahw daw
+;awpd awidh awdoawh dioawh iadioawh oahdawidwapdh awdipah wipdh awpd
+value = 800;awdpihawdiawhdawhdiawhah dioa iohioawhiadhpw dipadia ipa
+;aishd asdhi sdash]da hdash ] ashdashdasdhas]dh adpas psh ipdh sdpash
+triggerall = Var(50) != 1;adiph awdwhdih dipawhd pwh diwhdiawhwah dip
+;aiwh d[awdh aw[dh awo[h do[whdoawdhawdio[wh do[h awio[ hdo[w hdw[dho 
+trigger1 = statetype = S && ctrl = 1 && p2bodydist X < 10 ;Near P2
+;awdopia wdh[dhi[0h i0d hawipdha hidp hd hipawdaip awip dhawdhaipdh a
+trigger1 = (command = "back_c" || command = "fwd_c") && stateno != 100 && (p2statetype = S || p2statetype = C) && p2movetype != H
+;awihd a[widh awh dipawh dpa wdawp dawp dawipdhawdh awp dhpah dawhdawph 
+;D THROW (close dir+Strong Kick);awdoiawhd o[idh awhaidw ad[ awd[awh
+;awihd w[dh awipd wad awdph awd hawiphd awiodhawo[dhwo[dhawio dhaod
+[State -1];awihd aw[dh awiphaphiadh aw awd aw ahph aw dpawh ah aw 
+;aspodj as]opdasopd as]d a]s da]sda]pdopas dp asjd sdpoaj sdopj aspd]o 
+type = ChangeState;aosidh aso[dhasohaiohao[dhao[hdio[asho ahiosh do[ahd
+;awdahi sdh asipdhasdhas dpad hap h ash h hdpas hdpshpshdash]ahs]da shd
+value = 850;asiodh asio[haiodhai[ sodhaio[ shdi ado[ah do[haio[ dhio
+;asiodh asio[hiodh ao[hao[dh aoas aso[hd sdhsodhs ado[ sho[ do[ad hisdo 
+triggerall = Var(50) != 1;asodih aso[h asdihdi[h do[ ashdashdo adio ah
+;aishd aso[dhash aiohiodh aso[hdi ao[shdo ahs diohioahioahdiah dha[d
+trigger1 = statetype = S && ctrl = 1 && p2bodydist X < 10 ;Near P2;asdi
+;iha w[dawh dipwadpa waphd hw hap h whdp hp hah da whp hdph ha whd hawh 
+trigger1 = (command = "back_d" || command = "fwd_d") && stateno != 100 && (p2statetype = S || p2statetype = C)  && p2movetype != H
+;iah [iah wdh a a w dha awip awdh dp awhhi wpdh ap hidp ahhwpdh ]dh ] h
+;aiwhd aw[dh awd awdi ahd[awh do[awhao[dhao[whdio[h adi daio[ wh[ioh 
+[State -1, Seven Cities of Gold];awdioawh dio[ahdioawhdioawhdioahdawo h
+;awdiphaw dawh awh dpawh dah awhda[ dhadhawpdhiaw awpdh aipwh daw dhaip 
+type = ChangeState;awdhi awi[dhawd ahd[ ahid awdipawhdi[whi[awh aw[h ada 
+;awpidj awpdaw diwhdi awhdp awdp awdhaip hd hpawdpaw dhadh a d]h dah 
+value = 220;awihd a[dhi ai hipdh awp awd awdipawhp dha whidp ahawhiahp
+;awipdh awhdh awhi]hidh awiph d ahi wi ahd iawhdawhdwhdwh ai ]dha
+triggerall = RoundState = 2;awidh aw[dh awdhi awdph awdwh adhp awd hp
+;lawpdihaw pdawhdp awhdiad h ahdp hip ahwi dpawhdip ahdp ah dawhi
+triggerall = var(50) = 1;oih awo[dhi awdaw dioawhio[h d[aodawo[dh
+;aipwhd awawidhawi]dhai]dhawphawdhawpdhaw] h dha wpdhawdhawidpawhia
+triggerall = statetype != A;apwihd awid awdph aphpdh adiawhdawhdi aw
+;awidjaw di[awd[awhdi awd ado[ awhido[awhdio[ahio[ hawidhwiohdaio[ whdio[ a
+triggerall = p2bodydist x < 28;ihf awh [di awdh awidhawidh[awihaidhaw
+;awidawdawdawohdawio[dh awo[hdio awdi ioawhdio[ah wohawoi hwadhdo[ ahaw
+triggerall = p2bodydist x > 12;awidj awo[hio[ ahdoawhio adwh dawo hawdhi
+;awpidh [awd awhdi[ awo hdio[ awh[ hio dhwiodhawiohao[dh awiohdioah[ioawh 
+triggerall = p2movetype != A;ih awo[dhawo[dhawi aio[ hao dhi awdhia wo[h 
+;awdioah wdio[awh dawawdioah wio[a doawhdioawhoaw dhiaw[ dho[ haioh io[
+triggerall = p2statetype != A;awoidh awo[dw io[hdio awh adio awio[
+;lawidihwdawd awidh aw[dhawd[h ado[ awdo aio hio[ haio[ dahio wio[ h
+triggerall = p2statetype != C;awihd awio[dhwohawio[di haio di hdi[aw
+;awiodh awo[hdo[iwhdio[awhio hdoah daw[ dao[dhw dawhdio[hd[oawhdo[ awh
+triggerall = p2statetype != L;wadiha wdo[ah do[awhdio[ haio dawo
+;aishd a[sdhiasdhasdh as[dhas[dh so dhasd ha dhas[dha[dahdo[ahdao[ h
+triggerall = p2movetype != A;asoidh ao[dh asodhasdhao[dhao[dhasdha
+;asidha s[dhasdo[hadio sdh aio[shio adi asdo[ahda hdao[shdaiosh dio a
+triggerall = random < 100;asiodh ao[wih dawidawo[dhawiodh ioawh dao h
+;awadwohid awdhaw]odh awd whaida[hdawo[ haio whdo awhdoawhi do[ah dao[
+triggerall = stateno != 300;awdoiahw do[awho[awhio[adhwio[ hdiawo[dha
+;awidh aw[dawhdi[awho[ahdo[ah wo[dhwo[dhwoidh wdio wdohawdoaw hdawio da
+trigger1 = ctrl = 1;awdioawh do[awhioahio ahdawio ahi dawioawiodhad [
+;adpj awdaw dio[awh iohd[awodh woidawho[dhiaw doaihd[aiow dhoahi doi h
+[State -1, Counting to ten is easy];awodhi awo[dh ioawh do[awhioda
+;awidh aw[dh adi[whdiwh adi ad[ hoawi dhawdawodwaiod awdio awhdi awo[i h
+type = ChangeState;asdia sdioh asdo[ahdiasio[dhas[dhasio[ hio hsdhi ado[ h
+;awdi0oawh do[wh aiodhawio[haio[ hdiowh dioahwi adhwi dhaw dawiohdoi[ha wod
+value = 250 ;asihadasiho[d asodh asio[dhsiohaodhi siod ho[s hdio shdio hdso hdaso[
+;awdiohaw dioh[iawhiodhaio dh[aw iodhawio hd awdi awhioawhio[hawiod
+triggerall = RoundState = 2;adiophaw di[awhoihdio hdi awhi hio[ dhawi da[oh
+;aoish daso[dh adhaio ai[dhaio io[ idhasio di sdi[ sdh ao[dhio[ shio[ ahda
+triggerall = var(50) = 1;awodiawh do[awhiohdioawhio dhawi doah[io dha
+;awiodha wdo[h doawh do[awhioh daio wo dhaw[dhawodiawho dihaowdhaio hdwo h
+triggerall = statetype != A;awdiph awdawh do[awhdoawh doawhdwi hdao h
+;aoiwhd o[awh o[awdhah dowh diwdhao[ dhawd[awpodj aw]pdaj dpwaj dap 
+triggerall = p2bodydist x < 36;awdiph awdpiawhd awhawd apwhdipawh d h
+lwadoiawh diawhdoawhdi awi awdi awdio awia diawdwioahdioa hawo hawo h
+triggerall = p2bodydist x > -20;awdphiaw dpwahi dawdh awhpd whdp hda
+;aioh awo[dha[odhawiodhawi awidhawiodhawi [i dhaw haio ao[ dh dhioa
+triggerall = p2movetype != A;awdoiawh d[oadh awo[dhawiodhaiowh doawhi
+;lawdioawhdioawhdioawhdi awoi hdio awh awd awo daiow dawio dhio whd
+triggerall = p2statetype != L;awoidh awdo[hdwh dwioa awodh wodhwo
+;awihd awidhawodh aw[dhawo[dh awohaodawhd awo[dhawio dwhwa
+triggerall = p2statetype = C;awoidh aw[iodhawd whai[ awdio awho ahio[ aw
+;awdipaw dioawhd awdioawhdio aio[ hi ahwi wdio hawh dio awhdi awa 
+triggerall = random < 100;awdiaw di[awh dwh daw[hdioawhod hawio dhaioh
+;lawiodh awdwh ioawhdioawdio[ awhio[ dhio ahio wh dha dah ah [aw
+triggerall = stateno != 300;awihd aw[dhawidhawdh wa[dh awdhi wdo[ awhd
+;awpdh awo[dhawidhawiodhai hodhawio hi hwi dhodh awdah woadh haw
+trigger1 = ctrl = 1;awidh[ wiohawoh awo[hodh awio dhah wdo hao[h oi[h a
+;lawodih awio[hiodhio[whiodh awiohdiowhodhaw[dhw[ had awh d haw
+[State -1];awdihaw do[awhdoawhdowh di[awh ah aodh awdoawh dioawhoih
+;awdoiawh do[a dio[awh dwio[ ahwdioahw dhawi diahwh dwi hd[wh 
+type = ChangeState;asiodh a[odh  dioaio dwdio hdio ahd awdo h dioah
+;awoidh aio[dhawd awiodhawiawidhawi dhi dawh diawhh di hdi hdiw
+value = 780;awidph awodhi awo[hiodhawio adi ha daio dawh dawh da
+;aiohs do[hasdh asiodhiodhasio io aiodhaio dhaio ad hsoi ashdio ad
+triggerall = Var(50) != 1;asdioha s[ah o[wdhaiodh awiohdio[ whdoawhdoh d
+trigger1 = command = "a" && command = "b" && command = "c";awdhaw doawh 
+trigger1 = statetype != A && ctrl = 1 && var(7) = 0 && power >= 1000;awdoh 
+; Standing CDawdihaw dio[awh dioawho[ahio dhawi daw aidhawidh od hodwah doai h
+;awdoihaw do[awdio awh[ di[ awohdio ahw dhwio[dhawdawio daidhowidhaio wh
+[State -1];awidpha wio[h dioawho awio ahio dawh dawi doa hawi hado[hawdo a
+;awdioph aw[diawhoi hdio[ ahw hio adhwio dhawio awdioo[awhdioahio[adh w
+type = ChangeState;awdoihaw dio[awh wdohi doh diowhdawo dhawio hawd ao
+;awj da[wh dao[wi do[awhdo[awidhoai[dhawodhawid haw[iod ahwo[dh ao[hd
+value = 240 ; awoidh awo[haiodhaiowhdio awhi ahi ahio ahwio hio dha
+;awdipawj diawdawhdi aodwhdioawhi hdioahwi awdi hwi dhodi hw [ dai
+triggerall = Var(50) != 1;awdihaw dio[awhio ahio hdioh dawdhw hdai[wdh
+;awidj awpdj awidhaw idpawhdi]hawh dpaw dhawph dad hwidh wipd hwipdh ph 
+trigger1 = command = "cd" && statetype != A && ctrl = 1;awodhia wo[i awdo[h
+;awidph aw[awh dipawdh awidhaw [diawhdiaw hdipaw dipah wdip aph dpah wd
+; CD Counterawod jawpd jawopdjapodjawo dawop dopdj pod jaop jdpowj dopaw 
+;awipdj awdpaw idhaw daiwhd adhwap dhapwdh awpd haphdapwh dpah d
+[State -1];awopdj awdh awidh awidhaw[diawhd oawdhawio[d awio[ dhaiodha
+type = ChangeState;awidh aw[dawhdi[ awh awhdo[ awh adio awdhawdh aw
+value = 245;lawdihaw dowh do awdio awhd awdio awhd awdhoawidha
+;awid hawo[dhawiohadio[ whdio awhioah doawh do[awh doiahwiodha
+triggerall = Var(50) != 1;awdawdi awhdio[awhio[ah dawi dadawo
+;awidh awio[dh o[ hdio ahwd hawoi dhaiowh daiow doai hdioh aoi dh
+trigger1 = command = "cd" && var(7) > 0 && stateno = [150,153]
+;Jumping CD;lawdihaw dohawdo[awhdo[awhd o[awh diodhwoidhawoid h
+[State -1];awdihaw dioah dioawhdioaw hdao[ hdaiow doaiwhodiaho[
+type = ChangeState;awodhiawo[dawhodiawhdioawh doawh dawhdaowhdaoih
+value = 640;awdoiha wdo[ah dio[ awhdioahdioawh dio hdioah owdhi aoi h
+triggerall = Var(50) != 1;pjw paj wr war09 wr90 09r h0 rh0h q0hwrh q
+;oih f[aohi fawhf ihw afHfh afh wapfh apfh awipfahfip hfipah ah af
+triggerall = command = "cd";awfhwa fioh awfi awfi ahf awofhawio fhaa
+trigger1 = statetype = A;awipfh wifh ipfhaipfhaipfhawph awph awai
+trigger1 = ctrl = 1;awfiha wo[iah[f ahf hio ah hfio aw ahf aoia
+[State -1, I hope Elecbyte fixes the bugs I reported];awofhi awo[fh
+;awdih awdio[awhi adwo[adh adowiah dawo[dhi wd hwo[ dhowhd ao whd
+type = ChangeState;awfhioaw foawhfawfioawhfiafoawhfio ahwi hfoah
+;awopd awdawhdoiah wdo[awhdioawh[ odh awio[dhawio dhio awdh
+value = 260;awfoiah foiawh iofhioh oafhaio fha awofhwofh awo afh oa
+;awipdhawdh aidh wio[daiodhaio whd awio whd hwidh adhwd oawdwo
+triggerall = RoundState = 2;awiph dawiodhawi dawdaw aiodhaw da
+;awiph awiodhawh awiohdh awiohdh awiohidhawh iohod hi oi hodh
+triggerall = var(50) = 1;awdihaw dioawhd[awhd awd awio ahoawiph ai
+;awdoiawh diodhiopa haiodhawo dawdioahio hdioa hwdiohdwio daioh 
+triggerall = statetype != A;awdihaw do[awhdio[ aw hdioawhio haw
+;wiodaho[wh do[h wdio hawdi o[ dhi[ dhaw[ dhwiohdio[ahwioaoihado[ iwh
+triggerall = p2bodydist x < 36;awidh io[whioh dawi doah doh awd
+;awdiphaw dioahiodhiodhiowhio[awdio ahw dawi daw dhawo dawh
+triggerall = p2bodydist x > -20;awdiha wdihawdo[hwdo awdawhd ao dw
+;lawoihd awo[dhaiodhai hiodhawio had iodhwio dhawi ho dawo dhawodhaw
+triggerall = p2movetype != A;awdipawh dio[awhdiawhdio ahwdo[ a
+;awdj awpdh awidh aw[dh wiodhaw hoi[ dah wio dhwio dah aio dawdh a 
+triggerall = p2statetype != L;awdihaw dio[ahoahdaw dhawiodhwo[dh awo h
+;awdih awdio[ahd awh awdio whdio hdo[awhdoawh ioa hio dhi oawh 
+triggerall = p2statetype = C;awdpohi awdoahawio dhawi odhi wdo wh
+triggerall = random < 100;oawh duoah doaw doawh oawhowidwoh doi dhwioh
+trigger1 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveContact
+;awdihaw doawhdio awhi hdio[awhi dio ahw dio whi hio ahdwad awd wo hdi hawd
+trigger2 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveContact
+;awdioh awduhawodh awdi awdo awdo howaaohwd ash doah dioh asiodh ioh wdioh 
+trigger3 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveContact
+;woidh awdhaw doaw[ dwhadioawhdo awhadihaw dhwaiodh aiowh diawhdo hoai dhaioh 
+trigger4 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && MoveContact
+;lawijd awdh awod aw[odhawodhawioawhdio awh[io hiohawo[dhwo[d hoih dao[ hiw
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveContact
+;wdij awdo[awido[awhioah dawiohawiohadio whowh dioawh iowh doa dhawohawioah
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveContact
+;awj awdh aw[dh awiodhawi hio dhio a[dhiodhawio[ hdio awhai hhoad wohd h
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveContact
+;awdijaw do[ah dio[awhio hdio hiawhdiawh d awd aw hod hawo dhiawdh awio dhaw
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveContact
+;awdiha wdawh d[awhd whidohawo[dhawio dhawi dhao[whdiowh dioah wdioh wiodh a
+[State -1, Ten Billion Blistering Blue Barnacles];awdhiaw dio[ awhdoa daw
+;apwidj o[wdho[adhawi dah awi[ ai dohawidhaw dawh daw doaw hwohdawh o
+type = ChangeState;awidh awio[dhaiohawio[ hdi awohdio whodahd io dh
+;lawdoawdjaw dhoaiw dho[awh doawioawhdawiodawidhawio;dhaiodhaiowhdioawh
+value = 435;awdih awdio[awh awhd[ hdio hdoaw hdawio dhoa hdoaih doawih d
+;awidaw[hawdio[hdio[ awh hdio hi wdio[ wh whd ahd[awhdaw dhawh da h
+triggerall = RoundState = 2;awodhi awo[hawodh awiohaodi awhodh aowdh i
+;awdj awidh aw[d ahw[dio awhdwhiodh wdio hioawh dawio dhioah diowh a
+triggerall = Var(50) = 1;awdipaj wdiahw do[ ahwo[d ahwo[ dhawio da
+;awoidh aw[iodhio awhd awdio[awh diawdioh doi hdio awhio ahd awhdio a
+triggerall = statetype != A;aowihd awo[dhwo[awio dhaw aio[dhawio io
+;awohd awodh awiohawd aio[ dha dio[ dhawawio dao hdoih diwoh daiodhiowh h
+triggerall = p2bodydist x < 36;awdoihaw do[iadio awh[i dio hdo awhdwah[ dwa
+;aw]dawwahiod aowdhaoidhawidhawodiwhdiowhdioawhdioawhdioawhdowhidawiodawd
+triggerall = p2bodydist x > -20;awoidh awo[dhawio[ do dh[aiwh dhiowa daw[
+;awduha w[dhawiod awod[h awio[dhaoh dio[wh do[ah wdoihadioha odiah io[
+triggerall = p2statetype != L;adpiawdio[awhdoawhdio[ hiohdoawidho aio[
+;awdioh awdo[iahdo[ hdoh wodhawodihwdohwaodwah doiawhdoih diohawdio ahaow h
+triggerall = p2statetype != A;awdiohaw do[a hdioawhdio hoah dao[ dhaw io
+;pawidhao[hawo[dhawiohawiodhawio haio[haio hio[io[ dhaiowhi[dhawiohao dhi
+triggerall = random < 200;awdpih awih awdi awhd[h ad[a hdio hdio[ahwoh da
+;awodiha wo[ho[d awiohdio[hwdo[i hio ahwio hdo[i daw hao hdoah diaw od
+triggerall = stateno != 300;awdihaw d[awh dio awhio[ ahi hdio awhdio daw h
+;awoidh awo[hawdiawhio[ho[di awhdoahwiodhawio[dhawo[ hawo[dihawo[dhoawh
+trigger1 = p2statetype = S && p2stateno = 130;piaw iawh iawh d[awh d
+;awd-9awd awdhiaw dioawhioawh iohdwiodhawiodhawiha dhawdoawhioawh d
+trigger1 = ctrl = 1;awpidhaodhawiohawiodhodi awh ado[ whio adio wdoi
+;awdpoj awd]opjawopj awpdjawop djawaop jop djawpo awpodj awop djop ajdj awo
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveGuarded
+;awpdoawj d]pajdo awdawdpwjadpwjadopwjdo awj awd wjo adp awjdp ajdpawjdp 
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveGuarded
+;awdijaw di[aid[h awdi adh awhdo[awhdoi[ awhd aw idhawdoh awdoih awdio adowh 
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveGuarded
+;awdopaj wdpawj dpaw dpoapd awidh awh dioawhod ahwodhaiowh dih d hwoah d 
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && MoveGuarded
+;awdoiha wdio[awhi ado awawhdowhdioawhdioh awod hao ihdo hd aowidoihaw iod
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveGuarded
+;awdpoj awph awdioawh do[wihdo[whi dio awhdo awhdhawio[ dhio[ hdo[ah dioah o 
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveGuarded
+;awdopaj wd]pwpdh awpda wdiojawpiod jaipw dhaiphwd ipawdiphaiwpdh pah da
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveGuarded
+;awpodj awdph awidh awdahdh awid hawi dhawi hdiah diwah di awdh ahd wa 
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveGuarded
+lawdaw jdaiopwj dpawh dpoahwdph awopdh awpdhaopw hdp jdpawj dopajwopd jawopdjaop
+; Guard Cancel Roll backward;awpdoj awdjw adpj awpj adopawjdo pwj adp awj od
+;awfjaw fioawhfiawhfuiawhi fwiahiawfhiawfhi hfioh fai foahfoawh ahoaw
+[State -1];awifh awfh wfh awf90h8aw9ah f89 hf89wh89 fha89 fa ha8 fawh fa
+type = ChangeState;awfohiaw fawfio[hfioawhfi ahow fio afawhfio ahf awh[f
+value = 770;awfih awfiawhfiawho[f aiowhfi ahwi[ foawhio fhaw f[afhawf
+;awiofh awfawiofhaio awiohaiohfio awhf awofhofhaiwhifh aiwhfawiofh w
+triggerall = Var(50) != 1;awfiphaw fioahfio awh fiow afhawhfaw oaw
+;lawfioh awfoha fioh wiohiofwhfiowhfio whfio ho awhifoawfioawfoih aowfi
+trigger1 = command = "back_ab" && var(7) > 0 && stateno = [150,153]
+;awiofh awio[hai hih aiohfi awofh aiowhf awfi awio ahfah awf awiofh awo
+; Guard Cancel Roll Forward;awfihaw fio[awh iafioahfiawhio hfwiof hawioh
+[State -1];awfiha wfioh fo[whfioh wio fhioaw f hawiofhawo fhawio fhawio hwf
+type = ChangeState;awifh aiofh awiofhaio hf hawiofhawio fawhfiohawfioaw fio
+value = 760;afpoawj fipawhfiawhfio[ haw fwoafhaw foawhfio awh afhiwahfioawh
+;awopjf awfhaowh foiahwfio hawof haiowh fioah fio ahfioawhfoawh fioh aiofh a
+triggerall = Var(50) != 1;awiofh awfiawh fiowhfiowh fioawhfioawh iofhwio fh
+;awiofh awfhaw fohawfioawh fioawhfioawhfoah fioawhio hfoawhoawi fahfoiawh f
+trigger1 = command = "ab" && var(7) > 0 && stateno = [150,153];awoihf awioh
+;lawidj awdh awo[dhawio dhawio hio[ hadio[awh awiodhw[iodh odh awo[hdoawi hd
+[State -1, Truckloads of various invisible audio equipment];awoidh awodh a
+;awidh awodhawio[hiodhawiohaiodhawiohaiodhaodh aw[hadio awh[ woahdio[ ahwd[ oh
+type = ChangeState;awodih awodh odih wdo[h awiod awoidh oidoai hwdioh aowh d
+;awdioh awdoh awo awho[hawioh diowhdio[ahdioawh do[ihdoiwh aiodh awiodh oiha 
+value = 600;awdioha wdo[ih di ahdi who[d ahiow doawhdio[ awhdiohaodih aoi h
+;awidh awdhiow doahd[a whdo[a wio[dh ao[wdh aio[dhioawh do[ah do[h awdoiha
+triggerall = RoundState = 2;awiodh awodh wodih awiohawiodhaw dhaw daw da
+;awodih aw[i ahdoawhio awho ahdawiodhawiodhawodi awhdiawhdio awdiohowa hd
+triggerall = Var(50) = 1;awdihaw dio[awhah dioawh adioawhdi aowh doiawdaod
+;awipdh ao[dh awi[dhaio[ dh hwdioahdohaw odih wiodhaioh dio ahiodaioh dhio 
+triggerall = statetype = A;awoihd awo[dhaodh wio[dhio[aw d[aw doah do[awhdo[
+;aoh [oahiw dio[ aw[dhawio[dho[idh awio[ hai wo[d awodhwao[dawiodh awo[dhawio[ h
+triggerall = p2bodydist x < 32;awoiha wo[dh doh awdohadio awdi[hao[ hwio[ h
+;wadiah wdo[h adi adio aiawhdio ah awhdio awh dowihdwahd ioawhoiwh do hiaw
+triggerall = p2bodydist x > -12;adohiaw do[awhdio awhio hdoahao dhaw
+;wadiahwd awiohd awoh dao[wih d[aowh dio[ awhoah doih doih awd[oah wd
+;wdiajw dioawhdio[awhahdioawhio[ dhaw doawhdioawhio hwio hawo dha
+triggerall = p2statetype != L;awidawdh aio[dho[h awdi awo[dawio ho[wiah
+;awihd wao[dhawdhawiodhi whd wadh iodh awo[dhawo woidh aio[dhoihaoid ha
+trigger1 = random < 400;awiodh awo[dhaw dhioawdho[ wdhi iawodhiawo[ do
+;lawipjd ao[hi awo[dhawidhawio d[ahwai[ dhai waidhawuodh awio[dhaio dha
+trigger1 = p2movetype != A;awoidh awo[dhawohaiodhawio haiodhawio ai dhaw
+;awdoiahw dioawh0 ado[whd wiod awiohio dhio[ awdhai wh[ dawhi wadawh[oi
+trigger1 = p2statetype = A;lawidhaw duawdh awiodhawio daio io dawhdoawhdioa
+;apwihdawih iad89w wfh aw fhawfhawifhawh fiaw aiofhaw ioafwhf waofhiaw oa
+trigger1 = ctrl = 1;awdoihaw dio[awhio h doawhdioawhio hdiawhio hdio ah
+;awdawpdh awiodhaw awidh awdhoawd oaw dioahiw dioaw diaodiawhd awiodhaw
+trigger2 = stateno = 950;awidh awdoh awioaiodhaio whdo aw[dahow ahdo[ah
+;awdoiawh dio[awhawhdoiawdio[ aw awhoaio[daiodh oid awhd awhiodaoi wad 
+trigger2 = p2movetype = A;awdoihaw o[haiodh aio[ dhawdio[ ahdo ha w[iod
+;lawdiawd ahdoaw dhoaw dioawh ioawhdioawh iodh awiodhawodh awioh adio awhio h
+trigger2 = p2statetype != A;awdoiawh dio[ahwi do[ahwiohdawo dawio 
+;lawd aiwhah dawi dhaio[ dhao[ dhawdh awiooi dhao[dhao awhdoawi diow
+trigger2 = ctrl = 1;awdioh awduiawho[dioh aio[whdi adio hd[ dio awhdoaw
+;awadjawp dawio hawio[dhawdawio[ dha wiodhawio dha daw dawi doaw dhioa
+[State -1 If you're looking in here then you should go to hell];awdioh aw
+;lawodhi awo[dhawio hai haio hawi daw haw dhaio dhaio a dhawo dhaw da
+type = ChangeState;awdiawh do[awh oaih io[hwio[ dhawdio[hwaowah doih
+;aiwhd aow[dhi ao[d awiodhawodh awoidh awiodh awio daohiwiodh aoih dioh
+value = 620;awidhawodh awodh awiodhawi haio[ hadiwio dawo dhawo haodha
+;awoihd aowdh aio[dhio[ awhawdio[ awhi ahiohdawiodhawi dhawdhawio doih 
+triggerall = RoundState = 2;awodih awodh awiohawio haio who[dhawio hdioah
+;awidh awo[dhawio[ hd awio dhaw aio[ dha dhwio dhawhdioahwodhoaw hdoah
+triggerall = Var(50) = 1;awiohd awo[dhawiodhawiodhawio[ ho dhawio dhowhi ad
+;ioahw do[awhdioawhi[ adhw dioawioa dawh dawhdaw hd9aw dioawhdia wdiohawio dh
+triggerall = statetype = A;awihd ao[w awipdhawio haw awio doawh doawhdawiohda
+;aowihd awo[dawiodhawio[ hio awio ad waiodhawi doa wiohwia idawh dwaodh ad
+triggerall = p2bodydist x < 32;awidoph awo[ awdiwahdo[wiahdawhdio[awhd[aadw
+;awodih aw[d awdhawio[dhawo had hiodioa dhaw dwi dhaw dawio dha hawohiwda
+triggerall = p2bodydist x > -20;awdphiaw[h iodah wdoiawdhoawd[h adoi[awhdoa
+;awhd awodh ao[dhaodhwadowadiawh diohd iodhawodi wdio wdiaw dio whaifhaih
+triggerall = p2statetype != L;awiohd awodh aio[dhawi aio daw awdho awio d
+;aowihf woh fo[ahwoaifhaw oawfhio[fh wfi[ afi who afhiof aio haohof hafih 
+trigger1 = p2statetype = A;awdihaw dio[awdi awdiowhdio awih doawhdhio awdhi
+;awidj awio[dhawi awi oawh ioadhwio d[awhioahiohdioawhdio[a hawioawh dwio h
+trigger1 = random < 400;awiph awo[h wiodhao hwoadhwiodhawio hadhawiodhao
+;awihd a[iohawio hdo awhd awdio awodh awodhawo[dh awiodhawih doih diohawo awd
+trigger1 = ctrl = 1;awih fwaio[h awiodho[i dhao[dhawo[dh oawiodhawiodhawio[h
+;lawiodh awd[ohw dio[ahwdoha wodh oi hdoawh doiahwoidhawod awiodiowadaoi
+trigger2 = Vel Y > 4-((stateno = 950)*2);awdih awo[daiodhawio dha dawhoi
+;awopdja wpdhwipd hawh dipawhdipah di ahdh awiohawidh awhdih aiw dh hwa
+trigger2 = p2statetype = S;awoihd o[whdo[ahwdio aho[ hdo[ haiodhaw dha
+;paw dih aipdhaiowh do[ hdw ahdioaho[ awhdh d ho hdioawh dhadho[ aadi[h 
+trigger2 = random < 750;awoidh awio[dhioh dao hdo ahwdh aw hda hwd a wohd
+;awodhi awio[dhai daio dhaw[ daw ioawhdio hdi ahdio ahd ahdaiowdh a dha
+trigger2 = ctrl = 1;awoidh awio[dha oawih diodhwiodhwod hao da hd dio[ahwd
+;awodh awo[dhawo[dhaioh dio hdio awhdih aodahwiodh iaowdioah odah ohd i
+;Roll Backward;awdiwah do[whdo[i awdo[ho[dw adh a[h doih doai hodi haoh wdoia
+;awdoih wo[dihawio[dhaio[wdhaio dha dhaiohd aoihdioawh doiawhdoh aodih a
+[State -1];awdoiha wdio[hiodhaiohdioh awio[hio hdi wd [oahiohdawo dh
+type = ChangeState;awdihaw do[ihdo[i ahdi aiohiodh aoh aidhadh wa a
+value = 740;awdih awdio[hdi hiodhawi hawio daw dwa dioawhdioh wadhoia
+;awidh awo[dhawidhawidhaiodhawo[ dhaih do[wahodihawiodhawiodh adohdioh
+triggerall = Var(50) != 1;awdipha diawh[iaw do awh ahi hio adhwo dha wh
+;wad awihawi hai[ awdio haodhi ao[whdio awhiawhdioawhiahdio[ awhio hdi
+trigger1 = command = "back_ab" && statetype = S && ctrl = 1;awidh awdhoaw
+;Recovery Roll;h8 h h [[ ofhwo[ fhoia fhoahoifh awio faih ofhi oihf
+;aoiwh fo[awhfoah faio ha hfoh awfho afoh fioh fofh awha faofh wfowh a
+[State -1];awfiaw [fahfowhafo[hfioafoah fo[ haio fh fof ffh hfhf hf
+;awoifh awo[fhao[fh [h wf[oh fo fh[f hfoh foh fwoh fhofaowh foh awfh wa
+type = ChangeState;awfihaw f[h awfoh wo[afhhf o hofh owfh afhoifwhiaf
+;awiohf [awifhoa fwoahfoawh faw fh awfoh wfh wo ahfwh wh f hffowhfw 
+value = 750;wifha wo[h fo[awhfoahiohfoawhfioahiwahioafhawfh fo fowh fio awh
+;awofih awofhawifhawihawfi hai aifhawi afh wfoaw awh fiawf f af awfwf
+triggerall = Var(50) != 1;awifh awio[fhaw awio fawhi ahfwio fhawh fawio a
+;awofih awfi[haf wofh awio hafio afoifh wafh wif hfh[ whohaof hawf[iho
+trigger1 = command = "ab" && movetype = H && ctrl = 0;awfih wo[fawofh
+;awfioh awio[hao[hawofhawofh aifh oah owhi h fioahowi fwia awh foawifawf
+trigger1 = canrecover = 1 && statetype = A && pos Y >= -12 && vel Y > 0
+;awfha wio[fhaio[fawhi oafho[ahfawio fawh oafhwio fha [fifhf fwaf
+;Roll Forward;awfawj fiaw fh[aw foi fhawifhawoifh woifh awio[awfoi[h
+;awfohaw fio[awhiawfio[ awhfafioh afh[ awf waof haw fioahihfo 
+[State -1];awfioawh fo[awhfio[ hwa o[awh iwahoawfh i[hwfo[iahfoai h
+type = ChangeState;awfiwha fo[aw f[h fofhoi[h awh fo[ifh aio ho[ o h
+value = 700;awfjaw ifawif h[awfioawhfoawhfio[ whowaw aohwoaio fah fh[
+;lawfaw jfiawjhfiawhfiawhfiawhiawhi fwh fwh aoh afwafh awfh awhawiofh awwa
+triggerall = Var(50) != 1;awfihaw fiawfioahioawfhio wfhai ow afowf
+;awofih awfiawfoh awiohawfhawo[fh  ioawhfoi hwh foi hifaoi hifh
+trigger1 = command = "ab" && statetype = S && ctrl = 1;awfiohw afo[h af
+;Forward + Bawfipjawfowa[fi hfio wa fhawi aw[ awh awfhio afhi[afh 
+;Trap Kick (chained)awfihawifoh awo[haiofhawio awfh[f oawi o fawfho af
+[State -1];aawfoiwahfo[ha fioaio[awhoafhwaofhawfhawio[ hffho hwafoi 
+type = ChangeState;awfihaw fo[awh fh awfo[awh fawiohfiwo hioawh fa
+value = 260;awfpaw fwa fh[awh [ifho[awhfoawh foahi [fh aowih fai whf
+;wafiahw fio[awhiawfiawhfi awo[ awhfoawhfiahfiawhio[hawh f hi whofhi 
+triggerall = Var(50) != 1;awfihaw fiawhfio ho[ afhw fio[ fhaw h
+;lawfipawh fioawh[awfioawhfi awfiawfioawfhawiawhowhaf[h awhafh awf
+triggerall = command = "fwd_b";afwihwiowhfo[awhfiahfioaho[awho[hfi
+;afwapofjio[wfhioahio[afho[h oahifiaw f ahfo wihf[ahwfioahwiofh awoh f
+trigger1 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+trigger2 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+trigger3 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+trigger4 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0
+;awpfiojaofhwaiofh awo[hfo hawo haihwa[f wiaf fh  fw fh  hfawh ofah 
+[State -1, Rolling Rolling Rolling];awiofh awio[fhaiofh aw fawhi fo
+;lwaifoh awiofhawi foawhaw[ fahioaw faw[hfaw hfio fioao[w fhaio wf
+type = ChangeState;awfoihaw fio[ah awfio[ ahfiawhiawfiawhf awh aw
+;lawfioh awo[fhawiohawio hf[awohawio hio[ h fhawi [awh fah fw
+value = 630;awfiohaw[fi awoh awo[hafi iohafo[ hf awofhaw
+;lawfiawhf awo[fhawioawiofhoafh awo hao hiawfoi[ fhoifhafo wha
+triggerall = RoundState = 2;awfawjfawjfiawhfio awh[ afio awhfaofw
+;awifh awihio[fhah awio[hio[hfi[ awohao[hawio hf hfi awhfaoi haio f
+triggerall = Var(50) = 1;awfioawh foawhfoawh fioawhfio awh[ awhow f
+;lawfihaw ifoawh fowh fio[awhfio[whfio[ hio[fhawiofhawio fhio[ wfhio af
+triggerall = statetype = A;awfih awio[fhawiohafio whfi awfh aw foaw
+;aiwhf [awhi o[afhio fhwio fhawo awf iaofhawfhao fhwofh o fhao fh
+triggerall = p2bodydist x < 42;awfioh awo[fhawi awohf awfo[ fh
+;afiwhaf awo[h oaifhofh awo[ fhaawfoh awfoawhfoawh aoihaiofwfoa owi
+triggerall = p2bodydist x > -12;awfioh awfihafh waio fhaio wf[a
+;afoh aw[ofhiawowha[fh awofi awhf[oawh foiah wfo[ihawo[fhawo[h f
+triggerall = p2statetype != L;aoiwh awioh doawh doawh doawh do[ awh
+;wdiawh dio[awhoaw dhoaw doh dawoh dwiadhawod awhdado[wih do[dh awodahwo[
+trigger1 = p2statetype = A;awdoihaw do[awhioawh dawio dhwio dhawio dao
+;awiodh awo[dhawidhioadhio[ dhwoa dwoadhawiohdiwo hdowhdiowh o[h
+trigger1 = random < 300;awdioh awdohawo[dh awdi awdio aohd awodh awod h
+;iohw d[ohawdoh aw[dohawod awo[dhio[ dhwoa aw hdawi dawiod awdoawd
+trigger1 = ctrl = 1;awdipja wdiah wid hawo[dh aoih dioahwdoh iada
+;awdaw diah di[ hdw d]awd awpdawdh apwdh apd hwpd haiphw dpah wpdh aw
+trigger2 = Vel Y > 4-((stateno = 950)*2);awdiaw dpj awpda wdj aopwd
+;awdhia wo[dh awodh aiowdh aiohdoi dhio whdioawh doaih wdoiah doih 
+trigger2 = p2statetype != A;adi awidpah dpw hadph wd apw dhaipwh dipa wh
+;awdiphaw dip awhdawhidhawdawhpdhiawd awpdh iph daph wdpahi pwih daip hd
+trigger2 = random < 750;awdih aw[dh awiodhwiodh o[who[hdoawh dawdoi
+;awifpwhf ipawh fpah wfipahfpih fpwfipawfh apf apw hfipawh fw fpaw f
+trigger2 = ctrl = 1;awiphawiofhaiofhaiohwiofhawowhfioahfioawhoaihfawofhaw
+;awifh aiwfh awpfawhf iapwh fipawh fpaw hfpawih fpai whfipawh pifh aip 
+trigger3 = p2statetype != A;awfiphaw fipah fipw fiawf hawfp awhfipaw
+;awpfih awipfh awihawfip fip awf whip awhipafipaw fhipfh wipfhaw 
+trigger3 = random < 750;awfih aw[iofhawifhapw fawhipf hawf aa
+;awfiha wi[fhawof ahw[fhawofhi awfoh ao ihfao hfioh wfaoih wifh 
+trigger3 = p2movetype = A;awfioha w[fiahi[oah wfo ho[wh io ah[wfh 
+;fiawhf [aih f[awh foawhfoah fowi hoawh foh woh fo whfoah wofi hwo fo awf
+trigger3 = ctrl = 1;awfioh awfio[hiohawfo whafio whfio hfio[hwo[ hfao fhiw
+;awifh [awofh aw fo[w hfoiawh f[oawhi f[awioh wihwwp hipwh ipawh pih fawi
+[State -1];wifh ao[wh faio hfaw iofh awofhawo[fhawio hf awhfi hfoi fw afhoi
+;awfiha w[fohawfoh awo fh[f h[awio faiofaioh fawio fhwio aoih awfh fh wioh 
+type = ChangeState;awfawfiah wf[ awhfh aiwh fpaiwh fipwh fiph awfipahfphi
+;asoidh asodh asodasio dhas[  dhaidso dha[d shai dhas[ doashdo hdh aod hid
+value = 250;aosihd aioshioahsio dasho dash ash dioashi dahdah d as iohdas
+;laishdoa shd[oahsidoh sodh as[d h[s hd ashdas d[hs dh a[sdhiao shdaos
+triggerall = Var(50) != 1;asdioh asdio[hdoh sdio h[ hdoas hdo[ shd sh
+;asdiohas dio[ashdiso hiodhaso hai dai doahio dhs sdi ao ados id asod 
+triggerall = command = "fwd_b";asihd aio[sdh hsdoah sodh a sdh asd o
+;asoidh ao[sdhais io fhaowe fo awifmfiowafmiofmawio fmw wm owowafmwo
+trigger1 = statetype != A && ctrl = 1;aiodh a[wodh awiodhaio[ whdio aw
+;waiofh wofiahwfioh aw[fawfw,afopawkfwpafjwfhwo ihfoh fiohf o hfo
+;Close A;awdih awdio[hadowh dwaoh[od hw[dowhado[wh dao dhowh dowdh w d
+;awdiha w[dioh adhawio dha dwh dawh d[a hdwad[ awodh awo[dho aw do[a wh
+[State -1];iah sodih asiodh a[ sda[sdoasdio hasdhaso[dhasodih sd h
+;asihd a[osidhao[ hwo[dhao[dh dwh o[ahw[iod hawo[ dhao[ dho[hi do[ hi
+type = ChangeState;awdihaw do[awh daow da hdawiodhao[ whd[awoh d[a whd
+;awdioh aw[dohawod hawo[dhawo[dhawdh awio[dhio[ahdo[aw hdohawdoi hawd
+value = 205;awid[i awhdhaw[d hawio dhoawdioawhdioh aw[iodhawio[ dawd
+;awdpoaj wdpawjdpawj adpwjdwaj dojwpaj dpawjdp wop dja awop da daw
+triggerall = Var(50) != 1;awdpiawh[awh dioawhd[wadoiawh d[o awhdw[
+;awodih awo[dadio awdh[oaw o[ih aio[wdhawihdioawhdowahd hawdhaw[d ha
+triggerall = command = "a";awdihaw[do hiawodawh dhaw dh aw doih awdaw
+;awoidh awio[dhawidhwo[ dhaw dhawioh diohad[awo hadhawdowhd[awodhwio[d
+triggerall = p2bodydist x < 20;awdih awdo[hdihdo[iawhdwo[dhi adw[dh awi
+;awodhi a[dioao[hdi hwado[haoawhdowhdoawhdio awhio[ hwihiaw dw[dh awo[ awh
+triggerall = command != "holddown";awdoiawh do[wdhawi doawhw doi dhwahd
+;awohd awiodh[awiao dhawio[a doawhwah dwah dawh wiah iawh dia ha hioh 
+trigger1 = statetype = S && ctrl = 1;awoihd awodhawo[ dhawdiawdwa
+;awodh awo[dhioadhoaw d[wo ahdi aw[h awiohai hod hawdah dao hodh od h
+trigger2 = stateno = 200 && AnimElem = 4, > 0;awdioh aw[di awd awdo[ wdhia
+;awodi[h awodhawihaio[dhioh awodhai hwi odhawo[hiawdhawo haw[o aw dio
+trigger3 = stateno = 205 && AnimElem = 5, > 0;awdih aw[dh awio[dawhiod[awhd
+;awoidh awo[dhawio[dhawio dhioaw dio[awhdio[ ahdioawo[d hawo[ diawhd a
+trigger4 = stateno = 400 && animelem = 3, > 0;awdihaw[di awhdoawhdo[ iawh
+;awodih awo[dhawio[ dh awo[d wdo[hdio[ ahoaw hdio hwo[iw ho[ howhd [
+trigger5 = stateno = 410 && animelem = 3, > 0;awdahw do[awh dio[awhd awd[
+;awodh awo[dhawio[dhawi dh[awodioawhd[ awhdio awhdio awh[d awodhaw dh
+[State -1, I'm never returning to the MUGEN scene];awiodh [awiodhawio da
+;awdoihawdohawdoh awdi ado awhdawh o[wado[awho[ hwo[dhawo diaw hdoh wda
+type = ChangeState;awdoihawdio[ hd aiawhdiawhdi io awhio awh idawh[d aio
+;aowhd awdho aw[dioah wiodawh d[ioawh d[oaiwh d[aiowhdiowh do[ ihdio[ahwd
+value = 610;awidh awio[dhawoh hdhwodh aowih daiohw d[awhdo[aw do[awho[d
+;awdoiawh do[awdo[whdiowh dio[a awdhawiohadio whdo[ wd iadhwiod awodhaw
+triggerall = RoundState = 2;awdawh do[awhdio[awhiadh[ wod awhdio[ahw
+;awdiohaw do awd aw[ dhaw idhawio dh[awo daowi dio[ awhdioaw dioadhoh wad
+triggerall = Var(50) = 1;awdoihaw do[aw dio awhdio aioahdio hio[adhw[ d
+;awdoih a[doawhio dhawio[ wodh wod hawiod hawo[d hawiod awiohdo[ hdio a
+triggerall = statetype = A;awdihaw dio[awhdo[aw d[oiwhd oawhdoawh do aw
+;awoidh aw[iodhawo[awhi dioawdo[i hdawihd[ oawidh ao[whi do[ awodiwh do[ hi
+triggerall = p2bodydist x < 54;awdih awdio[awhdo[ hadioh awdio hawod awhod
+;adou oawhd ioawhdio[awh do[ahi wdo[iawd hawio[dh awo[d wo[dhwo d[hiw d[
+triggerall = p2bodydist x > -12;awdiohaw [dio awhdoiaw hd[awio dhoaw d[
+;awdo[h aw[doaiwdhawoidh aw[oidha wodi wodiawhdaiow dioa whdoah wdoiwhd
+triggerall = p2bodydist y > -16;awdo[iahw doawid ah[owidh aio[wh dwd[awda
+;awodh awodih aw[iod hwi[daw[od awio[hawdwhao[wih dawio hadh awio whdoihd
+triggerall = p2statetype != L;awdo[ihaw do[awh doiawh do[h awdoi awhd[oa d
+;awiodh wa[odhi awd[ioawh aw[o awhd awiodh aw[oih awdo[ ahiwdo[iaw hdoiawh 
+triggerall = random < 400;awidoha [wodih aw[doiah wd[oaihwdaodhiawd ohia
+;awdoihaw[ diohaw dio[awhdi[whad[ioawdh o[awi dh[iod haw[o do[whdo[ahiwdo[
+trigger1 = p2statetype = A;awpdoj wpodj awpdoja wpdo awopd jopwj dopaj wd
+;oihoiawnd aowid [aodi awdohawodi hawiodh a[woidhwo[dh aodhaowdh oaiwhd ahoi
+trigger1 = ctrl = 1;oiha wdoah wdoawhdioh awdowh doidh awidawiodawio
+;awodh aw[diohawo[dhawdio[awdioawhio ahioawh dwiodhawdio wdoawh doidha
+;Close B;awdihaw d[aowhi da[wohdaoiwh d[aoiwd[ioahdio[hawdio[h wdo[hia wd
+;awdijh awihd ao[wdoaiw do[ahwdo[hi awdio awo[dhawiod hoawidhaoih wdioah 
+[State -1];a[iowh doiahw do[iahw doaihwdoiahw dio[hawdoi awdo haaw[dawdp[
+;awoihd ao[dh awo[dhawi[ aodhawio hao[ hd awdawh diowhoawh awodh adawod
+type = ChangeState;aoiwh [doiawh daio[wdhaiodhawiohdioawh doawhi dawh doa
+;awdoh awdioh awdiohawio[dh awdho ao[di haw[d haw[d awhiod awdioawdiowh 
+value = 215;adwiad [oawhi dio[awhdo[awhdoiah wdohaodi hawodhawoidhawio hda
+triggerall = Var(50) != 1;aiwodh awio[di waio dh awodhiawo[ di haw daw da
+;awdiohaw do[awhdi awd awho ahi[ doawhdi ioawhiohdio awh d awodhaio[ whdh aw
+triggerall = command = "b";awdioha diohawo[haodhiawo[ dhawio[dhawio dhio wdioh
+;awodh awo[dah wo[dh awio[dhawo[dhaio[ wdhio[wh do[whdo[ awdio[ ahdioawhd[haw
+triggerall = p2bodydist x < 20;hoawihoaiwdh iawhdoaiwhdioawhdiawdoawhda
+;awoh [awiohoa d[h io dha whdio awdhawo dhaw[dh awidh dhwda whdioawhioah d
+triggerall = command != "holddown";awodih aw[dioahdio[awhio[ awdh ahd awda
+;awoidh awo[d awiodhawiodh a[dh awdiowhado[ihdo dioa hdiow dio[ ahdioaho[da
+trigger1 = statetype = S && ctrl = 1;awdiohaw do[h awdio adawh doaw do[
+;awdohaw[odhawdio awhdhawdi[ had ahdoahdiodhawiodhawiodhawohdawioh dio
+trigger2 = stateno = 200 && AnimElem = 4, > 0;awdiohaw do[hawdoiado[ hawd
+;awdoih awodh awio[hdio awh[d awdahw doawh dawioh doawdawioh oawi awiod i
+trigger3 = stateno = 205 && AnimElem = 5, > 0;awidh awiodhawodhawdad h
+;awodh awdh awio[dhawodao[dhawiodh awi dha idhawodhaodi haw adioawh whiod
+trigger4 = stateno = 400 && animelem = 3, > 0;awdiohawo[diawhd hawoh[ awd
+;awdoih w[diahwoidhawo[ dhawio dhi[awhdio[awhdio hawio[dhaiowdohiawo da
+trigger5 = stateno = 410 && animelem = 3, > 0;awdoihaw dio[awhdoih wd[oa
+;awidh [awodihawiohaio[hwdio[hdiowh io[awdhiodhio[dawio[woawh doawhdoah
+;Close Cawodih awio[hawiodao[widhia whd awidh aw[idaio doawi[ dhaihd
+;awoidh awo[dhawiodhawodhio[wdhaio dhawo doawidhaio dawo idhawodhawdo[a
+[State -1];awoidhaw [odhawio[hdi hao[ haw dhaw dio[hoiha wodhawodh adw
+;awoidh awio[dhawi ao[ dhaw awio h[ahwa oai o[awhoh dia dwo[ dwado[aod[wh
+type = ChangeState;oiahw d[oiahw do[aw do[awdioh do[awhoiahdo[ awhdoawdi
+;lawdohia wd[ioawhdioawhdioawhoi[d[awo dawihd awio[h awo[awdio awdio[ h
+value = 225;awodih aw[dio aho[ hadi awio awo[dhawodhawod[ awhdoawdioah o 
+triggerall = Var(50) != 1;awodhi awio[dhao[ hd awio[hdio wdio aw awdio
+;awiohd iao[wdhiodhaw[ dawi do[wh[ hhoaw doha wiodhaiodh aw[ adw[ahaw
+triggerall = command = "c";awdoihaw d[iawhoahdwo[hdaw dawdawo dhadio[wa aw
+;oihaw d[ioawhdoawh do[ahawio hd awiodhao[h adiawh o[i dhawi dawohwodiha
+triggerall = p2bodydist x < 20;awoidh ao[wdhiaio dhawodhawodhawo[dwadh[
+;oiahw dio[ah do[ahwdiohawodhi awiodhaoi[wdhawhdoaihdiohawdohiawodi
+triggerall = command != "holddown";awdioh waiodh awodhawo[dhawo dhao had
+;awdoihaw dioawhd awh awdoawhdo awhiodh awdo awho hdio[ wdho dho whadowh
+trigger1 = statetype = S && ctrl = 1;awiodh awio[dhawi dawo doi awhdio a
+;awodih awio[hawdio ho[hawdio[  daw hdiohdio[ ahwi ao dhwio dawahwd owi d
+;Close Dawiodh awo[dhawodhawio ha[ dhaw d[ahdiawhdo[ ahioawhio[h dawio da
+;awdioh awo[h dioawhi adi adio ahw dio awh[ iawdi hdioahd ahawh dawh dwh daw
+[State -1];awdohi awo[dhawio adh w[dhawio haio[ io wdio awhadioaw hadowidh
+;awodhi awio[hdi hawiodhaw dawi dawi hawi awhdawh dioawhio awi aw dhaow d
+type = ChangeState;awdoiha wdioawh adhiawdh awdhawodhaidh awi awodhw hdah
+;awidh aw[od awodhawo[ dhawi awidao[dhao[ awo[ awhioahio awhd aw  hawdo dho[w
+value = 235;awiodh awodhi awo[dhaw awi dawh daw awiodhawodawodhawodh dowh
+;awidwiajdioawhdioawhdioawhdioawhio[adhwiohdawiodhwodhiwodhiawdiowhoawhidao
+triggerall = Var(50) != 1;aohdoahwdioawhdiawhoawdhoawhiwhdioawhiodhawdohw
+;auwdhaowdhioadhwiodhawidawiodhawidawiodawhdioawhaiodhwiodhawodhawdiowhodaw
+triggerall = command = "d" && p2bodydist x < 20;awdoihaw[dioawhioahdioaha
+;awidhaw[odhawd who[di w[d aio hio[ whdawio[ hdawio dh ao[ da dawi do[ahw
+triggerall = command != "holddown";awdioh aw[d awiohadi[ wodhawo[ haod awhd
+;awodi[h awo[hadi whod aw hio[ hawi da[ dhawi awi[oidhawidhwio[ dhi[ awdiow
+trigger1 = statetype = S && ctrl = 1;awduo awioawhdi ao[i whdi wh adhoiwda
+;awdio[hadio[awhdiaw o[dhaio[ whd awo[dhawo[ hio[ hadhawio[ dhah wodhawawd
+;Standing Aawoihd aio[dhio[hdio[awhio ahi[ dio awhd awdhwiohioa hdioawhdi aw
+;awdoh awo[dhawiodhawio[dai[ whod wo[diawi haw dawiod[ ahdwa[awhdo[h doawh
+[State -1];awdoh awdoh oiwhdiowhdio[ awhdo[wh ad oha sdoha sdio ahdi asidh
+;awdiohaw dioawhdio hdo hdiawhioh wihwao dawo hiadhawi hoihai whio dhad wd
+type = ChangeState;awdoihaw dio[awhdi aw[dwodh wad hadiawo dhiowdhawd whdo
+;awodh awo[dh awiodhio[ dhawi do[aw dioawhioh o[ai dawi dhawodawio dhawo
+value = 200;awdiohaw [dioawhdioawh[d awhio[dhawio dhawio dh[ dhwihawodh wdo
+;awdohaw dio[h aodawodi awo[dhawodi awhdiawdio[awhio awdioawhdioawh o[hdwo
+triggerall = Var(50) != 1;awdoihawdio[h awo[dhawo[ dhawio[haiohawodh awdohd
+;awoidh[ awio[dhawiodhawio dawi dawioh dawiodhaiodh io[dhawiodhaio wido[ah[a
+triggerall = command = "a";awdioh aw[di awho[a do[ whdio[ awhoawhdo[awho[adh
+;awoidh awio[dhawiohawio[hawio[hao[ hawo[hawdiohawo[awo[dh awi[dhawio[dw o[ah
+triggerall = command != "holddown";awdih awpd hawio[dhawio dhaw dhawodh awo[
+;awdoihaw do[hdio[awhdio[ whawio[ dhih awio[hoaihd awih dawiodhoawh dawo[
+trigger1 = statetype = S && ctrl = 1;awdoiha w[dioawhio wdo[awhdio whwio[d
+;awodh awdhaw dio[awhi[ahwio[ dhawawihd awiodawodhawoh awiodhawio hdi aw
+trigger2 = stateno = 200 && AnimElem = 4, > 0;awdioh awdh awio[dhaw
+;awoidh awo[dh awiohadio[ wh adio[awhi hdioawhaio dhawo awo[ hdhiawdoad
+trigger3 = stateno = 205 && AnimElem = 5, > 0;awohd o[awhi o[aw dawio dhawi d
+;awoidh awio[hiodh awodhawo[ dho hwad[ wiodwhioawhdio[ ahiawhio[ io adhwoh dw
+trigger4 = stateno = 400 && animelem = 3, > 0;awdioh awdio[awhdo adawhdo[
+;awdioh awo[dawdi hawo[dhawiod awdoh awdio awioawhioawh awio daio hiod ho[i
+trigger5 = stateno = 410 && animelem = 3, > 0;awdiohw do[iawhdioawhdio hawo
+;awodiha wo[dhawio[hao[dhawodhi awdi awioawhdio awhioaoiawh doawi awodhawod
+;Standing B;awodih awdio[hdio awh awdio awhowihd awio[dawio haio h[dwada
+;awdioh aw[di awio awhi[ ahio[hio[hdawio[haiohawio awhio aioawhawio do
+[State -1];awdoih aw[diwadiohdio[ hao[ hadhawo[ dhawo[ dioawhdowah doi hdo
+;awiodh awo[dhawohawio[ hi dhawi hio ho[ whado hdio[awhdio[ hawio[aidh ao[
+;awdoihwd oai[wh o[ahwio adhi[ hio[ hd wadoai dwa dhawi awo dwah dawiow dh
+type = ChangeState;awdoiawh d[oawhdio[ awhi hdio[ awhdio hio hioawh di[ awhd
+;awdih awdio[awhdio adh awdowhodhi awio aw[h dhaw di awhio hio[ hdioawhdoawho
+value = 210;awodh awdoh awdio awdi[ awio ai ahdio whoadhwod aw[dhawdi ahawo[
+;awdoihwd oai[wh o[ahwio adhi[ hio[ hd wadoai dwa dhawi awo dwah dawiow dh
+triggerall = Var(50) != 1;awdioh aw[dw aiohawdo[ hdio ahodhaw dioawhoawd ow
+;awodihaw [dioawhdio[ wia dhawio daw[h dioah awo daio hwio dhaio dhio hao
+triggerall = command = "b";awdioh awdiahod awdi[ awdh adiohao haw dd o[wdawd
+;awoidh awio[dhawidhawihawo[dhawiohadio[h dio whio[hio[ adhwio dhio[ hadio w
+triggerall = command != "holddown";awdhio awo[h awo[hawdio hio dhao[iwa dh
+;awdioh aw[dh awiodhawo[ dawo[ dioawdawohdo[wi dhawi dioh awo[ dhawio awoi
+trigger1 = statetype = S && ctrl = 1;oihawdoiwhdioahdioawhdoawihdawidhwiodha
+;aoihoawihdoawihdioawhdioawhiodhawidhawidhawidhawioodadhwadhiohwaoidhowhd
+trigger2 = stateno = 200 && AnimElem = 4, > 0;awiodh awo[hawodhawd awdowa
+;awdiohaw dohawodi awhdio wadh[ wdio hwdo[h adio awhdih dohi awdio hao dhw
+trigger3 = stateno = 205 && AnimElem = 5, > 0;awdoawh dwioahioah dawhid ioawd
+;asodh asodh asidhasio dhh oihas dohawoi dahiowdioawhdioawhio awhoadoawi h
+trigger4 = stateno = 400 && animelem = 3, > 0;awdoih awdioawhio ahdioawha
+;awodih awodh aiodh wodhawioahdio dioawhdioawdio awhio hdi awhdwa hadio
+trigger5 = stateno = 410 && animelem = 3, > 0;awoihd owdh awiodhawio ado w
+;awodih awo[oih faionfaio sf asiofmsiof asiofahfo iwhfawiof hawi fhawio fhoih
+[State -1, Stop looking in these states];wadioh awodi adioawhdi ahio hdoawhi
+;awodihaw dioh wdioah dioawhdio awhio hdi awoi ahdio wdio hdio awhdi awoidh 
+type = ChangeState;oawihdwhadioawhdioawhdioawhdioawhdiohdiowhdoawdwaoihdaoih
+;odiha oihawoidh awiodhawiodhaiodhawidhaiodhawio hhdawd haidhaio haodhawoida
+value = 240;awdoih awdioh wdioahwioh awodhawiodh wdh awdi awiodh awodhawo d
+triggerall = RoundState = 2;oihaoidhaoihwiodhiodwhaiodhdioahdioawhiodhiowd
+;awodihaw ohawdiohdioawh diaoidhidhiodhiodhowdo hod whiodawhi iohdowdwwo
+triggerall = var(50) = 1;awodhi awodh awod awiodhaio widwd iowh adioawhdioh
+;lawidh wiodh awiohawio dhawi aiodawdiwadi hiod awodhwodioahwi hdioawio awdh
+triggerall = statetype != A;awoidh awodh awioh adhowd iodiohdiohoidhadiowho
+;awdioha wdioawdohadoiwh dioawh oahwdoahwdiohoihaohdaosidhaiohdasiodhaiodha
+triggerall = p2bodydist x < 24;awawoihd awodh awodhwiodhawio dhawiodwoawi
+;awdioha wdiowh diawhiahdioh wodh wodh wdio whi awdhiodhawidhwiodhawiodhawodhtriggerall = p2bodydist x > -20
+triggerall = random < 1;awod hawodh awioh aiowhaiodhawodh awdh awdaowh dadwo
+;awdoh awiod awodhawiodhwiodhawiodwio dho dhwiodhaiow dhawi doawidhawoidoawh 
+triggerall = stateno != 300;oihwoaiwhoiawhoiwhioawhfoihawfiowhafioawhfoiha
+;awodhaw iodh dioah dio hwiodhawiodiohwioawhdoih wiodhawio dio awdhadawho 
+triggerall = p2statetype != L;awdih wdiowh dioawh iodhwiodhawodhawodha oiwh
+;awihd awiodhawohawdoh awio ahoahiowd iowdhoawhi dioh oiashd oiahs dioh asdoh
+trigger1 = ctrl = 1;awdioh wdowh dioahdioawhoah dio dw dhwioh awowaw diaowi
+;awodhaw dioawhdiawhdioahwiohaiodhawodhawiodhawo whd awhdioawhdawhdioah wd
+[State -1, Hunting Red Robins can be an arduous task for some];awdioh awdio aw
+;awdioh awiohaodi awhdi awoh adio awi adio hoih dawodwoahi aio wdhawdoiawh o
+type = ChangeState;awdoihaw dioahoiha oiwh dawhio dawhi awio awiohawoiha doh
+;aowihd wiodhoidh wodh iodh awohadoh wdioawhoawhdawh dawh dawohwaohwoadh 
+value = 640;awdioha wdh awdioh ohawoihd awiodhawio haiohadh wdo whdio whd
+;awiodh awioh awd awdio whioawh awiodhawiodhawio hio dhaodawo dhidioawhdioh
+triggerall = RoundState = 2;awodhi wdiawh iawhioawh iohdawio dhi awdhi awdhio
+;awih aodh awodh wiohawodh wio dhawio d doih dwiohdaoidh aiodhawodh doiwh oa
+triggerall = var(50) = 1;awdohaw dowiah ioahio hdwoai dhawi aiodhawohawdoaih
+;wadoiawh dioahdwahdawio dawio w dawiodhaodh awoiawhdio awioa dawodh awiodhaw
+triggerall = statetype = A;awdioh awdioawdw aiodhawo daio whadwadoih awdwhid
+;awdoih wdiohowdihdioha dowh dwiahioadhwioaaiodhawiohawiodhaoawh dioh aido 
+triggerall = p2bodydist x < 32;awodih awodh awd awdio awdio awdoah oawi dha
+;awdoiha dioawhdioawhdiahdio awhoh doah wo hdoawi dwadiaw dawiodhaiodhwohi
+triggerall = p2bodydist x > -20; awihd awiodh awiohawiodhdohawdio awhioh doa
+;aowih oawidhaodh wdioh awohadiowhdowh awio daoiwhd aowidhaiodh awodhawodh a
+triggerall = p2statetype != L;awoihd aodih awodi awodi awdio aio hdawodhiw
+;oiha sodih asiodhaaowihd wohd awoidhawhi diowhdioawhdoawhdoawhdawi dwaoh doi
+trigger1 = p2statetype = A;awdohi awdioawhdiowhioahioh dai awio hadohadoih
+;aOIHD IOAWH DIOahdoh awdioawh dioa dawio dhai HAWOd hiowh dioAWHDOIAHaDWa
+trigger1 = ctrl = 1;awdoihaw doawh dioawhioahdioawhao dhwah dawiohdawo dawo
+;awoidh waodh awiodhawioh awodh wioawiodhawiodhawiodawodh awio haio wiodh 
+trigger1 = random < 1;awdioh awdioawhdiawhdo awhdi awio awho dhioawhdioawh
+;lawdpi awdioawh ioawhioawhioahaoidhawiodhaiodhawiohaodh awdio awhi adio wh
+trigger2 = p2statetype != A;awdip hawiodhawiodhawio daio dawio dai awdw
+lawodih awdiaw iodhawiohawio dhio dhd hawodh owihd iawhdio awhdiohaodih
+trigger2 = random < 1;awdioh awodh awiohawiodhawodhawodhawodhawodhawio daw
+;awiodh wdoih awiodh awiodhawodwhi adiowadioawhdwiad ahiodh odi hwdioh owad
+trigger2 = ctrl = 1;awodih awdio awdi awhdiwhadioh awdiohdio hawdio awhio d
+;awdoh awodih awdiohadiowhdio awhioahdiawodwioahdawiodwiodhawdo whodiawhdioa
+;Standing C ;IOHA OFIH WIOFHfo awhfiowhfio AHwhfio awfioAHFIO awfhi A
+;lAWOIhf AWIOFHAWIOFHWIOFH AWIOFHAWO awhfoawifhaIOfhioahwiofahowi fha
+[State -1];aWOIFH Afioh aofiawh fioAHwfioh AWOfhAOFIhawiofhAOWFH aoWHI f
+;AWIPfh oAWH IOAWFH iawhfio awiofhawioFH WIOfhaoWIhfioAHW Fioah wfoiha oiaw
+type = ChangeState;AWofh aoiwf HAWIOfhaiofh awoiHAWIOfh awio fh hwaowifh
+;awofih awfioawh foIAWH fioawh foaiwf hawioH foiawh fiohafiowhfoh wfaoh 
+value = 220;WOIhf aiofh awoifh IOAWh fioah foawifh oawhf ioawh foawh wo
+;awoifh awiofh aowih awioh fawi fwioh foawfoiahfiohwfohaowif hioah f
+triggerall = Var(50) != 1;awifh awoifh aowifh aiowfhawiofh awfhawofha
+;awdih awdioh awdioawhdioawhdioh awdoawdio hawiodhawio haw hd whdoah d
+triggerall = command = "c";aoidhaw dioawhdioawhiowhdoawhdwio dhawio dioh
+;wfawiofh awofih awofhiaoih aofih ofih awoifh awofaiow fhaio fawh foawh
+triggerall = command != "holddown";awoidh wodih aiodh awodh awdhiawodhi
+;awdioh awodh awoh awdio awdioawhioawh diowhioawh dawio awio adi oih 
+trigger1 = statetype = S;awdioh dioah dioh awiodh aiwfh aofih awfioh awaw
+;awoifh awofiawfwaoifw afwoai fawnofiawfoafh iofh awofhfoi hoi whf faw
+trigger1 = ctrl = 1;awoifh awofi awhfioh aofiahofih awfh fiah wfioh oh
+;awofhi awofih awofh awoifh awiofh aio fhaiohwioah ioh wfo awhfioawhfo a
+;Standing Dih waoih wiod awhdihaodi hawodihwoidhawio dhaiowh doahi wdoh 
+[State -1];awdoih wdioh adioawhioawhio ahwio dhawi dawo dawhdoahah o
+type = ChangeState;oih awioha wiodhawohwoi h woih owih oiwh dohwodh awoi
+value = 230;awiodh awiodhawiodh wiodhawiodh aodh widawio dhoawhi awio dawhio
+;awoidh awiodh aoidhawod hodi hawd wd hawdawiodhoadhodh awodi hwodh wo h
+triggerall = Var(50) != 1;awodih awodh awoih oih awdio hdio hawio awho aodhi 
+;aidh awdioh ioah diow dioh doh diwh doawhdiohwdiohawiodh aowdhi owdh wio dh
+triggerall = command = "d";awoihd awodh wod wiodhawo awi dhaw awh dawh daw
+;awdoiha dioaw iodhawi daw dawdio haw dioawhi adowhdihiawo haw diohiaw da
+triggerall = command != "holddown";awoiha wodiawh dioawhio adhwi dhawioda
+;280eh 12[8eh 10 he1280 eh1 2h e21 eh10eh 120 1h0h120he2801h120 120 e180 2eh
+trigger1 = statetype = S;1e8 1289e 128eh8eh128eh1280e 1280eh 12012 e80 h
+;awdoiah wda0whd09a9r2h90h290e 2h1e890 90eh290 1h90 he9 20e9 2[ 2eh90[eh2
+trigger1 = ctrl = 1;1208e 1280eh 01h e012 e129ej 1290e kope jfpa japo jf
+;Crouching A1;2e0812e812h e812 e812 he1289 eh128 eh128 189 eh129 h89 2
+;08h 3r083 h09 3hr90k 2r0912rhseuifhpawohfoawifh wh308hf 093fh 0 fh0
+[State -1];08h 2r80h oiash dahwufhaoth iohst haw90r 1902 e902 je90j 90 jf
+;iha fha8 wf8aow fha90h 3902rh ja f9jwa9f0 09h e089fh efaiowf hawofhawio
+type = ChangeState;a0w8h 028j e902j 09dj1 he902 0eh0 8haw0 e0awh e0aw e
+;aiwhf aiowfh awoi awh02h9r f90awh fawiofwhaiowhf a093hf 90ahf 90wfh w0
+value = 400;awifh a90wfj a90fj pwihfifhaoihfawilfhwlifhwlfhawilfhawlih ila
+;awf09aw aw0fh aw0 awhfawifh awioah oi3 hfao9 haowhfah fa9h23 a hf9ah f9
+triggerall = Var(50) != 1;aidaiowhdoawhawohdawiodhawiodohiwdioawhdioahd
+;awdiohawdioawhio ahwio dhaw diawhio dhw dioahdio ahw dowh dioahw odia
+triggerall = command = "a";awodih awodh aiodhodh awdh aidhaiodh adioah
+;awod awodaw diowhd awdi whd awd wiodhaw iah dioahwio da diw doiw hdw
+triggerall = command = "holddown";awdoiawh dioawhdioahdio ahowihd awio
+;aodih awodh awiodhaio wd hawiodhawihawio dhd haw dai dhadh awdhiwh
+trigger1 = statetype = C && ctrl = 1;awoidh awiodhawio dahwio dhawd
+;awod awouidhawio hiodha hoaw ioadhw dioahw dawio dahio awdhawdhwad aw
+trigger2 = stateno = 200 && AnimElem = 4, > 0;awdoihaw dioawhi adio ahd
+;awdoih awo ahdi aio awh adiowhd awiohio hidh awdhw dioa haw dawh da
+trigger3 = stateno = 205 && AnimElem = 5, > 0;awdohi awdi awohado hiaw
+;awdoiah wdiooiahw dioawhdi ai aowh dioawhd aiohio whdi awodhai awdh w
+trigger4 = stateno = 400 && animelem = 3, > 0;awdioh awohadio wdhioa ia
+;awodi awodh ioawdhah awiodha woidhawdhioa wdhioaw dhioawhio hiwhio hiw
+trigger5 = stateno = 410 && animelem = 3, > 0;oaiwh dio awhio do awhd a
+;awdij awdioawio awdhaio wdhawhioaw io oaw awio dawhio iowh ioaww awaio
+;Crouching Bawdouih dioawdioawhdio awi aho ad awiodhai dadhoaw hoaw da
+[State -1];oiha wdioawhi doihadio ahawiohadhaiowhdio awdawihwadhawdh
+;awodhi awiodhawio daw dhaidoawfawofuwgufgabfgeoigengionsogmosdimfs
+type = ChangeState;awduoh wodihawio haio had wiodhawi doahwoi dawh dw i
+;sdfjoh sdiofh sdioh sdfishfisdo fhldfhsd hfsdklfhsdk fhsd fsdkl fshk
+value = 410;awihd awiodhawio dhai aio dha da doawi dhawidwio dhaidaw
+;oihi nfoiah fioasf aklsfnaklsfnasklfhasklfhasofihaiofwjaiofhawioawhfaw
+triggerall = Var(50) != 1;awoifhaw fawhknfawklfhwlfhawlkfwklfawlfkwhaf
+;aklwfhnawklfhwbfaklfawfnaklfhalhfnlkfhawklhflawfhawklhfawhfawklfhwlk
+triggerall = command = "b";awfjhawfklawhfklawhfklawhfklawhflawkfawhkf
+;awfklhawfklhawklfhawlkfhawkfawklfhklawhflawhawlkflawkfhawkfhawklha
+triggerall = command = "holddown";afihoawhfklawhfklawhfawklfhwklfhawlk
+;awkfhawklfhawlkfhawklfhawlkfhawlkfhawklhfawkfhklfhawlfhawlfawfklahfawfj
+trigger1 = statetype = C && ctrl = 1;awofihawklfhawklfhawklfawlfkhawlakh
+;afklhwaflkawhflkawhflkhawflkhawfklawhfklhaflkawhflawkhfawklfhawklhaflkha
+trigger2 = stateno = 200 && AnimElem = 4, > 0;awfklhawfklhawflkwhfklawh
+;awfkawhfklahflawkhfwklafhwklfhwlfkhawfklwhflkawhlawkhfawklfhawklhawlkawh
+trigger3 = stateno = 205 && AnimElem = 5, > 0;awflhkawfklhawklfahwkflawhkla
+;awfjawkfhklawfklawhfklahklfhawfklawhfjawbfawoifwnafioawfawbofiawfoiawaf
+trigger4 = stateno = 400 && animelem = 3, > 0;awifhawiofhawilfhawilfhawfil
+;awklfhawfklawhnfwilafnwafilawhfilawfmlawifnawilfawhfilawfilawhfawilfhawif
+trigger5 = stateno = 410 && animelem = 3, > 0;awfklhawfklwahfawklfhaw
+;awfjklhawfklhawfliawfnawilfawhfawilfawliawhdlawhdawildnawidoawhdlaihdila
+;Crouching Cawfilhawilfanlfiawhfilawfnawilfnawilfhawlifwajfilawnfilawnaw
+;awfioahwfilawhfilawfhwilfawlfhawiflawhilawhilafhwilfhwilfhawilawhfilwhilaw
+[State -1];aoiwfhawilfhawlifawfilhawfiawjfilwjfo;awfjawo;fawfawfo;awjfo;awjf
+type = ChangeState;awifawfwhafilawifhawfillihawfiawhfiawhfiawhfiailawhf
+value = 420;awfihawfilawfilawhfawilfhawilfawilfhwilfhwilfhawlifhawfilwfli
+;awfilhawfilawhfilawhfilawfilawhfiawhfiawhilawfhaifhilfhawilhaifhawilfhawl
+triggerall = Var(50) != 1;awfihawfilawhfilawhfilwhfilawhfawilfhawliwhf
+;awiofhawilfhawilfawfilawfhawilfhawilhawilafawhlfiawhifawhilfwfilwhfilhw
+triggerall = command = "c";awfhilawfilahwfiawhilfawfhnawlifawawlfhawil
+;awfihawilfnawlfiawhfilawhfliawmfliawhnfliahfwilfmawlifhawlidmawildnawdilawn
+triggerall = command = "holddown";awdilhahnwldiawndilawhldihawldiawildhawdia
+;awlidnawdilawhdawilhdilawdmalwidhawlidawdliawdilawhdilawhildhawildhalwdhaldi
+trigger1 = statetype = C;awildhalwidilawhdilawhdilawmdliajhdilawjldiadilajawd
+;awdhilnawldawildhawmdilahwdilamwdilahwdlmawdilawdliawhdilawdilawdilawdadwa
+trigger1 = ctrl = 1;awdhawlidnawildhawldmawldihawildawlidnawidwaihdnawidnawild
+;awidlhnalwidawildhawidhliawdilawjildawjildhawildjailwjdilawjdilawdjilawjdila
+;Slide Kick D;awhidilawdnilawndawildhawlidmawdilhawdilawdilawdilawljiawdjawil
+[State -1];awdiohawdilawhilawldawhdiawdohawdawidhwildhawldwildhawdawdawhi
+;awodhiawidlhawdnilwadhwadilawhdilawilahdlawhdlawhdilahdlawhidladhawildhailda
+type = ChangeState;awduhawldiawhdilawdawhdiawhildhawilahdiwhdilwhdilwhdila
+value = 435;awdhiawildawhidawldiawdilaghwdiawjodihwdilahwildawhidhawldiawhd
+;awlidhawildawldiawhdawmldiawhnildawjdliawjdilhwildawldhawildhwildawdilhaw
+triggerall = Var(50) != 1;awildhailwdilawhdailwjdilawhndilawhdilawhdlawhldiaw
+;awildhalwidliahwdliahwildhalwndliahwndilawjdlawidhlawidhlawhdilawdilawhadw
+triggerall = command = "df_d";awidhawildnawildhawlidnawlidawhndilwhdliawndai
+;awdhailwdnailwdhawildiawhdliawhdilawjdilawhdilwhdilawhdilawhiladhawidhwild
+triggerall = command = "holddown";'awhdilawjdilawhdilawhdiawldawildawlidhd
+;awhdilawndliawhndilawhdilawndilawhdliawdilanwildailwhdailwhdiawildawhildail
+trigger1 = statetype = C;awhdliawdilahwndilawhdlanwdliahwdilawhndilawdha
+;hawildnawdilhawilhaliwhawlidnawildhawldiawildhawildhawilhawlidwhilahwdhaw
+trigger1 = ctrl = 1;awildhawildawildhawildhawildhawildhawildawhildawhildhawl
+;awhdliawdnawildnawildawhlidawdilawhdliawdhawidawildawdilawhildawldhawildhaw
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0;awhdailwdn
+;awhidawildlawdhawildjawildnawildhawdilwadilawdilawhdilawdhawildawdlahldawdil
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0;awdhilawdh
+;awiohdawldawlidhwnildawhildawdilawhidhawildhawldiwadilhawildhawldhalawihdwail
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0;awhdlaiwdh
+;ahwilawndliawdhawlidhawdilhawildhawilhailhalawihdlawidhawildhalihwlihadlaih
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0;awdhila
+;awdilawhdilawhlawhdilahilhdawildhawildhwldihawdilhawdilhawdilhawdilawhdilaha
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0;awdhilawildh
+;awhdliawdnawildnawildawhlidawdilawhdliawdhawidawildawdilawhildawldhawildhaw
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0;ahilawd
+;hawildnawdilhawilhaliwhawlidnawildhawldiawildhawildhawilhawlidwhilahwdhaw
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0;awdhila
+;awhdliawdnawildnawildawhlidawdilawhdliawdhawidawildawdilawhildawldhawildhaw
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0;awdhila
+;hawildnawdilhawilhaliwhawlidnawildhawldiawildhawildhawilhawlidwhilahwdhaw
+;Crouching D;awilhdawlidhawildhawildaildhilhawdilhilhwilahadilhwdhiladhilwdh
+[State -1];awdilhawdilawdnawlidhawdlawndliwamdlawimdilawdmlidawldhialihdw
+;awiohdawldawlidhwnildawhildawdilawhidhawildhawldiwadilhawildhawldhalawihdwail
+type = ChangeState;awdhilwadilawldihawildhawildhawildawndilawhdlawihdlawi
+value = 430;awdhilawdnawildhawdilawndilawhdawildnawldihawdilawhdlawhldi
+;awhdliawdnawildnawildawhlidawdilawhdliawdhawidawildawdilawhildawldhawildhaw
+triggerall = Var(50) != 1;awildhawldalwidhawdilawmdilawhdliawdawildnailwdn
+;awiohdawldawlidhwnildawhildawdilawhidhawildhawldiwadilhawildhawldhalawihdwail
+triggerall = command = "d";awhildawndlaiwdhnawildhawildhawildhawilawhawdwli
+;hawildnawdilhawilhaliwhawlidnawildhawldiawildhawildhawilhawlidwhilahwdhaw
+triggerall = command = "holddown";awdhilawdawldiawndilawndlawidnailwdnliwn
+;adliwhdilawndliawhdawildnawildhawildhawilaildawhdilawdilawndiladhnawildad
+trigger1 = statetype = C;awdilawhdliawdnilawhdawildnawildhawlidawndlawin
+;aildhawdiladnawldiawndilahawdilawhdalhdawidhaildhailwdilawhdilahwildhawl
+trigger1 = ctrl = 1;awoidahod8ahwioawhdoawhdioawhiodwiodhawiodhawioahalawhd
+[State -1, I think Mugenesis' BG is from Samurai Spirits Sprite Rip Gallery]
+;awhdliawndawilndawhdlawdilawdihawldnawildhawidlawhdilawhdilawhlandlawidawil
+type = ChangeState;awdilhawdliawdilhaldiawldiawdilawdilawhndilahwidawildhawl
+;awdilawhdilawdhawildnawilhnildawdhilawdawildhwildawlidhawildhawildhailwhdila
+value = 132;awidlhawdilawndiawdhawldawlidhnawdwladwahdilawhdilahwidlawhdawilh
+;awdhliawndawilhdawildhawildnawdhawdjawildhnawildhdawildnawildhaildhdilawiwda
+triggerall = RoundState = 2;awhdiawlndawildnawildhawlidwaildwadwiladawlidada
+;awdhildniladhawldnawldnawdiawhdilwdnawildhawdilawdilawnawildiawdildildwliad
+;hlawidlnawldiawdilawhidlawndilawhilawhdiawhnilawhdilandilawhailawhdilahdwil
+triggerall = alive = 1;awdhawildnawlidhawdilawndilawhdliawdlawidhawilhdawlid
+;awhdlianwdliahwdilawndlawidhailwdnwildhnawildawhdilawndilawhdiladhwaldnawli
+triggerall = Var(50) = 1;awdhawdawilhdaildhawihaildhawildhilhadilwhdilahawilh
+;aworhawidhawidhawildhawihaildhawldaildhawihildhawhaldwildhawilhaliawhilhaw
+triggerall = p2movetype = A;awhdiawdhwilahawidw8laidlawdhwildhwildhwdilawhda
+;awdhilawdilawhdiawhldadilawhdailawhdiawhilahladawildhawlihfiawlfwhalhawilwh
+triggerall = random < 750;awfhawfawhfnlawfoawnfwoaifawhfnawiofawhiofawfawih
+trigger1 = statetype = A;awfhiawfmawilfhawilfahfilsfilawhfilawfilawhfilawfhi
+;lawfhlawifawilhfawilfhwilfnawilfhawfiawfhawfilawfilwhfilwhflawhfilawhfawilhw
+trigger1 = ctrl = 1;awfyhilawnfilawfhawifawilhflawfilawhfawifhwalfawilfhawlaw;
+awhfliawnfilawhfilfilawnfilwfhwilfawilfhawilfawlfhawilfof8hpisejfiopsefseioh
+[State -1, Can this possibly be a jump state?];awhfiawhfilawhdlawiwnadilawhaw
+;afhawifnailfhnslfmsdo8finsioefnseoifmsefmseiofsiofnsoidfhoisefhseofhseiofhio
+type = ChangeState;adhilawdawildhawildawldiwhadiawhdihawdilawhdilawdawhild
+;awhdilawdnawildhawildawlidhawildansdiofsdmovishvoisnviosniosvnsiovnsefwa
+value = 40;awhfwilafeilfbhailofiilsdvsdhsdiofsheioefioehsfioefisefosefsiohs
+triggerall = RoundState = 2;awdhiawhdawildhaildnwaildnawildawildhawildawhdil
+;awhdawndilawndilawhdilawdawlidhawildjawidhawildhawildawdilahndilanlidmawdda
+triggerall = var(50) = 1;adhilawdnwlaidhwildhawildhwildhwildhwildhaihaildhail
+;awhdilawhdnailnlifmailfhailfhsilfsilhfilsefhawdiawdaoidajmdioawmdiowmdioda
+triggerall = statetype != A;awhdialwhdnawildhawildawildawlidhwildawdilawhdila
+;awhdilawhdawildhawilhawidhldihawildhawdilawhdnilawdhwildhawildawidhaildhawilh
+triggerall = p2statetype != L;awdhialwdnawildhawldiwdiladhawidnwladiawdlawin
+;awhdilawhdnailnlifmailfhailfhsilfsilhfilsefhawdiawdaoidajmdioawmdiowmdioda
+triggerall = p2statetype != A;awhduiawldnligmsilgmsilgmsilgsmilgemgilsemglsge
+;smeglismegilsemgsegilsemgilsemilsmsilmseilmsgimgisegseglsgmilemgilsmlisemli
+triggerall = p2bodydist x > 56;seghiselhgilsengilsemilsegmilgmeilgmsgilesilem
+;semglsegmlsegeilsgmlsigseigmseglsegslgimsemselmseigmseilmsgmsgmeilselgmiseil
+triggerall = p2movetype != A;lsgeilsehgilshgilshegilhselghseilghseilsehhseslsegi
+;sehgilshegil sehi sgi segi selghsil hs sei ghsei ls ghs gseil seghishlgehi
+triggerall = life > 200;seiglseilhseilhseihsegilhgiselghslsehgilshilsglsehilsg
+;sehglsehgisehgisehlseilhgilsehseghisehisehihgilegilsehsghilsehsghilegilseh
+trigger1 = random < 50;sehgilsehgilsehgisehgisehgilsheisgheilgheilgilsseghilseg
+;sehgilsehgilsehgilsehilsehilseghhgilsehgilsehilhilsehgilhgghseilghselighseli
+trigger1 = ctrl = 1;awfhilahfilawhailfhawifhawilhailhafilawhlawfilwhfilawfw
+;sehgilshegil sehi sgi segi selghsil hs sei ghsei ls ghs gseil seghishlgehi
+trigger2 = random < 50;ahilwawhfilahfilahilawawilfhwlfhawilfhawfilaalwhiawlfh
+;sehgilshegil sehi sgi segi selghsil hs sei ghsei ls ghs gseil seghishlgehi
+trigger2 = stateno = 102;awhfilawhfilawfliawfilawfilawhilhfwlaifhawilfafw
+[State -1, Row, row, row your boat, gently down the stream];afilhawlfihaw
+a;wfhawfniofvniovmw80htq093jw90dff093f903efj90fj90w09fj039fj0932jr903j90j
+type = ChangeState;awhilawdlawdilahe8fh3fh08jfwefwjhfoiehfioshiofhseiofhseioh
+a;wfhawfniofvniovmw80htq093jw90dff093f903efj90fj90w09fj039fj0932jr903j90j
+value = 102;awhilawhr8lawhaw8f0hf0ahwf09h09wahf90hwf90aw90faw90fw0f9hawfafw
+triggerall = RoundState = 2;awfjilawjflawihfawilfhawilawfliawhfilajfiljawil
+;aawhdilawdjilawhilawaflkawfawifwiafwalfjwalfmawfilawilawmflawifhawilfhaw
+triggerall = var(50) = 1;awfhilawfnlawifhawilfhawihawilfhawilfhawilfhawilf
+a;wfhawfniofvniovmw80htq093jw90dff093f903efj90fj90w09fj039fj0932jr903j90j
+triggerall = statetype != A;awhfilawfnawilfhailefmilfhafilwhilfhwlfhiawli
+;awhfilawnfawilfhawilfwafilwahfilawjilawfhawilfhawlihawilahflaifhalfihfilh
+triggerall = p2movetype != A;awhlfiawfhilawhfilawhilawfhailfhawilhwilahfailh
+;wo8h f09h 90f 3j903j90f j390 fj39 j90j390 j09 j09 fj0we9 fjwe fj90e09ws fse
+triggerall = p2bodydist x > 56;ahwilfnawlifahwfafoebfaofnaeiofmaeiofmaeio
+;sfj 39-fj 9se fjwe jf w2fw0 fjw f0ef90w 34fh9w3 f9 hf9 wh90 4hfw f903wfw3w
+triggerall = random < 50;ahwfilawfliawhfwilfjawilfnawilfhawfilawhfilawfilah
+;w803h w90fh w0fjwe 0f0w3 f9wj3fj w90fwjif j0 wh3f wh8ifh w90 3f f90w3j90f w3
+triggerall = stateno != 300;awfhlawifnlawifhawilfajlifilawhfilawfhilawhfilawh
+;w3fjw3fw3h f0w3h fw3 fw380fhw30 fh9w f903hf0w3 f90ww390fhw90 fhw90 fh 03f9f 
+triggerall = stateno != 100;awfhiawflawlihanilsdflahwfilwhailfawfilahfilhawilf
+;wfh8 w0fh wf90wh f90w3h90 whf9eh f9w h3f hwioeh fiowehfiowehfwehfiohweofhwfw
+trigger1 = ctrl = 1;aw9fha w90fyh0 qjf90fj3 q0fqjf90 jf90j f903fj09 j09f j3
+;Jumping A;83oh fl32hfl8 39fp32h f3fj39 fp23fj 9pfj 239pfj9pf3jf9p 2j9p j
+[State -1];f83h2 f039f9023 f9023 jf9023jf902jf90 23jf9023j903jf903 fj2390 
+type = ChangeState;wef08weh f90wh fweifh eiofhwe f90wejf90wej hfwhwefweffwe
+;awhfilawnfawilfhawilfwafilwahfilawjilawfhawilfhawlihawilahflaifhalfihfilh
+value = 600;we9rfh wef8hwe ofiwefhweiohfwehfweiofhweio fhweh fioehfowehfio
+;awhfilawnfawilfhawilfwafilwahfilawjilawfhawilfhawlihawilahflaifhalfihfilh
+triggerall = Var(50) != 1;ewiofh weofh wefweh foweofih weiohfiowehfoweh fwe
+;wehfo weofhwe fiowh fiowe hfiweofi hwefio wehfioweh fioweh foiwh efiow heiof
+trigger1 = command = "a";awouihawoihawofawhfohafioawhiofhwafiohaoihfwaohia
+;wfh8 w0fh wf90wh f90w3h90 whf9eh f9w h3f hwioeh fiowehfiowehfwehfiohweofhwfw
+trigger1 = statetype = A;awfioawfiawhfilawhilawfhilhfilawhilfhwilfhwafilhfilw
+;awhoinfipawhioawhiofhawiawpfawiofhawiohiohaofhiawhawfioawioahfawhwhiofawhio
+trigger1 = ctrl = 1;awfiohawfwioafhaiofhafioahfoiahfioafoafioasfoawfawf
+[State -1, True Lies Cannot Go Unpunished Without Death];ahwidlawhdlawidhwil
+type = ChangeState;awdhwildwnaildawhdilwhdilawhiladnaildalidajwildilawdlaiwj
+;awhoinfipawhioawhiofhawiawpfawiofhawiohiohaofhiawhawfioawioahfawhwhiofawhio
+value = 105;awhdioawndilwdawldianilcaargarfiarfh90ah09ha90fhwifhnawiofawfhaf
+triggerall = RoundState = 2;awhfilawfawlifnawofaw0aw9fwnafo0whfawoifhawfoaf
+;wfh8 w0fh wf90wh f90w3h90 whf9eh f9w h3f hwioeh fiowehfiowehfwehfiohweofhwfw
+triggerall = var(50) = 1;awfioawfawofiawhfoifhoaifhawiohfioawfawofiwnfioa
+triggerall = statetype != A;awhfialwfawlifawmflawifjawfjawf9awjf90awjfoiwf
+;awhoinfipawhioawhiofhawiawpfawiofhawiohiohaofhiawhawfioawioahfawhwhiofawhio
+triggerall = p2bodydist x < 32;awfhawouifnawofawhfiowafhioawawoawifjawiofawfa
+;wfh8 w0fh wf90wh f90w3h90 whf9eh f9w h3f hwioeh fiowehfiowehfwehfiohweofhwfw
+triggerall = stateno != 105;awhfilawnflawifhwilfawilfahwilhawilhawlifhailfhaw
+;awhoinfipawhioawhiofhawiawpfawiofhawiohiohaofhiawhawfioawioahfawhwhiofawhio
+trigger1 = random < 50;awlahiflawfhilawhilahilfhawilfhailhafilwhfilawhilafhw
+;awlfaw90hf aw90h f0aw f0awhf0 9h faw9 fha w0fh aw90 hf90 awh9af90 ahawf
+trigger1 = backedgebodydist > 16;awfh8oaw f0qw9fh 0f qf h0f h9fh a0fh fafwa
+;awhoinfipawhioawhiofhawiawpfawiofhawiohiohaofhiawhawfioawioahfawhwhiofawhio
+trigger1 = ctrl = 1;awfawh ah ioaaw hf80awj990fawjf aw90 awj9 af9 aawfawfaf
+;awfdha awiodh aiwhd8w ahdaw9 h0ad w09dha awhdhawd whad wdioawhdi ahwi hio 
+trigger1 = p2movetype = A;awfo awhdiawh ioadahd awf a90f90afhaw90fha0 fhaaw
+;oaw fhwa08h fawiofh awofiawmfwafjad80 hd80 ahdoiawjd awoimdaiowdnawo dnaif
+trigger2 = random < 250-(frontedgebodydist);awdfho awfowh afiawhf9whaf0aw haw
+;awhfoaw fawh fwafh w0afhafh awfioawh fawiofjaw fajklfh salfawfiawhf awof
+trigger2 = ctrl = 1;aiohf awoifwgafhaw f90w f0aw9fj aofwaiofj awio fawif
+;oaw fhwa08h fawiofh awofiawmfwafjad80 hd80 ahdoiawjd awoimdaiowdnawo dnaif
+[State -1, Kill All Enemies];awo hawiodaw8 dahwndaoiwmdadhaw0d8hawd08hawddaad
+type = ChangeState;awhd iawd d8ahw90daw0dpj adopawj dawoidasmdklsjdssdasdawd
+;awd80oh awdj a90j r390krp3orjegfuwhe80j isjfi 3j rhoih ewofh we0 fhw0efwfew
+value = 750; we90fh we0fweh fwejfiow3n fipfj 8js9-esfjawefawehf9fha[oifho[ a
+;a8 fhao[8rh 3oirfjaw[0fh awiejta w3jr[0 awhf[a hfh a3r[h a[fho awieh fioawh
+triggerall = RoundState = 2;af90h af9ae 8w[fha8wh f[awhf[ weafwahf[af[afha
+;q08fh aht hwf[8 weafo9ha3h ro[awfioawfjio[awh fa348 rha[fh ah ta[ 34rha[f
+triggerall = var(50) = 1;aeo8fh a[eofh a3[8faw3 hf[aw8h fawoh f[oiawh faio[h
+;a83fh [aoh f[awioehf[aiowe3hf[aw0fh8awioejnfioaweh fa89whf [9ao3h fa9[wh f
+triggerall = movetype = H && canrecover = 1 && statetype = A && pos Y >= -12 && vel Y > 0
+;awe8hf a[w0eh a[wiofaw[io efjaw[e fha3h ow ah[fh waoiehf[ ioehawio[ hfawfa
+triggerall = random < 600;aeouifh awo[efhaw 0e8h[ r[a w0jfe9j aw[0e fa8we f
+;a09e fhaweh fopawe fh ef[woaehf [aw0efh awe[0fawjef 0j f0h f[aeh f ae[fae
+triggerall = p2movetype != A;ae80fh efh aowehf awef8hawe[fha03iawioawmofaw
+;aweofug wae8fhaw fh[awh8w0afh awo[hf8 ah0ajwpefha [weifh aw[hi aw[iofhwefaw
+triggerall = p2bodydist x > 32;wae8fh[awioh f[awfh [weuoahf awef we[fhawe
+;aweoufg awio[fh ao[fh wehwea[f0e f[aw[f0 ahf[aweh fah0f8ahe[f haweo[ hweo
+trigger1 = ctrl = 0;aeiof jaeio[ rfhawiofhw[ efiwhf o[awe8h fawhf ao[ ehf
+;awehfuo hfih aweio[wf e0pf a[0raw[0rfh awe[0f w[0ahh[ a0 wfhwe afhfawewf
+[State -1, Everyone Must Die];awe8fh[ awe0fyhaw ]03rh a[0ef awe fa[ wfawwa
+type = ChangeState;wae80 f[a 3hr[0aw f[0haw[0fj waioejf[0a j3[rawh0f haw
+;a8o0w3h r[oawhf [wiofj awpekfa[w0h aw[0fhawe0 fpaw4' fhaw[fhaw[0 fhaffa
+value = 300;awe8ofh a[o3h raoejf [0awj3[raj wefhw 34h at8h fa[0hw0f hw0f[a
+;aw8f[ hawo3fh a8ohfaw8o[fwejf [93jf[98awh efo9 wehaofh afh wa8ofhweh faewf
+triggerall = RoundState = 2;awe8fh awo[efhi aw[3ofh aoehfo[ weifaw eh[foa
+;awoefh aweofiha e[ofiah wefio[awhefio awh[ aweio[aweh io[fhio[ afhweof
+triggerall = Var(50) = 1;aeoifh a[eiofh aw[efiohaweofiwejio[f awejfi[ a
+;awefhoi[ awefih[ aeiofh aweiopfhaweo hioawehi awefho awefio[awf[oaw h
+triggerall = statetype != A;weofi[ haw[fio awhefihaweo fih aw[efao[faehfo w
+;aefo[hawefoaweh fio[whfaweio[hwfo[h awfiwefhweoafh eoafh weioh wefio ae
+triggerall = p2movetype = H;aweofuh awiofh awiofwaeh [fioawhfioawef[ awh
+;waeuofh weo[fh weio[h afiowe hwfio[aejf ha[8h 0wfyh[0wefaw8[ fhe8[hawfe
+triggerall = p2bodydist x > 54;aopiweh fo[aiweh f;aweh f[ah foauwh fowhae
+;aew[ fhoawehf awefwejaf w[aefh ioaefha8ohfiowh efioahefioawh efio awefhi 
+triggerall = p2statetype = L;aweofih awe[fio awehioafh [weiofhawio haio fh
+;lapoweh[aeiwh fioawehfhaweio[fawe fiaweh[wif wioh wio[ hawfi eo[ wofha
+triggerall = random < 1;weuofg aw[fawehfi wefo wehi[ afhei fo[ahio he
+;lapoweh[aeiwh fioawehfhaweio[fawe fiaweh[wif wioh wio[ hawfi eo[ wofha
+trigger1 = ctrl = 1;aweiofh aw[efih weio[fweiohweio[fh awiofawoefh[ aweio
+;weifh[ aweifh[ aweiofh[ aweohaei awio[fhio[ afhwio h[ai fhawe fawehi[fiaw
+;Jumping B;aoh apiofh aweuioaw8o[a 3gruo hfpu8awhf89p wh awfhiowehf awf
+;aeowufh aweofh weofweio fhwei wehafio[wehio fhweio[hef[oehfo[ ahfeafe
+[State -1];aefioh wefio[aweh oweh f[awe fo[h weio[ fhaweio[  fhowehi fai 
+type = ChangeState;ajf aehf uioah fowie hf[oaweihfio[awehfi awehahefaewf
+value = 610;weofih awe[fiowehfiwehaf i[a woafh o[fi weheawfh ao[fwhfhweoaft
+triggerall = Var(50) != 1;aihe fio[ha efio awho[fi aweio[fhawei fawihef oahi
+;oawei[fhawio[fhwei fh[awejweiofj aogt ah[h awefha[wofh weifhweio haweohfaa
+trigger1 = command = "b";aweouif awo[efihaweiofh aweweio[ fhawi efoi ehfio[ a
+;weohf ao[eih o[awh eio[whfweiofh[weiofj eilfh seilfheilafhewfh w[eiofh w
+trigger1 = statetype = A;eofuih aweiofh aiowehf iosdhfowehi fiohaweoifh aweo
+;aoiwehf [oawehi oawehfoaweihf wioaefh oifh weofh wefio wehio hiowh fwi wewe
+trigger1 = ctrl = 1;awfoh awefiowh efiohwe oifah eoif haioefh oawefhio aef
+[State -1, Sunboy, stop trying to contact me, leave me alone];aoieh fowh fao
+;aowihf wioefh awioefh awoehifweo hfowiefhowiahfo wifoawhfoihwo fhwaofhiaoif
+type = ChangeState;aweiofh aweofh aweiofh aweoifaweio fhwio fhio fho afhao wh
+;aeoifhawe fioaweh fio[awh eofi aweiofhaweio[ hfo hwafoaweh opafhweio hwfohi
+value = 3000 + ((Var(7) > 0) * 500);aweoufh aoieh fioawe fioawehfio whfiohew
+;aeoifh weao[fhi weoaf weof ho fheio afhwofihewafhwefwiofh weiohwe fewffwew
+triggerall = RoundState = 2;loaeh foaih efioh awfwweihf aieh faio fhefaafa
+;aeiohf aoiefh oaiw eh[foh awef hawi[eo fho[ whio[fhao[whfo[awhefh aweio[ a
+triggerall = Var(50) = 1;aeoifh aeowifh woaifdsjfioh weoifh aoie fiawohf
+;aoiewh f[aioeh flsdkafh;oweugw ufhaw0pf haweiofawioef ioawefawiohfo fhea
+triggerall = power >= 1000;aeowifh aowefma iowefnioawefha weofh oeifhoaafa
+;aweifh oaeifh oiaew fohi awef aweio fhawi fowhfio whf woihfoi whofi hfi w
+triggerall = p2statetype != L;aoeihw fawenfaw iefmaowef haweiof haioh fioh
+;aefuo awoefmnawioeh fioweh fowieh fioah fowhfioh wioeh afiowehfio awhio fhaewfoihawfiowejfjawoeifj ioej fioawhe foawieh foiesfjaeowh fioaweh fio awfh
+trigger1 = statetype != A && ctrl = 1 && random < 300 && p2bodydist x < 56 && p2bodydist y > 12 && p2bodydist y < 32 && p2statetype = A && p2bodydist x > 24 && p2movetype != H
+;aeoifh weao[fhi weoaf weof ho fheio afhwofihewafhwefwiofh weiohwe fewffwewawpefj weiofh weofih aweofihaw if whoeifhio wf
+trigger2 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && random < 500 && MoveHit && p2bodydist x < 16;aeofh aioefh aiow f
+;aewoifh waeiof awehfiaweh fio;awh efo whfio; h;fhweio;fhaeio awiofh awio fawef aweiofhweiofh weiofhaw eiofh woaeifhwaeof 
+trigger3 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && random < 500 && MoveHit && p2bodydist x < 16;aweofh awefhi awe
+;aeoifh weao[fhi weoaf weof ho fheio afhwofihewafhwefwiofh weiohwe fewffwewaewpfjo aweiopjwei fawehiowh fw hfio ahweio ioh
+trigger4 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && random < 500 && MoveHit && p2bodydist x < 16;aefh waf
+;aeoifh weao[fhi weoaf weof ho fheio afhwofihewafhwefwiofh weiohwe fewffwewaweihf oweifh oawei fhaio efio wehfiwefiohefio whio efio hwf
+trigger5 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H
+;aewoifh waeiof awehfiaweh fio;awh efo whfio; h;fhweio;fhaeio awiofh awio f aifh awiofh awiofio wehf oaueh fohweof aiofh awio efhi weiwef
+trigger6 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H
+[State -1, Humping Camels Is An Offense];aeoih faefijse ilfh aleiw fawef
+type = ChangeState;eufh afha foawhfioawhio fhawio hfioafh aif ofhwafioha
+;awfuo flaihsilfn ilwfhao wfiaw fhioafjawio jaiofash foiaw hfioahfioawhfow
+value = 3005 + ((Var(7) > 0) * 500);awofhi awlfiawhf iawfhail hfilshfa
+;awfioh awfioawhf ioh siof hawilf awawifh awlifh aihflai whfihawfi af
+triggerall = RoundState = 2;awfui ahlsifh ilawfh awfilawfl awhilawfhil fh
+;awfhoaw lfiah fila lfha wlfh awlfi ashi alifh ailwf awilhfawi lafhil fhw
+triggerall = Var(50) = 1;awfiohaw filahsf liawfh alifjailfh wlf lawhi awf
+;awifh awilfah slfiawh flaiwh failsf afjilwfh ila wfhllafe fewhfio aeh fwf
+triggerall = power >= 1000;afio awrpweyhsf99 0q3jr90q f8sjf 8 3hrf q fh8f
+;afhi awfilawhl awima;fomaefm8hqwet08r23jrm90fm2390rmwe90f8hwer023hr0hr
+triggerall = p2statetype != L;aw8fh awrh q90fq9 0hf 90q23j f90 9f0j  fj90 
+trigger1 = statetype != A && ctrl = 1 && random < 300 && p2bodydist x > 56 && p2bodydist y > 12 && p2bodydist y < 32 && p2statetype = A && p2movetype != H;a0 hf09h a
+;aw09hf 90fh awfawfh afioe fhuafh e0af8h09fh08hf890aw3h8aw3hf80wh0wfhwfhwiofah eiof hio wehfiawehfiwfioweh ioahweif weiohwf haio ehaoiwhfioahwo eihewfio ehafweofawei
+trigger2 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && random < 500 && MoveHit && p2bodydist x < 16;awf8h af90qw fawfa80 hwj0fe80f ja9 feh feaf ha
+;awfioh afasfh asipf shfaw fawhfawf90 awh9 f0whf9w awhfaw fipwhfoiawjfoawhfowe fawe[weioweuio[hfui ah[we fuo[whuiawio[ aehio[ fhweio[ afhihfaefwho[ f [aoweihfaf[eoi
+trigger3 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && random < 500 && MoveHit && p2bodydist x < 16;awf8h awfawhfwiafw90 a9faw90h w9f0 afaw9fa
+;afhi awfilawhl awima;fomaefm8hqwet08r23jrm90fm2390rmwe90f8hwer023hr0hra089fh a0sf ashifsfgsf as fhasf0 ashf asf90sf afawhf aofihfaw fjo awwafj aawfiawfafa;fawa;w
+trigger4 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && random < 500 && MoveHit && p2bodydist x < 16;afh afw90afh wfaw890 fa9fj aj fpasjasj fps
+;awfioh afasfh asipf shfaw fawhfawf90 awh9 f0whf9w awhfaw fipwhfoiawjfoawhfowe fawe[weioweuio[hfui ah[we fuo[whuiawio[ aehio[ fhweio[ afhihfaefwho[ f [aoweihfaf[eoi
+trigger5 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H;afhi wfawhf8 afa90 90f awjfa
+;afhi awfilawhl awima;fomaefm8hqwet08r23jrm90fm2390rmwe90f8hwer023hr0hra089fh a0sf ashifsfgsf as fhasf0 ashf asf90sf afawhf aofihfaw fjo awwafj aawfiawfafa;fawa;w
+trigger6 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H;aw80fh a0fh sfiajw foaw fa
+;afhi awfilawhl awima;fomaefm8hqwet08r23jrm90fm2390rmwe90f8hwer023hr0hra089fh a0sf ashifsfgsf as fhasf0 ashf asf90sf afawhf aofihfaw fjo awwafj aawfiawfafa;fawa;w
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H;awfuha iof haiowf awof hawf
+;awfioh afasfh asipf shfaw fawhfawf90 awh9 f0whf9w awhfaw fipwhfoiawjfoawhfowe fawe[weioweuio[hfui ah[we fuo[whuiawio[ aehio[ fhweio[ afhihfaefwho[ f [aoweihfaf[eoi
+;Jumping Caougf afah f08ah f80ajaw fjawofawfwa awfh awofhawiohfoia foa fawf
+[State -1];awf9h awf90awh fafjk aw90k f9awj 9a0f w89fhwf jawofjawiojafi wjfa
+type = ChangeState;awiofh awioh afiowfa90f jpfja sfioaj oa3hntao[ h[f hfafa
+value = 620;fipoahw ]fpahi fao[ifha[ofsh foh awio[fh[ awfawofhawio[ hfawi
+triggerall = Var(50) != 1;afiopah faiofh a[foh iah f]hwafh awhaohafio hfw af
+;awfioh awfioawh fiojsfh aiowf hawiofhawifhio shfio awiofhawio fhawioh aio
+trigger1 = command = "c";awfiph awfpwhi af h fhpawiaw hfpa awh awfhaw fhawf
+trigger1 = statetype = A;awfiohaw fiopawh f]a fawfhip awhfpawhf apwfh aipfha
+;awiofha wfioah iosfja hwofih awiohaowhifio ahfwio fhawi hafohawoawhfio ah
+trigger1 = ctrl = 1;awpfih apwf apiw fhah wfiop wif hwfioh foih fwah foawh
+[State -1, Did you know Iria character design was by Masakazu Katsura?];awfohi 
+;oih faof hwuohaf awhfio awh fioawh ioafhiofa fha fhaiof awh fioawhf aioawhfioawhi aw
+type = ChangeState;awfoiahf a[ih fa wf hawifhawiofoafh aofh siofh asofih oih f
+value = 3100 + ((Var(7) > 0) * 500);awfoah wfoh fioa whiofh awfhafoihafo awhfio aw
+triggerall = RoundState = 2;awofih aw[ofi ahwofh aiofhawio hawfi ioh awio haawfawfaf
+;awifha wfioh iosdfa hfwfh awof hawfh wo fihafioawhioawhiah fioahwiofhawio haiohawfioawh
+triggerall = Var(50) = 1;awfioha wfioawhfoawhioawhioawhioa hwio hwiofhawo faawfih awfioa
+;awoifh aiohf oisfio ajwopfjawio fjaifhoaifjioasjf ajwiofj ioawhawofiaw opfkawfihawfiawjfioa
+triggerall = power >= 1000;awfioh awfioawhfawoif ahsfh awoifh awiofh awfi awfhiaawfoih awfoa
+trigger1 = statetype != A && ctrl = 1 && random < 300 && p2bodydist x < 32 && p2bodydist y > 8 && p2bodydist y < 48 && p2bodydist x > -20 && p2movetype != H
+;awofih awiofh iosdfja fioj wfh awiofawh fiofjaio fjaw hawiofawifhawio ai fhawofawhf wiofaofhawi hif awiohaiofawio hafwahf awfhawiofafahoifwa foawi fhaioahf woi
+trigger2 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && random < 500 && MoveHit && p2bodydist x < 24;awiofh aiof awhofiafh aiowh foaiwhioawhioa
+;awoifh aiosh foawf oaiwhfio hsioawio hfaiowf aiofhwiof awio hafiowh fawhioaw fawio afhwifhawio a fhawfwio fhaiohawioh aiowhfioahwioahfioaw ha ofwfwahowiahf oaw
+trigger3 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && random < 500 && MoveHit && p2bodydist x < 24;awfoih awfioa oihfoai hwoifawofia
+trigger4 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && random < 500 && MoveHit && p2bodydist x < 24;awfha wfawf oaiwfjiof hawiof awfio a
+trigger5 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H && p2bodydist x < 24;awfih a
+trigger6 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H && p2bodydist x < 24;awfhia
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 500 && p2statetype = A && p2movetype = H && p2bodydist x < 24;awfih af
+[State -1, Koga, Gouki's Tenma was straight because I wanted it RANDOM]a;wfawioh awiohawiohaofahoish fioa whfo awifhawfio hfioawfwfio hfio hfwaha fadawdawa
+type = ChangeState;awihf afdah 8da08w hd0a h38wh rah8ah8ah8 ahd 8ahda8dhha doihawdwdoiahwdoiahaoihaoidhwoihdaiohawdoihawdoadhaohohdawohiaohidoihwaodihaoihwdo
+;awidhiohaw iahdawdoawhaiodhawi hio hdiawiodhawiohaidhaiohaiohaiohdioahdio awhawioawhdioahwa haw diod aowih dowhi aahw
+value = 1600;oawihd awohd awodh awiohdiowhdawjid awiodhawio awodhawio dhawio hdih awdhawdo hawdi ad awhdaw
+triggerall = RoundState = 2;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;awdoiawh dioah wiodhaw awiodhio hi dfiosh f;ao eho;f aweoho; fweh afio;hfioaheo;fi whaio;fhwio fio;wh fio; ahefio afio;a
+triggerall = var(50) = 1;weofu haweiohafi; weo wfeih aiowefweh fio hiw fo;awheo awf
+;awefuhweioh afiohaweio;hef aio; efhawio faweoawi fh;ei haio;ehfowe fweio; hfo;wehio ah
+triggerall = p2bodydist x < 24 && p2statetype != A;awefuo wefihweaio;afo;hafoweh a;
+;aeofih aweo;hafi weo;hafiwehf awhe wfo;wehio afhwe fo;weiwehio afhwe fwei o;afhweio; h
+triggerall = p2bodydist x > -20;awefoha fo;h aefo;whfo; weho fo;awehio; fhaio haweghia wegi
+;awefouaweh foawehawefiowehawefio; hweiofaw fho hawfio; ehaifwe aio eh;afawfoiawh fawh faw
+triggerall = p2statetype != L;weofiha eofh aweio;hfio whe afowehi afio eafo wefio waewogh aweogha
+;awefouaweh foawehawefiowehawefio; hweiofaw fho hawfio; ehaifwe aio eh;afawfoiawh fawh faw
+trigger1 = statetype != A && ctrl = 1 && random < 50;waefpioh awefi awheaweofih wefhi awioh wgoih aoigh aioh g
+;awefouaweh foawehawefiowehawefio; hweiofaw fho hawfio; ehaifwe aio eh;afawfoiawh fawh faw
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 100;awoih awildh adil 
+;aoifha wfohaw fiosehio;ehioaefhwio fhao; wefi wehifeoawfh  fiowehio hio;fhwio;fhaio; ehi afioeaefuhawefih awefuaewfafwe
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 100;oiwhaoifhioshfsiofhsf
+;aoifha wfohaw fiosehio;ehioaefhwio fhao; wefi wehifeoawfh  fiowehio hio;fhwio;fhaio; ehi afioeaefuhawefih awefuaewfafwe
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 100;asofhiasahfiashilasf
+;aoifha wfohaw fiosehio;ehioaefhwio fhao; wefi wehifeoawfh  fiowehio hio;fhwio;fhaio; ehi afioeaefuhawefih awefuaewfafwe
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 100;oiwhaoifhioshfsiofhsf
+;aoifha wfohaw fiosehio;ehioaefhwio fhao; wefi wehifeoawfh  fiowehio hio;fhwio;fhaio; ehi afioeaefuhawefih awefuaewfafwe
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 100;asfiohasifhasilfhali
+;awf08ahwf0 awfh fhoaif h[ehfwehf[eoahfeiofhofhaeiofhwo[ hfio[ whi fio hio[fe[ fhweio[fhohf[oawhi fio aeowh fio[awhfio[eh 
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 100;asilfhaslfhaslfihasilhas
+;aeihf aio[efhawi fhaw[ fo ehfi ao[fhai efhoi hfio awfh awihfio awefh aiefh[aw fhaw[ ihawofo whfa[ohfoih awef ha[ef ha[oef 
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 100;asfiohasfliahflasihfasil
+;aweifh aw[efohaweifoawehi[ aw fhio fio fhawo[ hhwfi[wh fo whifo[whfio[ah fo[hfo ahfi[ hfio[ awhfio[awof haw[ofhao[wehfwo[
+[State -1, You Cannot Escape Wrong Death];waefiph aweo[fhaweio aweh faw fiowhioaheowih ioafhio fhafiho afweofeiofhwe foawe
+type = ChangeState;awepfj awefh wiohweifhioawehfio hio afweifheio hawf; efhweio;haf wehio;hfoi; fheio fafwefawhfoiwehfioawh
+value = 1050;eoifh awiofh oiaehfioahefioh awefio; awehawo;h awfiowhfio;awhfoh awo fhao;eh foawhi faio; heo;f aw;o hfa ;hif;w
+triggerall = RoundState = 2;aweihf aeifh ao;e fhwo;ahfo;awehfo;weh fo; wehfio a;ofe hao; hfae;h  hfa;owefh aoeiw hfoh;a ewo
+;aeifh aweiohf ao;eh foawh efoawh efo;h eiofh awe;fi awo;fhaio; efhio efio; awhf ah afo;wef aohi; fo;ewh foih awfoihw aeo;fh 
+triggerall = var(50) = 1;eoifh eowhi af;we foiehfo;ahewo;fhaiowefhio; wha efio;hawio; fhawio io; hfo;weho; ha;awfoeih o;wieh
+;aepf aeiohfwi aefio; awfhi awio faw fweio fh;aweo o;h fao;h efo;h awofh aweofhawo; fheo; h aoh;o;f wo i afewfhwao;f hfa;ofh 
+triggerall = numproj = 0;aefiaweoh aweo;fhweioafh o;efi haweo;fhi aew hifo;awehfo;h wefo;h wfo;hawefioh aweio;fhweo;fh awo;fh
+triggerall = p2bodydist x > 24;awefouh fo;wehfioawei whio howi; fhi efh ewo;hwefho aehaiweiawh efiah
+;awefih awefuh aweo;fhaweiohaweifawio; hio hio; hfio wehiweaio; efhwao i;hafiowe owawefaweohf wefhafafwafwfwaf
+triggerall = p2statetype != L;weoifh aio;fhawe; fioawhe fioaweh fo fhwio; heio;hafio; weho; weo  ao;hfao;ehfia
+;goaih egio;h o;hgo;haweogh ao;eh go;awh gioweh gioawhwo; ghoi ghog;hwgo;higio wehio agwo ghog;hi oih aego heo;hi goi h
+trigger1 = statetype != A && ctrl = 1 && p2bodydist x > 148 && p2statetype != A && random < 150+(p2bodydist x)+((p2statetype = L)*32)
+;awfih awfowh fio;weha hfiowehio h' awfweeh wfhawieh ioehio'aehi hio fawh eio'fha weiohfio' afi fh'aifh ai fhwafhweio' fhweoif weioaw
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 300;awefohi wefhawe;fioho;afhwofh ae; wh
+;agh we;h aweh ha efhe;afh eilfh afl; hali wehl;afhwil hil;hefil; awhl fweil hail wel wflawi hawl;hafil;wehilafhl; hiefl;hudh gauhagggg
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 300;gauohg heg liah wgil awhgilwe gwehag
+;aweighaweil;ghl;iwhgil;awehighwl;ghwlgihawgl;wehawil;ghl;ihawglwhgwl;ghw;gliwhgl;whwl;aghig;hilal;whigl;ih;lighl;ihg;lih;gilha;lig;lhiagl
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 300;aoeghi awilghawilghlwieh gil hgilwh wle
+;awegiphwelhaweglhia;lihihga;ehilwghaeilghil;ghw;lgihaglwi;hgwilghwlgi;hw;awlighgl;ihwgl;hiwgl;higewgl;ahig;lwaihgl;ihilh;agilheawjgoawjeo;gj
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 300;oihesgoaheg;iawehiogh;ghaglhewglwhiag
+;aewgilhawg;ilwgheilg;ihgilehgilehil;hal;ghglihgelwhigweilhwlghwelweglhgilweh;ahglwehawlghlihglegihlghewighwegilhgelihejigoejgiaejgiljile
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 300;awelgihawlgihwlg;he;gilawheil;ghwl;agh
+;lawegpjaweghwgiwehgew;ghawilaweghaweilgawel;awegilhagil;whilglgihweglhiawel;wehawghilglhiwgl;aghiwgilh;glhawlgiwhal;hag;lhlgi;ah;iawhgl;
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 300;glihegl;iahgelhgawelghgl;hwagl;ihwgilh
+;afih efoweh afio;wehoah foawhf o;awh aweo;fhweiofh aweiofhweio;fh aweio afh efio wafio hfah fohi oiawh fo wfhiio;ah ;eh wfh o;hi afeo;w
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 300;aweofhi aweofh weiohaweiohaio;hawefo;hif
+;Jumping D;aewlifh awel;haweflhwfl;hfil;wehfl; ahil;wh wil; hafl wehiwfil; aehwil fwei;weil; hfl;ehawfeilh awel;fhwilefh lh aefwlhi a el;fhi aw
+[State -1];aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+type = ChangeState;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+value = 630;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = Var(50) != 1;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = command = "d";aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = statetype = A;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = ctrl = 1;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+[State -1, Jin and Jamesnich, sorry to disappoint you but I'm not dead yet];aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+type = ChangeState;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+value = 1000;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = RoundState = 2;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = var(50) = 1;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = numproj = 0;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x < 96;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = statetype != A && ctrl = 1 && p2bodydist x > 56-((prevstateno = 107)*32) && p2statetype != A && random < 20+((p2statetype = L)*128)+((prevstateno = 107)*256) && p2movetype != A;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 100 && p2bodydist x > 24 && p2statetype != L;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 100 && p2bodydist x > 24 && p2statetype != L;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 100 && p2bodydist x > 24 && p2statetype != L;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 100 && p2bodydist x > 24 && p2statetype != L;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 100 && p2bodydist x > 24 && p2statetype != L;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 100 && p2bodydist x > 24 && p2statetype != L;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 100 && p2bodydist x > 24 && p2statetype != L;aweifh aewiofhaweio;fhawihoawehfoaweo; awehweiohafio; whfaio; aweh fowehio afhwe
+;2iluhergfkjlhsdrlkjnerkgbsr
+[State -1, I'll stain my hands with your blood]
+;2iluhergfkjlhsdrlkjnerkgbsr
+type = ChangeState;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+value = 1100;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = RoundState = 2;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = var(50) = 1;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x > -20;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x < 54;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2statetype != L;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = statetype != A && ctrl = 1 && p2statetype = A && p2bodydist y < 0 && random < 200 && p2movetype != H && p2movetype != A;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 250;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 250;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 250;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 250;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 250;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 250;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 250;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+[State -1, I have nothing much else to write here, so stop looking at this];awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+type = ChangeState;awedehwrlkjhergnjksdfnkjsdfnsdgnjksdfkjnsdfjnk
+;2iluhergfkjlhsdrlkjnerkgbsr
+value = 1150;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = RoundState = 2;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = var(50) = 1;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x > -20;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x < 64;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2statetype != L;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = statetype != A && ctrl = 1 && p2statetype = A && p2movetype != H && p2bodydist x > 42 && random < 100;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 250;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 250;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 250;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 250;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 250;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 250;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 250;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+;Taunt;viuhwerfihuerieui3987349872iuhrkjfnklasdkjfglkjsdhfkj
+;2iluhergfkjlhsdrlkjnerkgbsr
+[State -1];e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+type = ChangeState;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+value = 300;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = Var(50) != 1;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = command = "s";e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = statetype = S;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = ctrl = 1;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+[State -1, I'm tired and I need to go to sleep];e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+type = ChangeState;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+value = 1400;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = RoundState = 2;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = var(50) = 1;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x > -20;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x < 64;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2statetype != L;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2statetype != A;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = statetype != A && ctrl = 1 && p2bodydist x > 32 && p2movetype = H && random < 50;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+[State -1, You shouldn't be looking in here, little boy.];e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+type = ChangeState;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+value = 1405;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = RoundState = 2;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = var(50) = 1;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x > -20;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2bodydist x < 84;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2statetype != L;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+triggerall = p2statetype != A;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger1 = statetype != A && ctrl = 1 && p2bodydist x > 42 && p2movetype = H && random < 50;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger5 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+;2iluhergfkjlhsdrlkjnerkgbsr
+[State -1, Thx to AngelMyst, not crediting me for helping her but for nothing];e8934herkjnsdflkjnsdfuher8y3458yfgjskljrfgjwelfjweo;rfji
+type = ChangeState;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+value = 1300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = RoundState = 2;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = var(50) = 1;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2bodydist y < 16;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2bodydist x < 20;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2bodydist x > -20;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2statetype != L;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger1 = statetype != A && ctrl = 1 && p2bodydist x > 8 && random < 100+((p2statetype=A)*100);2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && MoveHit && random < 300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger6 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger7 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger8 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 300;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+[State -1, So General Ivan, I hear you lost your hand as well as your dignity];2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+type = ChangeState      ;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+value = 1200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = RoundState = 2;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = var(50) = 1;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2bodydist x > -20;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2bodydist x < 64;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2statetype != L;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger1 = statetype != A && ctrl = 1 && p2statetype = A && p2movetype != H && random < 100;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && MoveHit && random < 150;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger10 = prevstateno = 410 && statetype != A && ctrl = 1 && p2statetype = C && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+[State -1, Keep in mind this AI is for a balanced average character];2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+type = ChangeState;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+value = 1250;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = RoundState = 2;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = var(50) = 1;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2bodydist x > -20;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2bodydist x < 64;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = p2statetype != L;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+triggerall = random < 50;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger1 = statetype != A && ctrl = 1 && p2statetype = A && p2movetype != H && random < 50;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger2 = stateno = 205 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger3 = stateno = 215 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger4 = stateno = 225 && animelem = 4, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger5 = stateno = 235 && animelem = 3, > 0 && animelem = 4, < 0 && MoveHit && random < 150;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger6 = stateno = 235 && animelem = 6, > 0 && animelem = 7, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger7 = stateno = 240 && animelem = 4, > 0 && animelem = 6, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger8 = stateno = 400 && animelem = 2, > 0 && animelem = 4, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger9 = stateno = 420 && animelem = 3, > 0 && animelem = 5, < 0 && MoveHit && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+trigger10 = prevstateno = 410 && statetype != A && ctrl = 1 && p2statetype = C && random < 200;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn
+;===========================================================================;2iluhergfkjlhsdrlwiuoheriuohrekjnerkgbsr
+;sdflkasdkjnbsdrw98734rhklwerkjn

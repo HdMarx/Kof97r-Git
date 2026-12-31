@@ -1,0 +1,2859 @@
+;=====================================================================
+; Definition of the Super Arts
+;=====================================================================
+
+;--------------------------------------------
+;旋風剛拳1
+;-------------------------
+[Statedef 3000]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = 3000
+velset = 0, 0
+poweradd = ifelse(var(10) > 0, 0, -1000)
+sprpriority = 0
+
+[State -2, 0]
+type = AssertSpecial
+trigger1 = 1
+flag = noautoturn
+
+
+
+[State -2, 0]
+type = Varset
+trigger1 = time = 0
+var(10) = 0
+
+
+[State 2000, 7]
+type = poweradd
+trigger1 = var(21) = 1 && time = 0
+value = -1000
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(1) = 3
+value = f9,0
+
+
+
+[State 3000, 無敵]
+type = HitBy
+trigger1 = var(32) = 1
+trigger1 = time = 1
+value = SCA, NT, ST
+time = 45
+
+
+
+[State 2200, 6]
+type = Explod
+trigger1 = animelemtime(1) = 10
+anim = F8120
+pos = 3,-50
+postype = p1
+sprpriority = 2
+supermove = 1
+bindtime = -1
+ID = 200
+
+[State 2200, 7]
+type = Explod
+trigger1 = animelemtime(1) = 10
+anim = F8110
+pos = 3,-50
+postype = p1
+sprpriority = -2
+supermove = 1
+bindtime = 1
+ID = 200
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelem = 1
+time = 4
+value = 255,255,255
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemtime(1) = 5
+persistent = 0
+ignorehitpause = 1
+value = 0, 0, 0
+time = 25
+under = 1
+supermove = 1
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = time = 2
+time = 30
+movetime = 30
+anim = -1
+darken = 0
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = Time = [1,30]
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+
+
+
+[state pos]
+type = posadd
+trigger1 = animelem = 4
+y = -5
+
+[state pos]
+type = statetypeset
+trigger1 = animelem = 4
+statetype = S
+
+
+[state pos]
+type = veladd
+trigger1 = animelemtime(46) >= 1 && animelemtime(47) < 0 
+y = .5
+
+[state changeanim]
+type = changeanim
+trigger1 = vel y > 0
+trigger1 = pos y >= 0
+value = 3000
+elem = 47
+
+
+[state vel]
+type = velset
+trigger1 = animelem = 47
+y = 0
+[state pos]
+type = posset
+trigger1 = animelem = 47
+y = 0
+
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) = 0
+value = s10,9
+channel = 10
+
+[state snd]
+type = playsnd
+trigger1 = animelem = 6;5
+value = s5, 0
+channel = 0
+
+[state snd]
+type = playsnd
+trigger1 = animelem = 31
+value = s5, 1
+channel = 0
+
+[state snd]
+type = playsnd
+trigger1 = animelem = 43
+value = s10,2
+
+
+
+[State explod]
+type = helper
+trigger1 = animelem = 7
+id = 3001
+name = "SENPUU_GOUKEN!"
+pos = 0,0
+postype = P1
+stateno = 3001
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+
+
+
+
+
+[state 1000]
+type = hitdef
+triggerall = animelemtime(11) < 0
+trigger1 = animelem = 6
+trigger2 = animelem = 7
+trigger3 = animelem = 8
+trigger4 = animelem = 9
+trigger5 = animelem = 10
+attr = A, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 20, ifelse(hitcount = 1, 10, 10 / hitcount)), 0
+guardflag = MA
+hitflag = MAF
+pausetime = 0,5
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,7
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = 0,0
+air.velocity = -10,-6
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4975,ifelse(p2statetype = C && P2movetype != A,4277,4330)))
+
+
+
+
+
+
+
+
+
+[state 1000]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;旋風剛拳エフェクト
+[Statedef 3001]
+type    = S
+movetype = A
+physics = N
+ctrl = 0
+velset = 0,0
+anim = 3001
+
+
+[state 3001]
+type = bindtoparent
+trigger1 = 1
+pos = 0,0
+ignorehitpause = 1
+persistent = 1
+supermove = 1
+
+[state 3001]
+type = sprpriority
+trigger1 = 1
+value = 4
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 8
+value = 3002
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 9
+value = 3003
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 10
+value = 3004
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 11
+value = 3005
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 12
+value = 3006
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 13
+value = 3007
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 14
+value = 3008
+
+
+;弱は引き込み
+[state 3001]
+type = changeanim
+triggerall = parent,stateno = 3000
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 15
+value = 3030
+
+;強は通常
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 15 && parent,stateno = 3050
+trigger2 = parent,animelem = 23
+trigger3 = parent,animelem = 31
+value = 3009
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 16
+trigger2 = parent,animelem = 24
+trigger3 = parent,animelem = 32
+value = 3010
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 17
+trigger2 = parent,animelem = 25
+trigger3 = parent,animelem = 33
+value = 3011
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 18
+trigger2 = parent,animelem = 26
+value = 3012
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 19
+trigger2 = parent,animelem = 27
+value = 3013
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 20
+trigger2 = parent,animelem = 28
+value = 3014
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 21
+trigger2 = parent,animelem = 29
+value = 3015
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 22
+trigger2 = parent,animelem = 30
+value = 3016
+
+
+
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 34
+value = 3017
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 35
+value = 3018
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 36
+value = 3019
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 37
+value = 3020
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 38
+value = 3021
+
+[state 3001]
+type = changeanim
+triggerall = parent,anim = 3000
+trigger1 = parent,animelem = 39
+value = 3022
+
+
+[state 1000]
+type = hitdef
+trigger1 = parent,stateno = 3000
+trigger1 = anim != 3022
+trigger1 = hitcount < 7
+trigger1 = animelem = 1
+attr = A, HP
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 70, ifelse(hitcount = 1, 50, 50 / hitcount)), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 0,5
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,7
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = ifelse(p2bodydist X > 40, 10, 0),0
+air.velocity = -10,-6
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4975,ifelse(p2statetype = C && P2movetype != A,4277,4330)))
+
+
+[state 1000]
+type = hitdef
+trigger1 = parent,stateno = 3050
+trigger1 = anim != 3022
+trigger1 = hitcount < 7
+trigger1 = animelem = 1
+attr = A, HP
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 70, ifelse(hitcount = 1, 50, 50 / hitcount)), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 0,5
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,7
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -13,0
+air.velocity = -10,-6
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4975,ifelse(p2statetype = C && P2movetype != A,4277,4330)))
+
+
+[state 1000]
+type = hitdef
+triggerall = animelem = 1
+triggerall = hitcount < 8
+trigger1 = anim = 3022
+trigger2 = hitcount = 7
+attr = A, HP
+animtype  = Heavy
+damage    = ifelse(hitcount > 5, 10, 80 / hitcount), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 0,5
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,7
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -13, 0
+air.velocity = -10,-6
+p2stateno = ifelse(enemy,var(0) = 1,4815 ,4030)
+
+
+
+[state 3001]
+type = destroyself
+trigger1 = parent,stateno != 3000 && parent,stateno != 3050 
+trigger2 = parent,animelem = 40
+
+
+
+
+;--------------------------------------------
+;旋風剛拳2
+;-------------------------
+[Statedef 3050]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = 3000
+velset = 0, 0
+poweradd = ifelse(var(10) > 0, 0, -1000)
+sprpriority = 0
+
+
+
+[state pos]
+type = posadd
+triggerall = var(37) = 1
+triggerall = time = 0
+triggerall = p2bodydist X >= 30
+trigger1 = prevstateno = 350 || prevstateno = 208
+x = ifelse(prevstateno = 208, 70, 30)
+persistent = 0
+
+
+
+[State -2, 0]
+type = AssertSpecial
+trigger1 = 1
+flag = noautoturn
+
+
+
+[State -2, 0]
+type = Varset
+trigger1 = time = 0
+var(10) = 0
+
+
+[State 2000, 7]
+type = poweradd
+trigger1 = var(21) = 1 && time = 0
+value = -1000
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(1) = 3
+value = f9,0
+
+
+[State 3000, 無敵]
+type = HitBy
+trigger1 = var(32) = 1
+trigger1 = time = 1
+value = SCA, NT, ST
+time = 45
+
+
+
+[State 2200, 6]
+type = Explod
+trigger1 = animelemtime(1) = 10
+anim = F8120
+pos = 3,-50
+postype = p1
+sprpriority = 2
+supermove = 1
+bindtime = -1
+ID = 200
+
+[State 2200, 7]
+type = Explod
+trigger1 = animelemtime(1) = 10
+anim = F8110
+pos = 3,-50
+postype = p1
+sprpriority = -2
+supermove = 1
+bindtime = 1
+ID = 200
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelem = 1
+time = 4
+value = 255,255,255
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemtime(1) = 5
+persistent = 0
+ignorehitpause = 1
+value = 0, 0, 0
+time = 25
+under = 1
+supermove = 1
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = time = 2
+time = 30
+movetime = 30
+anim = -1
+darken = 0
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = Time = [1,30]
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+
+
+
+[state pos]
+type = posadd
+trigger1 = animelem = 4
+y = -5
+
+[state pos]
+type = statetypeset
+trigger1 = animelem = 4
+statetype = S
+
+
+[state pos]
+type = veladd
+trigger1 = animelemtime(46) >= 1 && animelemtime(47) < 0 
+y = .5
+
+[state changeanim]
+type = changeanim
+trigger1 = vel y > 0
+trigger1 = pos y >= 0
+value = 3000
+elem = 47
+
+
+[state vel]
+type = velset
+trigger1 = animelem = 47
+y = 0
+[state pos]
+type = posset
+trigger1 = animelem = 47
+y = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) = 0
+value = s10,9
+channel = 10
+
+[state snd]
+type = playsnd
+trigger1 = animelem = 6;5
+value = s5, 0
+channel = 0
+
+[state snd]
+type = playsnd
+trigger1 = animelem = 31
+value = s5, 1
+channel = 0
+
+
+[state snd]
+type = playsnd
+trigger1 = animelem = 43
+value = s10,2
+
+
+
+
+[state velset]
+type = null;velset
+trigger1 = animelem = 5
+x = .5
+
+[state velset]
+type = veladd
+trigger1 = animelemtime(5) >= 2 && animelemtime(40) < 0 
+trigger1 = vel x < 5
+x = .1
+[state velset]
+type = velset
+trigger1 = animelem = 40
+x = 0
+
+
+[State explod]
+type = helper
+trigger1 = animelem = 7
+id = 3001
+name = "SENPUU_GOUKEN!"
+pos = 0,0
+postype = P1
+stateno = 3001
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+
+
+[state 1000]
+type = hitdef
+triggerall = hitcount < 5
+trigger1 = animelem = 7
+trigger2 = animelem = 11
+trigger3 = animelem = 15
+trigger4 = animelem = 19
+trigger5 = animelem = 23
+trigger6 = animelem = 27
+trigger7 = animelem = 31
+trigger8 = animelem = 35
+trigger9 = animelem = 39
+attr = A, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 20, ifelse(hitcount = 1, 10, 10 / hitcount)), 0
+guardflag = MA
+hitflag = MAF
+pausetime = 0,5
+sparkno = -1;2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = -1;f0,7
+guardsound = -1;f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = 0,0
+air.velocity = -10,-6
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4975,ifelse(p2statetype = C && P2movetype != A,4277,4330)))
+
+
+[state 1000]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+
+
+
+
+
+
+
+
+
+;----------------------------------------------------------------
+;  大激砲  ------------------------------------------------------
+;----------------------------------------------------------------
+[Statedef 3100]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = 3100
+velset = 0, 0
+poweradd = ifelse(var(10) > 0, 0, -1000)
+sprpriority = 0
+
+
+[State -2, 0]
+type = AssertSpecial
+trigger1 = 1
+flag = noautoturn
+
+
+
+[State -2, 0]
+type = Varset
+trigger1 = time = 0
+var(10) = 0
+
+
+[State 2000, 7]
+type = poweradd
+trigger1 = var(21) = 1 && time = 0
+value = -1000
+
+[State -2, 0]
+type = PalFX
+triggerall = timemod = 2,0 && time <= 10
+trigger1 = prevstateno = [1000, 1999]
+time = 1
+add = 255,255,255
+mul = 255,255,255
+color = 1
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) = 1
+value = f9,0
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(5) = 1
+value = s10,11
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(4) = 1
+value = s4,4
+channel = 0
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(4) = 1
+value = s4,4
+channel = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(11) = 1
+value = s5,2
+channel = 0
+
+
+[State 3000, 無敵]
+type = HitBy
+trigger1 = var(32) = 1
+trigger1 = time = 1
+value = SCA, NT, ST
+time = 26
+
+
+
+[State 2200, 6]
+type = Explod
+trigger1 = animelemtime(3) = 1
+anim = F8120
+pos = 3,-50
+postype = p1
+sprpriority = 6
+supermove = 1
+bindtime = -1
+ID = 200
+
+[State 2200, 7]
+type = Explod
+trigger1 = animelemtime(3) = 1
+anim = F8110
+pos = 3,-50
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+ID = 200
+
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelem = 1
+time = 3
+value = 0,0,0
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelemtime(2) = 1
+time = 2
+value = 255,255,255
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemtime(2) >= 3 && animelemtime(15) < 0 
+persistent = 1
+ignorehitpause = 1
+value = 0, 0, 0
+time = 1
+under = 1
+supermove = 1
+
+
+
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = time = 7
+time = 20
+movetime = 20
+anim = -1
+darken = 0
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = animelemtime(1) > 0 && animelemtime(15) < 0
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+persistent = 1
+
+
+
+[State explod]
+type = helper
+trigger1 = animelem = 1
+id = 3101
+name = "DAI_GEKIHOU!"
+pos = 0,0
+postype = P1
+stateno = 3101
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+supermovetime = 999999999
+
+[State explod]
+type = helper
+trigger1 = animelem = 1
+id = 3102
+name = "DAI_GEKIHOU!!"
+pos = 0,0
+postype = P1
+stateno = 3102
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+supermovetime = 999999999
+
+
+
+
+[state 1000]
+type = hitdef
+triggerall = animelemtime(12) < 0
+trigger1 = animelemtime(4) = 5
+trigger2 = animelem = 6
+trigger3 = animelem = 8
+trigger4 = animelem = 10
+attr = S, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 100, ifelse(hitcount = 1, 80, 100 / hitcount)), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 7,25
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -5,0
+air.velocity = -10,-6
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4945,ifelse(p2statetype = C && P2movetype != A,4480,4280)))
+
+[state 1000]
+type = hitdef
+trigger1 = animelem = 13
+attr = S, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 220, ifelse(hitcount = 1, 100, ifelse(hitcount = 2, 80, ifelse(hitcount = 3, 40, 20)))), 10
+guardflag = H
+hitflag = MAF
+pausetime = 15,20
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -13,0
+air.velocity = -10,-6
+p2stateno = ifelse(enemy,var(0) = 1 , ifelse(p2statetype = A, 4970, 4815), ifelse(p2statetype = A, 4320,4035))
+
+[state 1000]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+[statedef 3101]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+anim = 3109
+velset = 0, 0
+
+
+[state 3101]
+type = bindtoparent
+trigger1 = 1
+pos = 0,0
+ignorehitpause = 1
+persistent = 1
+
+
+[state 3101]
+type = sprpriority
+trigger1 = 1
+value = 4
+ignorehitpause = 1
+persistent = 1
+
+
+
+[state destroyself]
+type = destroyself
+trigger1 = parent,stateno = 3100
+trigger1 = parent,animelem = 15
+trigger2 = parent,stateno = 3200
+trigger2 = parent,animelem = 21
+trigger3 = parent,stateno != 3100 && parent,stateno != 3200
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 5
+value = 3109
+elem = 4
+
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 7
+value = 3101
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 8
+value = 3102
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 9
+value = 3103
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 10
+value = 3104
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 11
+trigger2 = parent,animelem = 17
+value = 3105
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 12
+trigger2 = parent,animelem = 16
+trigger3 = parent,animelem = 18
+value = 3106
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 13
+trigger2 = parent,animelem = 15
+trigger3 = parent,animelem = 19
+value = 3107
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 14
+trigger2 = parent,animelem = 20
+value = 3108
+
+
+
+
+
+
+
+[statedef 3102]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+anim = 3110
+velset = 0, 0
+
+
+[state 3101]
+type = bindtoparent
+trigger1 = 1
+pos = 0,0
+ignorehitpause = 1
+persistent = 1
+
+
+[state 3101]
+type = sprpriority
+trigger1 = 1
+value = 5
+ignorehitpause = 1
+persistent = 1
+
+
+
+[state destroyself]
+type = destroyself
+trigger1 = parent,stateno = 3100
+trigger1 = parent,animelem = 15
+trigger2 = parent,stateno = 3200
+trigger2 = parent,animelem = 21
+trigger3 = parent,stateno != 3100 && parent,stateno != 3200
+
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 5
+value = 3111
+
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 7
+value = 3112
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 8
+value = 3113
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 9
+value = 3114
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 10
+value = 3115
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 11
+trigger2 = parent,animelem = 17
+
+value = 3116
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 12
+trigger2 = parent,animelem = 16
+trigger3 = parent,animelem = 18
+
+value = 3117
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 13
+trigger2 = parent,animelem = 15
+trigger3 = parent,animelem = 19
+
+value = 3118
+
+[state 3101]
+type = changeanim
+trigger1 = parent,animelem = 14
+trigger2 = parent,animelem = 20
+value = 3119
+
+
+
+;----------------------------------------------------------------
+;  MAX大激砲  ------------------------------------------------------
+;----------------------------------------------------------------
+[Statedef 3200]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = 3200
+velset = 0, 0
+poweradd = -1000
+sprpriority = 0
+
+
+[State -2, 0]
+type = AssertSpecial
+trigger1 = 1
+flag = noautoturn
+
+
+
+[State -2, 0]
+type = Varset
+trigger1 = time = 0
+var(10) = 0
+
+
+[State 2000, 7]
+type = poweradd
+trigger1 = var(21) = 1 && time = 0
+value = -1000
+
+[State -2, 0]
+type = PalFX
+triggerall = timemod = 2,0 && time <= 10
+trigger1 = prevstateno = [1000, 1999]
+time = 1
+add = 255,255,255
+mul = 255,255,255
+color = 1
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) = 1
+value = f9,1
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(5) = 1
+value = s10,11
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(4) = 1
+value = s4,4
+channel = 0
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(4) = 1
+value = s4,4
+channel = 0
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(11) = 1
+trigger2 = AnimElemtime(18) = 1
+value = s5,2
+channel = 0
+
+
+[State 3000, 無敵]
+type = HitBy
+trigger1 = var(32) = 1
+trigger1 = time = 1
+value = SCA, NT, ST
+time = 26
+
+
+
+[State 2200, 6]
+type = Explod
+trigger1 = animelemtime(3) = 1
+anim = F8140
+pos = 3,-50
+postype = p1
+sprpriority = 6
+supermove = 1
+bindtime = -1
+ID = 200
+
+[State 2200, 7]
+type = Explod
+trigger1 = animelemtime(3) = 1
+anim = F8130
+pos = 3,-50
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+ID = 200
+
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelem = 1
+time = 3
+value = 0,0,0
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelemtime(2) = 1
+time = 2
+value = 255,255,255
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemtime(2) >= 3 && animelemtime(21) < 0 
+persistent = 1
+ignorehitpause = 1
+value = 0, 0, 0
+time = 1
+under = 1
+supermove = 1
+
+
+
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = time = 7
+time = 20
+movetime = 20
+anim = -1
+darken = 0
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = animelemtime(1) > 0 && animelemtime(21) < 0
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+persistent = 1
+
+
+
+[State explod]
+type = helper
+trigger1 = animelem = 1
+id = 3101
+name = "DAI_GEKIHOU!"
+pos = 0,0
+postype = P1
+stateno = 3101
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+supermovetime = 999999999
+
+[State explod]
+type = helper
+trigger1 = animelem = 1
+id = 3102
+name = "DAI_GEKIHOU!!"
+pos = 0,0
+postype = P1
+stateno = 3102
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+supermovetime = 999999999
+
+
+
+
+[state 1000]
+type = hitdef
+triggerall = animelemtime(12) < 0
+trigger1 = animelemtime(4) = 5
+trigger2 = animelem = 6
+trigger3 = animelem = 8
+trigger4 = animelem = 10
+trigger5 = animelem = 16
+trigger6 = animelem = 17
+trigger7 = animelem = 18
+attr = S, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 100, ifelse(hitcount = 1, 80, 100 / hitcount)), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 7,25
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -5,0
+air.velocity = -10,-6
+ground.cornerpush.veloff = -3
+guard.cornerpush.veloff = -3
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4945,ifelse(p2statetype = C && P2movetype != A,4480,4280)))
+
+[state 1000]
+type = hitdef
+trigger1 = animelem = 13
+attr = S, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 220, ifelse(hitcount = 1, 100, ifelse(hitcount = 2, 80, ifelse(hitcount = 3, 40, 20)))), 10
+guardflag = H
+hitflag = MAF
+pausetime = 15,20
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -5,0
+air.velocity = -10,-6
+ground.cornerpush.veloff = 0
+guard.cornerpush.veloff = 0
+p2stateno = ifelse(enemy,var(0) = 1 , ifelse(p2statetype = A, 4970, 4875), ifelse(p2statetype = A, 4320,4180))
+
+
+
+[state 1000]
+type = hitdef
+trigger1 = animelem = 19
+attr = S, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 220, 100), 10
+guardflag = H
+hitflag = MAF
+pausetime = 15,20
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-70
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -13,0
+air.velocity = -10,-6
+p2stateno = ifelse(enemy,var(0) = 1 , 4850, 4130)
+
+
+
+
+[state 1000]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+
+
+
+
+
+
+
+
+;----------------------------------------------
+;  超衝波  ------------------------------------
+;----------------------------------------------
+[statedef 3500]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3500
+velset = 0, 0
+poweradd = -2000
+
+[state anim]
+type = changeanim
+trigger1 = time = 0
+trigger1 = prevstateno = [2000,3999]
+value = 3550
+
+[state anim]
+type = varset
+trigger1 = time = 0
+trigger1 = prevstateno != [2000,3999]
+var(19) = 0
+
+[state anim]
+type = varset
+trigger1 = time = 0
+trigger1 = prevstateno = [2000,3999]
+var(19) = 1
+
+
+[State -2, 0]
+type = PalFX
+triggerall = time % 2 = 1 && time <= 14; timemod = 2,0 && time <= 14
+trigger1 = prevstateno = [2000,3999]
+time = 1
+add = 255,0,0
+mul = 255,0,0
+color = 1
+ignorehitpause = 1
+[State 3000, PowerAdd]
+type = Poweradd
+triggerall = time = 0
+trigger1 = prevstateno = [2000,3999]
+value = -1000
+
+[State 3201, ドリームキャンセル]
+type = Explod
+trigger1 = prevstateno = [2000,3999]
+trigger1 = time = 1
+anim = F3860
+ID = 3860
+facing = 1
+postype = Left
+pos = 7,80
+supermove = 1
+ownpal = 1
+bindtime = -1
+ontop = 1
+scale = 1,1
+[State 3201, ドリームキャンセル上枠]
+type = Explod
+trigger1 = prevstateno = [2000,3999]
+trigger1 = time = 1
+anim = Fifelse(var(13) = 1,3863,3862)
+ID = 3862
+facing = 1
+postype = Left
+pos = 7,80
+supermove = 1
+ownpal = 1
+bindtime = -1
+ontop = 1
+scale = 1,1
+[State 3201, ドリームキャンセル下枠]
+type = Explod
+trigger1 = prevstateno = [2000,3999]
+trigger1 = time = 1
+anim = Fifelse(var(13) = 1,3862,3863)
+ID = 3863
+facing = 1
+postype = Left
+pos = 7,80
+supermove = 1
+ownpal = 1
+bindtime = -1
+ontop = 1
+scale = 1,1
+
+
+
+[State 200,1]
+type = VarSet
+trigger1 = Time = 0
+var(10) = 0
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) = 1
+value = F9,2
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 2200, 6]
+type = Explod
+trigger1 = AnimElemtime(3) = 1
+anim = F8160
+pos = 3,-50
+postype = p1
+sprpriority = 6
+supermove = 1
+bindtime = -1
+ID = 200
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) = 1
+value = F9,2
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = animelemtime(4) < 0
+value = SCA
+
+[State 2200, 6]
+type = Explod
+trigger1 = AnimElemtime(3) = 1
+anim = F8160
+pos = 3,-50
+postype = p1
+sprpriority = 6
+supermove = 1
+bindtime = -1
+ID = 200
+
+
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = Time = 1
+persistent = 0
+ignorehitpause = 1
+value = 0, 0, 0
+time = 7
+under = 1
+supermove = 1
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelemTime(2) = 3
+time = 2
+value = 255,255,255
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemTime(2) > 5
+persistent = 1
+ignorehitpause = 1
+value = 0, 0, 0
+time = 1
+under = 1
+supermove = 1
+
+
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = prevstateno != [3000,3999]
+trigger1 = animelem = 1
+time = 40
+movetime = 40
+anim = -1
+darken = 0
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = prevstateno = [3000,3999]
+trigger1 = animelem = 1
+time = 20
+movetime = 20
+anim = -1
+darken = 0
+
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = Time >= 1
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+
+
+[State explod]
+type = helper
+trigger1 = animelemtime(3) = 0
+id = 3510
+name = "TYOU_SHOUHA!"
+pos = 0,0
+postype = P1
+stateno = 3510
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+supermovetime = 9999999999999999999999999999999999
+
+
+[state snd]
+type = playsnd
+trigger1 = prevstateno != [3000,3999]
+trigger1 = animelemtime(7) = 2
+value = s4, 4
+channel = 0
+persistent = 0
+
+[state snd]
+type = playsnd
+trigger1 = prevstateno = [3000,3999]
+trigger1 = time = 31
+value = s4, 4
+channel = 0
+persistent = 0
+
+[state snd]
+type = playsnd
+trigger1 = time > 40
+trigger1 = time % 50 = 15
+value = s10, 13
+channel = 10
+
+
+[state 3200]
+type = changestate
+triggerall = prevstateno = [3000,3999]
+trigger1 = time > 31
+trigger1 = command != "hold_z"
+trigger2 = time = 200
+value = 3501
+
+[state 3200]
+type = changestate
+triggerall = prevstateno != [3000,3999]
+trigger1 = time > 62
+trigger1 = command != "hold_z"
+trigger2 = time = 200
+value = 3501
+
+
+
+
+;発射
+[statedef 3501]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3501
+velset = 0, 0
+hitcountpersist = 1
+
+
+[state snd]
+type = stopsnd
+trigger1 = time = 0
+channel = 10
+
+[state snd]
+type = playsnd
+trigger1 = animelem = 2
+value = s10, 14
+
+
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = Time >= 0
+persistent = 1
+ignorehitpause = 1
+value = 0, 0, 0
+time = 1
+under = 1
+supermove = 1
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = Time >= 0
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+
+
+[State explod]
+type = helper
+trigger1 = !numhelper(3520)
+trigger1 = animelemtime(2) = 1
+id = 3520
+name = "TYOU_SHOUHA!!"
+pos = 0,0
+postype = P1
+stateno = 3520
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 5
+
+
+[State explod]
+type = helper
+trigger1 = !numhelper(3521)
+trigger1 = animelemtime(2) = 1
+id = 3521
+name = "TYOU_SHOUHA!!!"
+pos = 0,0
+postype = P1
+stateno = 3521
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 5
+
+
+
+[state change]
+type = changestate
+trigger1 = time = 70
+value = 3502
+
+
+;終了
+[statedef 3502]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3502
+velset = 0, 0
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemtime(7) < 5
+persistent = 1
+ignorehitpause = 1
+value = 0, 0, 0
+time = 1
+under = 1
+supermove = 1
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = animelemtime(7) < 5
+persistent = 1
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+
+
+
+[state change]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+;オーラ
+[statedef 3510]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3510
+velset = 0, 0
+
+[state bind]
+type = bindtoparent
+trigger1 = 1
+pos = 0,0
+persistent = 1
+supermove = 1
+
+
+[state spr]
+type = sprpriority
+trigger1 = 1
+value = 4
+persistent = 1
+
+
+[state changeanim]
+type = changeanim
+trigger1 = parent,anim = 3550
+trigger1 = time = 0
+value = 3560
+
+
+
+[state 3510]
+type = changeanim
+trigger1 = parent,stateno = 3500
+trigger1 = parent,animelem = 4
+value = 3510
+elem = 8
+persistent = 1
+
+
+[state 3510]
+type = changeanim
+trigger1 = parent,stateno = 3500
+trigger1 = parent,animelem = 5
+value = 3510
+elem = 9
+persistent = 1
+
+
+[state 3510]
+type = changeanim
+triggerall = parent,stateno = 3500
+trigger1 = parent,animelem = 6
+value = 3510
+elem = 10
+
+
+
+
+
+[state 3510]
+type = changeanim
+triggerall = parent,stateno = 3501
+trigger1 = parent,animelem = 1
+value = 3511
+
+
+
+
+
+[state 3510]
+type = changeanim
+triggerall = parent,stateno = 3501
+trigger1 = parent,animelem = 3
+value = 3511
+elem = 3
+persistent = 1
+
+
+[state 3510]
+type = changeanim
+triggerall = parent,stateno = 3501
+trigger1 = parent,animelem = 4
+value = 3511
+elem = 4
+persistent = 1
+
+
+
+[state 3510]
+type = changeanim
+triggerall = parent,stateno = 3502
+trigger1 = parent,animelemtime(1) = 0
+value = 3512
+
+
+[state destroyself]
+type = destroyself
+trigger1 = parent,stateno != [3500,3502]
+trigger2 = parent,stateno = 3502 && parent,animelem = 7
+
+
+
+;ビーム1
+[statedef 3520]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3520
+velset = 0, 0
+sprpriority = 5
+hitcountpersist = 1
+
+[state spr]
+type = sprpriority
+trigger1 = 1
+value = 5
+persistent = 1
+
+
+[state bind]
+type = bindtoparent
+trigger1 = 1
+pos = 0,0
+persistent = 1
+
+
+[State 3520]
+type = nothitby
+trigger1 = 1
+value = SCA
+
+
+[State 3520]
+type = HitDef
+trigger1 = time % 5
+attr = S, HP
+animtype = Heavy
+damage = 0,0
+getpower = 0
+hitflag   = P
+guardflag = N
+priority  = 5, Hit
+pausetime = 0,0
+guard.pausetime = 0,0
+sparkno = -1
+guard.sparkno = -1
+sparkxy = 10,30
+hitsound   = -1
+guardsound = -1
+ground.type = High
+ground.slidetime = 15
+ground.hittime = 20
+ground.velocity = -8
+air.velocity = -1.46,-1.2
+air.fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4835, 4110)
+
+
+[state destroyself]
+type = destroyself
+trigger1 = parent,stateno != [3500,3502]
+trigger2 = parent,stateno = 3502 && parent,animelem = 7
+
+;ビーム2
+[statedef 3521]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3521
+velset = 0, 0
+sprpriority = 5
+hitcountpersist = 1
+
+[state spr]
+type = sprpriority
+trigger1 = 1
+value = 5
+persistent = 1
+
+[State 3520]
+type = nothitby
+trigger1 = 1
+value = SCA
+
+[state bind]
+type = bindtoparent
+trigger1 = 1
+pos = 0,0
+persistent = 1
+
+;否ドリキャン
+[State 3520]
+type = HitDef
+trigger1 = parent,var(19) = 0
+trigger1 = hitcount < 20
+trigger1 = time % 30
+attr = S, HP
+animtype = Heavy
+damage = ifelse(hitcount = 0, 200, ifelse(hitcount = 1, 120, ifelse(hitcount = 2, 80, ifelse(hitcount = 3, 60, ifelse(hitcount = 4, 15, ifelse(hitcount = 5, 6, 2)))))),2
+getpower = 0
+hitflag   = MAFP
+guardflag = M
+priority  = 5, Hit
+pausetime = 0,10
+guard.pausetime = 0,10
+sparkno = -1
+guard.sparkno = -1
+sparkxy = 10,30
+hitsound   = -1
+guardsound = -1
+ground.type = High
+ground.slidetime = 15
+ground.hittime = 20
+ground.velocity = -8
+air.velocity = -1.46,-1.2
+air.fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4825, 4080)
+
+
+;ドリキャン
+[State 3520]
+type = HitDef
+trigger1 = parent,var(19) = 1
+trigger1 = hitcount < 20
+trigger1 = time % 30
+attr = S, HP
+animtype = Heavy
+damage = ifelse(hitcount = 0, 150, ifelse(hitcount = 1, 70, ifelse(hitcount = 2, 30, ifelse(hitcount = 3, 20, ifelse(hitcount = 4, 10, ifelse(hitcount = 5, 6, 2)))))),2
+getpower = 0
+hitflag   = MAFP
+guardflag = M
+priority  = 5, Hit
+pausetime = 0,10
+guard.pausetime = 0,10
+sparkno = -1
+guard.sparkno = -1
+sparkxy = 10,30
+hitsound   = -1
+guardsound = -1
+ground.type = High
+ground.slidetime = 15
+ground.hittime = 20
+ground.velocity = -8
+air.velocity = -1.46,-1.2
+air.fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4825, 4080)
+
+
+
+[state snd]
+type = playsnd
+trigger1 = movecontact
+value = s10,12
+persistent = 0
+
+
+[state destroyself]
+type = destroyself
+trigger1 = parent,stateno != [3500,3502]
+trigger2 = parent,stateno = 3502 && parent,animelem = 7
+
+
+
+
+
+
+
+
+
+
+;----------------------------------------------------------------
+;  EX激砲  ------------------------------------------------------
+;----------------------------------------------------------------
+[Statedef 3300]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+anim = 3300
+velset = 0, 0
+poweradd = -1000
+sprpriority = 0
+
+
+[State -2, 0]
+type = AssertSpecial
+trigger1 = 1
+flag = noautoturn
+
+
+
+[State -2, 0]
+type = Varset
+trigger1 = time = 0
+var(10) = 0
+
+
+[State 2000, 7]
+type = poweradd
+trigger1 = var(21) = 1 && time = 0
+value = -1000
+
+[State -2, 0]
+type = PalFX
+triggerall = timemod = 2,0 && time <= 10
+trigger1 = prevstateno = [1000, 1999]
+time = 1
+add = 255,255,255
+mul = 255,255,255
+color = 1
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) = 1
+value = f9,1
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(3) >= 10
+trigger1 = time % 3 = 0
+value = s10,3
+persistent = 1
+
+[state snd]
+type = playsnd
+trigger1 = animelemtime(3) = 1
+value = s20,3
+channel = 1
+
+[State 3000, 無敵]
+type = HitBy
+trigger1 = var(32) = 1
+trigger1 = time = 1
+value = SCA, NT, ST
+time = 40
+
+
+
+[State 2200, 6]
+type = Explod
+trigger1 = animelemtime(3) = 10
+anim = F8140
+pos = 32,-39
+postype = p1
+sprpriority = 6
+supermove = 1
+bindtime = -1
+ID = 200
+
+
+[State 2200, 7]
+type = Explod
+trigger1 = animelemtime(3) = 10
+anim = F8130
+pos = 32,-39
+postype = p1
+sprpriority = 5
+supermove = 1
+bindtime = 1
+ID = 200
+
+
+
+
+
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelem = 1
+time = 3
+value = 0,0,0
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelemtime(8) = 7
+time = 2
+value = 255,255,255
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemtime(3) >= 9
+persistent = 1
+ignorehitpause = 1
+value = 0, 0, 0
+time = 1
+under = 1
+supermove = 1
+
+
+
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = time = 5
+time = 45
+movetime = 45
+anim = -1
+darken = 0
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = time < 55
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+persistent = 1
+
+[State explod]
+type = helper
+trigger1 = animelem = 3
+id = 3310
+name = "EX_GEKIHOU!"
+pos = 0,0
+postype = P1
+stateno = 3310
+helpertype = normal
+keyctrl = 0
+ownpal = 1
+ignorehitpause = 1
+sprpriority = 4
+supermovetime = 999999999999999
+
+
+
+
+[state 1000]
+type = hitdef
+triggerall = time >= 60
+trigger1 = time % 10 = 0
+attr = A, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 100, ifelse(hitcount = 1, 80, 100 / hitcount)), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 7,12
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -8,0
+air.velocity = -10,-6
+ground.cornerpush.veloff = -8
+guard.cornerpush.veloff = -8
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4945,ifelse(p2statetype = C && P2movetype != A,4480,4280)))
+
+
+
+[state 3200]
+type = changestate
+trigger1 = time > 55
+trigger1 = command != "hold_a" && command != "hold_x" 
+trigger2 = time > 250
+value = 3301
+
+
+
+
+
+;のこった
+[statedef 3301]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+velset = 0, 0
+sprpriority = 0
+hitcountpersist = 1
+
+[state anim]
+type = changeanim
+trigger1 = time = 0
+value = 3300
+elem = 4
+
+[state snd]
+type = playsnd
+trigger1 = time = 0
+value = s10, 8
+
+
+[state 1000]
+type = hitdef
+trigger1 = animelem = 4
+trigger2 = animelem = 5
+attr = A, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 150, ifelse(hitcount = 1, 100, 150 / hitcount)), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 7,25
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -5,0
+air.velocity = -10,-6
+p2stateno = ifelse(p2statetype = C && enemy,var(0) = 1,4985,ifelse(enemy,var(0) = 1,4945,ifelse(p2statetype = C && P2movetype != A,4480,4280)))
+
+
+
+[state 1000]
+type = hitdef
+trigger1 = animelem = 6
+attr = A, HA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 300, ifelse(hitcount = 1, 200, ifelse(hitcount = 2, 100, 50))), 10
+guardflag = MA
+hitflag = MAF
+pausetime = 7,25
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10,-60
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -5,0
+air.velocity = -10,-6
+p2stateno = ifelse(enemy,var(0) = 1,4805,4015)
+
+
+
+
+
+[state vel]
+type = velset
+trigger1 = time = 0
+x = 8
+
+[state type]
+type = statetypeset
+trigger1 = animelem(4) = 1
+physics = S
+
+[state snd]
+type = playsnd
+trigger1 = time = 0
+value = s20,4
+channel = 1
+
+
+[state 3200]
+type = changestate
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
+
+
+[statedef 3310]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+anim = 3301
+velset = 0, 0
+
+
+[state spr]
+type = sprpriority
+trigger1 = 1
+value = 2
+ignorehitpause = 1
+
+
+[state bind]
+type = bindtoparent
+trigger1 = 1
+pos = 0, 0
+ignorehitpause = 1
+
+
+
+[state anim]
+type = changeanim
+trigger1 = parent,animelem = 4
+value = 3302
+
+[state anim]
+type = changeanim
+trigger1 = parent,animelem = 5
+value = 3302
+elem = 2
+
+[state anim]
+type = changeanim
+trigger1 = parent,animelem = 6
+value = 3302
+elem = 3
+
+
+[state destroyself]
+type = destroyself
+trigger1 = parent,animelem = 7
+trigger2 = parent,stateno != 3300 && parent,stateno != 3301
+
+
+
+
+
+
+
+
+
+;-------------------------------------
+; EX ブラボー烈千脚 ------------------
+;-------------------------------------
+[statedef 3600]
+type = S
+movetype = A
+physics = S
+ctrl = 0
+anim = 3600
+velset = 0, 0
+poweradd = -2000
+
+
+[state pos]
+type = posadd
+triggerall = time = 0
+triggerall = p2bodydist X >= 30
+trigger1 = prevstateno = 350 || prevstateno = 208
+x = ifelse(prevstateno = 208, 70, 30)
+persistent = 0
+
+
+
+
+
+
+[State -2, 0]
+type = PalFX
+triggerall = time % 2 = 1 && time <= 14; timemod = 2,0 && time <= 14
+trigger1 = prevstateno = [2000,3999]
+time = 1
+add = 255,0,0
+mul = 255,0,0
+color = 1
+ignorehitpause = 1
+[State 3000, PowerAdd]
+type = Poweradd
+triggerall = time = 0
+trigger1 = prevstateno = [2000,3999]
+value = -1000
+
+[State 3201, ドリームキャンセル]
+type = Explod
+trigger1 = prevstateno = [2000,3999]
+trigger1 = time = 1
+anim = F3860
+ID = 3860
+facing = 1
+postype = Left
+pos = 7,80
+supermove = 1
+ownpal = 1
+bindtime = -1
+ontop = 1
+scale = 1,1
+[State 3201, ドリームキャンセル上枠]
+type = Explod
+trigger1 = prevstateno = [2000,3999]
+trigger1 = time = 1
+anim = Fifelse(var(13) = 1,3863,3862)
+ID = 3862
+facing = 1
+postype = Left
+pos = 7,80
+supermove = 1
+ownpal = 1
+bindtime = -1
+ontop = 1
+scale = 1,1
+[State 3201, ドリームキャンセル下枠]
+type = Explod
+trigger1 = prevstateno = [2000,3999]
+trigger1 = time = 1
+anim = Fifelse(var(13) = 1,3862,3863)
+ID = 3863
+facing = 1
+postype = Left
+pos = 7,80
+supermove = 1
+ownpal = 1
+bindtime = -1
+ontop = 1
+scale = 1,1
+
+
+
+
+[State 3201, 背景効果]
+type = Explod
+trigger1 = AnimElemTime(5) < 0 && movehit = 1 
+anim = F9000
+ID = 9000
+sprpriority = -12
+postype = back
+pos = 0,0
+vel = 0, 0
+removetime = -1
+ownpal = 1
+bindtime = -1
+scale = 1,1
+ignorehitpause = 1
+
+
+
+[State 200,1]
+type = VarSet
+trigger1 = Time = 0
+var(10) = 0
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(1) = 10
+value = F9,2
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 2200, 6]
+type = Explod
+trigger1 = AnimElemtime(1) = 10
+anim = F8160
+pos = 3,-50
+postype = p1
+sprpriority = 6
+supermove = 1
+bindtime = -1
+ID = 200
+
+
+[State 183, PlaySnd]
+type = PlaySnd
+trigger1 = AnimElemtime(1) = 10
+value = F9,2
+
+
+[State 3000, NotHitBy]
+type = NotHitBy
+trigger1 = animelemtime(2) < 0
+value = SCA
+
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = Time = 1
+persistent = 0
+ignorehitpause = 1
+value = 0, 0, 0
+time = 6
+under = 1
+supermove = 1
+
+[State 2000, 15]
+type = EnvColor
+trigger1 = animelemTime(1) = 7
+time = 2
+value = 255,255,255
+under = 1
+ignorehitpause = 1
+persistent = 0
+
+
+[State 1300, 5]
+type = Envcolor
+trigger1 = animelemTime(1) > 9 && Time < 51
+persistent = 1
+ignorehitpause = 1
+value = 0, 0, 0
+time = 1
+under = 1
+supermove = 1
+
+
+
+[State 2200, 8]
+type = SuperPause
+trigger1 = animelem = 1
+time = 50
+movetime = 50
+anim = -1
+darken = 0
+
+
+[State 3500, 13]
+type = AssertSpecial
+trigger1 = Time >= 1
+flag = Nofg
+flag1 = noshadow
+ignorehitpause = 1
+
+
+
+
+[State 0]
+type = Explod
+triggerall = NumExplod(200000) && !NumExplod(200001)
+trigger1 = animelem = 4
+id = 200001
+anim = F3910
+sprpriority = 10
+postype = p1
+pos = 0, 0
+ownpal = 1
+
+[state 1200]
+type = playsnd
+trigger1 = animelem = 7
+value = s4, 3
+
+[state 1200]
+type = statetypeset
+trigger1 = animelemtime(5) = 0
+statetypetype    = A
+physics = N
+
+[state 1200]
+type = playsnd
+trigger1 = animelem = 10
+value = s10, 6
+
+[state 1200]
+type = velset
+trigger1 = animelemtime(5) = 0
+x = 9
+y = -9
+
+[state 1200]
+type = velset
+trigger1 = animelemtime(5) > 1
+trigger1 = p2bodydist X < 10
+x = 2
+
+
+
+[state 1200]
+type = velset
+trigger1 = movetype = I
+x = 0
+y = -.5
+persistent = 0
+
+
+
+
+[state 1080]
+type = hitdef
+triggerall = hitcount < 8
+trigger1 = animelem = 4
+attr = S, SA
+animtype  = Heavy
+damage    = 100,5
+guardflag = MA
+hitflag = MAF
+pausetime = 30,20
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10, -40
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -4,-6
+air.velocity = -4,-6
+fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4800, 4005)
+
+
+[state 1080]
+type = hitdef
+triggerall = hitcount < 8
+trigger1 = animelem = 9
+attr = A, SA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 150, ifelse(hitcount = 1, 100, ifelse(hitcount = 2, 70, 40))),5
+guardflag = MA
+hitflag = MAF
+pausetime = 15,15
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10, -85
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -4,-6
+air.velocity = -4,-6
+fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4800, 4005)
+
+
+[state 1080]
+type = hitdef
+triggerall = hitcount < 8
+trigger1 = animelem = 10 
+trigger2 = animelem = 13
+trigger3 = animelem = 14 
+trigger4 = animelem = 17 
+attr = A, SA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 150, ifelse(hitcount = 1, 100, ifelse(hitcount = 2, 70, 40))),5
+guardflag = MA
+hitflag = MAF
+pausetime = 15,15
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10, -115
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -4,-6
+air.velocity = -4,-6
+fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4800, 4005)
+
+[state 1080]
+type = hitdef
+triggerall = hitcount < 8
+trigger1 = animelem = 11
+trigger2 = animelem = 15
+attr = A, SA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 150, ifelse(hitcount = 1, 100, ifelse(hitcount = 2, 70, 40))),5
+guardflag = MA
+hitflag = MAF
+pausetime = 15,15
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10, -50
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -4,-6
+air.velocity = -4,-6
+fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4800, 4005)
+
+[state 1080]
+type = hitdef
+triggerall = hitcount < 8
+trigger1 = animelem = 12
+trigger2 = animelem = 16
+attr = A, SA
+animtype  = Heavy
+damage    = ifelse(hitcount = 0, 150, ifelse(hitcount = 1, 100, ifelse(hitcount = 2, 70, 40))),5
+guardflag = MA
+hitflag = MAF
+pausetime = 15,10
+sparkno = 2
+guard.sparkno = 42
+sparkxy = -10, -100
+hitsound = f0,15
+guardsound = f6,1
+ground.type = High
+ground.slidetime = 12
+ground.hittime  = 15
+ground.velocity = -4,-6
+air.velocity = -4,-6
+fall = 1
+p2stateno = ifelse(enemy,var(0) = 1, 4800, 4005)
+
+
+
+
+[state 100]
+type = AfterImage
+trigger1 = animelemtime(1) = 1
+time = -1
+length = 8
+palcolor = 256
+palinvertall = 0
+PalBright   =   20,  20,  20;10,10,10;
+PalContrast =  256,256,256;128,128,128;
+PalAdd      =   10,  10,  10
+PalMul      =  1,1,1
+timegap = 1
+framegap = 2
+
+[state 100]
+type = AfterImagetime
+trigger1 = animtime = 0
+time = 1
+
+
+[state 1200]
+type = statetypeset
+trigger1 = animelem = 19
+statetype = A
+movetype = I
+physics = A
+
+
+
+
+
+

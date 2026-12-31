@@ -1,0 +1,37 @@
+[Info]
+name = "Yuri98"
+displayname = "Yuri "
+versiondate = 04,14,2001
+mugenversion = 04,14,2001
+author = "adamskie"
+;pal.defaults = 6,3,4,2
+
+; Files for the player
+[Files]
+cmd      = yuri98.cmd
+cns      = yuri98.cns
+st       = yuri98.cns
+st2      = yuri98_s.cns
+st3      = yuri98_t.cns
+st4      = yuri98_h.cns
+st5      = yuri98_max.cns
+stcommon = common1.cns 
+sprite   = yuri98.sff
+anim     = yuri98.air
+sound    = yuri98.snd
+pal1     = yuri98_b.act
+pal2     = yuri98_a.act
+pal3     = yuri98_c.act
+pal4     = yuri98.act
+pal5     = yuri98_f.act
+pal6     = yuri98_h.act
+pal7     = yuri98_e.act
+pal8     = yuri98_d.act
+pal9     = yuri98_g.act
+pal10    = yuri98_k.act
+pal11    = yuri98_j.act
+pal12    = yuri98_i.act
+
+[Arcade]
+intro.storyboard = D:\MUGEN\extrastuff\add-ons\Intros&Endings\kof98intro/kof98intro.def
+;ending.storyboard = ending.def

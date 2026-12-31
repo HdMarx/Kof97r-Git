@@ -1,0 +1,41 @@
+[Info]
+Name         ="Mary"
+DisplayName  ="Blue Mary"
+VersionDate  =03,09,2010
+MugenVersion =1.0
+Author       ="HDmarx"
+Pal.Defaults =1
+
+[Files]
+Cmd      =Archivos/Mary.cmd
+Cns      =Constantes/Mary.cns
+St       =Constantes/Mary.cns
+StCommon =common1.cns
+Sprite   =Archivos/Mary.sff
+Anim     =Archivos/Mary.air
+Sound    =Archivos/Mary.snd
+pal1=Paletas/Mary01.act
+pal2=Paletas/Mary02.act
+pal3=Paletas/Mary03.act
+pal4=Paletas/Mary04.act
+pal5=Paletas/Mary05.act
+pal6=Paletas/Mary06.act
+st1=Constantes/Mary-N.cns
+st2=Constantes/Mary-Super.cns
+st3=Constantes/Mary-2-3.cns
+st4=Constantes/Mary-5000.cns
+st5=Constantes/slide.cns
+;-----------------------------
+
+
+[Palette Keymap]
+x = 1 ;Press button X to select palette 1, etc.
+y = 2
+b = 3
+a = 4
+z = 5
+c = 6
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

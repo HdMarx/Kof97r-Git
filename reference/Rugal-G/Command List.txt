@@ -1,0 +1,62 @@
+KEYNOTES:
+f = foward
+b = back
+d = down
+u = up
+P = punch
+K = Kick
+L = light
+H = hard
+(SC) = can be super cancelled
+(DC) can be dream cancelled into LDM
+
+                      o----------------------o
+                              THROWS
+                      o----------------------o
+
+Scorpion Death Lock: close, b or f + HP
+Scorpion  Blow: close, b or f + HK
+
+
+                      o----------------------o
+                            SPECIAL MOVES
+                      o----------------------o
+
+Wind Slice: d, df, f + P
+Dark Barrier: b, db, d, df, f + K
+Genocide Cutter: f, d, df + K
+God Press (SC): f, df, d, db, b + P
+Beast Destruction (SC): b, d, db + K
+Kaiser Wave: f, b, db, d, df, f + P (hold to charge)
+Rugal Execution (SC): b, db, d, df, f + K
+Ultimate Lane [Advance]: f, d, df + LP+HP or LK+HK
+Ultimate Lane [Retreat]: b, d, db + LP+HP or LK+HK
+
+                      o----------------------o
+                            DESPERATION
+                      o----------------------o
+(Uses 1 stock of meter)
+
+Gigantic Pressure: d, df, f, df, d, db, b + P
+Total Annihilation (DC): (d, df, f)x2 + K
+
+                      o----------------------o
+                          SUPER DESPERATION
+                      o----------------------o
+(Uses 2 stocks of meter)
+
+Gigantic Pressure: d, df, f, df, d, db, b + LP+HP
+Total Annihilation: (d, df, f)x2 + LK+HK
+
+                      o----------------------o
+                          LEADER DESPERATION
+                      o----------------------o
+(Uses 2 stocks of meter)
+Last Judgement: LP,LP, f+LK, HP
+Total Annihilation: (d, df, f)x2 + LK+HK
+
+                      o----------------------o
+                      HIDDEN SUPER DESPERATION
+                      o----------------------o
+(Uses 3 stocks of meter)
+G-End Kaiser Wave: (b, db, d, df, f)x2 + LP+HP

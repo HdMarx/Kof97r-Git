@@ -1,0 +1,30 @@
+; Character information
+[Info]
+name         = "DKing"
+displayname  = "King"
+author       = "Deuce"
+versiondate  = 07,26,2000
+mugenversion = 11,28,2000
+pal.defaults = 3,4,1,2,4,5
+
+; Files for the character
+[Files]
+cmd      = king.cmd          ;Command set
+;cmd      = king-cap.cmd     ;(For freaks who prefer Capcom-style layouts)
+cns      = king.cns          ;Constants
+stcommon = common1.cns       ;Common states
+st       = king.cns          ;States
+st1      = kingvkai.cns      ;States
+sprite   = king.sff          ;Sprite
+anim     = king.air          ;Animation
+sound    = king.snd          ;Sound
+pal1     = king99a.act       ;Standard (KOF99 base)
+pal2     = king99d.act
+pal3     = king98c.act
+pal4     = king98d.act
+pal5     = 97brown.act
+pal6     = 96blue.act
+
+[Arcade]
+intro.storyboard = D:\MUGEN\extrastuff\add-ons\Intros&Endings\kof98intro/kof98intro.def
+;ending.storyboard = ending.def

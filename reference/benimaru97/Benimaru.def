@@ -1,0 +1,39 @@
+[Info]
+Name         ="Benimaru97"
+DisplayName  ="Benimaru"
+VersionDate  =25,03,2012
+MugenVersion =06,14,2003
+Author       ="Juanxoc"
+Pal.Defaults =1,9
+
+[Files]
+Cmd      =Archivos/Benimaru.cmd
+Cns      =Constantes/Benimaru.cns
+St       =Constantes/Benimaru.cns
+StCommon =common1.cns
+Sprite   =Archivos/Benimaru.sff
+Anim     =Archivos/Benimaru.air
+Sound    =Archivos/Benimaru.snd
+pal1=Paletas/Benimaru01.act
+pal2=Paletas/Benimaru02.act
+pal3=Paletas/Benimaru03.act
+pal4=Paletas/Benimaru04.act
+pal5=Paletas/Benimaru05.act
+pal6=Paletas/Benimaru06.act
+pal7=Paletas/Benimaru07.act
+pal8=Paletas/Benimaru08.act
+pal9=Paletas/Benimaru09.act
+pal10=Paletas/Benimaru10.act
+st1=Constantes/Benimaru-N.cns
+st2=Constantes/Benimaru-E.cns
+st3=Constantes/Benimaru-S.cns
+st4=Constantes/Benimaru-2-3.cns
+st5=Constantes/Benimaru-5000.cns
+
+;-----------------------------
+
+
+
+[Arcade]
+intro.storyboard=
+ending.storyboard=

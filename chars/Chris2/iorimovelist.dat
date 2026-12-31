@@ -1,0 +1,59 @@
+<#f0f000>CHECK LIST</>
+
+System Standard Commands:
+
+-Neutral Dodge                                                                                ^A+^B
+_!Foward                                                                                 _F....
+_!Back                                                                                   _B....
+_!Strike After Neutral                                                       ^Aor^Bor^Cor^D      
+_!Cauge Dodge                                                                    (defense)^A+^B
+
+-CD Strike                                                                               _^C+^D
+_!Cauge Strike                                                                  (defense)_^C+^D
+
+
+<#f0f000>Basic Moves</>
+
+Slash                                                                                      _F^A
+Lounge Kick                                                                                _F^B
+Back Kick                                                                            (air) _B^B
+
+
+<#f0f000>Special Moves</>
+
+-108 Shiki Yami Barai				                        _D_DF_F (^Aor^C)
+_EX-108 Shiki Yami Barai         		                        _D_DF_F (^A+^C)[MaxOK]  
+
+-100 Shiki Oniyaki				                        _F_QDF (^Aor^C)
+_EX-100 Shiki Oniyaki         		                                _F_QDF (^A+^C) [MaxOK] 
+
+-127 Shiki Aoihana				                        _D_DB_B (^Aor^C)
+_!Shiki 2nd				                                _D_DB_B (^Aor^C)
+_!Shiki 3rd				                                _D_DB_B (^Aor^C)
+_EX-127 Shiki Aoihana         		                                _D_DB_B (^A+^C)[MaxOK]  
+_!Ex Shiki 2nd				                                _D_DB_B (^Aor^C)                                                           
+_!Ex Shiki 3rd				                                _D_DB_B (^Aor^C)            
+
+-212 Shiki Kototsuki In				                   _F_DF_D_DB_B (^Bor^D)
+_EX-212 Shiki Kototsuki In				           _F_DF_D_DB_B (^B+^D)
+
+-Kuzukaze				                           _F_DF_D_DB_B_F (^Aor^C)
+_EXKuzukaze				                           _F_DF_D_DB_B_F (^A+^C)[MaxOK]
+
+- 311 Shiki Tsumakushi                                             _F_QDF (^Bor^D)
+_Ex-311 Shiki Tsumakushi                                     _F_QDF (^B+^D)[MaxOK]
+
+
+<#f0f000>Super Moves [POW (1)+]</>
+Asobi wa oari da! <#bebebe> </>		        _QDF_QDB^Aor^C
+Ura 108 Shiki Ya Sakazuki <#bebebe></>		_QDB_QDF^Aor^C
+Kin 1218 Shiki Yatagarasu <#bebebe></>		_QDF_QDF^Bor^D
+
+<#f0f000>Ex Super Moves [POW (1)+ & MaxOk]</>
+Asobi wa oari da (Orochi Blood) <#bebebe></>		        _QDF_QDB^A+^C
+108 Shiki Ya Sakazuki (Hard to Lie) <#bebebe></>		        _QDB_QDF^A+^C
+Shiki Yatashinu forever <#bebebe></>		_QDF_QDF^B+^D
+
+
+<#f0f000>Desperate Move [POW (2) & MaxOk]</>
+Yagami Last Words <#bebebe></>		        _QDB_QDF^C+^D

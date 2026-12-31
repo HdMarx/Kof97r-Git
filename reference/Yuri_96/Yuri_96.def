@@ -1,0 +1,34 @@
+[Info]
+name = "Yuri Sakazaki1996"
+displayname = "Yuri_96"
+versiondate = 2,29,2012
+mugenversion 
+author = "FLAM"
+pal.defaults = 1,2,3,4,5,6,7,8,9,10,11,12
+
+; Files for the player
+[Files]
+cmd = Yuri_96.cmd
+cns = Yuri_96.cns
+st = Yuri_96.cns
+st0 = Yuri_96.cns
+st1 = Yuri_96_S.cns
+st2 = Yuri_96_H.cns
+st3 = Yuri_96_-2.cns
+st4 = AI.cns
+stcommon = Yuri_96_common1.cns
+sprite  = Yuri_96.sff
+anim    = Yuri_96.air
+sound   = Yuri_96.snd
+pal1 = Yuri_96_Pal1.act
+pal2 = Yuri_96_Pal2.act
+pal3 = Yuri_96_Pal3.act
+pal4 = Yuri_96_Pal4.act
+pal5 = Yuri_96_Pal5.act
+pal6 = Yuri_96_Pal6.act
+pal7 = Yuri_96_Pal1.act
+pal8 = Yuri_96_Pal2.act
+pal9 = Yuri_96_Pal3.act
+pal10= Yuri_96_Pal4.act
+pal11= Yuri_96_Pal5.act
+pal12= Yuri_96_Pal6.act

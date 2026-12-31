@@ -1,0 +1,422 @@
+;==============================================================================:
+; REJY2505 AUTHOR CLOSED SOURCE  -  /www.mugenimperiolatino.com/  - KOF 2002 UM
+;==============================================================================:
+;XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX:
+[Statedef -3] 
+;XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX:
+;=============================================================================:
+;                                   AI
+;=============================================================================:
+
+[State -1, TOMAS]
+type = ChangeState
+value = 3000
+triggerall = var(25) = 1
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = POWER>= 3000
+triggerAll = stateno != [200,999999]
+triggerAll = statetype != A
+TriggerAll = P2Statetype != A
+TriggerAll = p2bodydist X = [0,20]
+triggerall = p2stateno != [150,159]
+triggerAll = p2statetype != L
+trigger1 = p2stateno = [120,149]
+trigger2 = p2stateno = 20 && ENEMY, ANIM = 21
+
+[State -1, TOMAS]
+type = ChangeState
+value = 3000
+triggerall = var(25) = 0
+trigger1 = VAR(20) > 0
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = POWER>= 2000
+triggerAll = stateno != [200,999999]
+triggerAll = statetype != A
+TriggerAll = P2Statetype != A
+TriggerAll = p2bodydist X = [0,20]
+triggerall = p2stateno != [150,159]
+triggerAll = p2statetype != L
+trigger1 = p2stateno = [120,149]
+trigger2 = p2stateno = 20 && ENEMY, ANIM = 21
+;____________________________________________________ NO VA
+
+;==============================================================================:
+
+[State -1, TOMAS]
+type = ChangeState
+value = ifelse(random>500,801,800)
+triggerall = var(59) = 1 && RoundState = 2
+triggerAll = stateno != [200,999999]
+triggerAll = statetype != A
+TriggerAll = P2Statetype != A
+TriggerAll = p2bodydist X = [0,20]
+triggerall = p2stateno != [150,159]
+triggerAll = p2statetype != L
+trigger1 = p2stateno = [120,149]
+trigger2 = p2stateno = 20 && ENEMY, ANIM = 21
+
+;==============================================================================:
+
+[State -1, SALTO]
+type = ChangeState
+value = 40
+triggerall = var(59) = 1 && RoundState = 2
+triggerAll = stateno     != 40
+triggerAll = stateno     != 100202
+triggerAll = stateno     != [200,3399]
+triggerAll = stateno     != [5000,5999]
+triggerAll = stateno     != [150,153]
+triggerAll = stateno     != [700,3399]
+triggerAll = p2stateno   != [5000,5999]
+triggerAll = statetype   != A
+triggerAll = p2statetype != L
+trigger1 = p2stateno = 11
+trigger2 = P2stateno = 50
+trigger3 = p2statetype = C
+
+;==============================================================================:
+
+[State -1, CRUZE ANTES QUE GOLPEE CON EL SUELO]
+type = ChangeState
+value = 5200
+triggerall = STATENO != [5200,5299]
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = Alive
+triggerall = Life >= 1
+triggerall = pos y >=-40
+trigger1 = Stateno = 5050
+trigger2 = Stateno = 5071
+
+;==============================================================================:
+
+[State -1, GOLPES 1]
+type = ChangeState
+value = ifelse(random<500,225,235)
+triggerall = var(59) = 1 && RoundState = 2
+triggerAll = stateno     != [200,599]
+triggerAll = stateno     != [700,999999]
+triggerAll = statetype   != A
+triggerAll = p2statetype != L
+TriggerAll = p2bodydist X = [6,30]
+trigger1 = p2stateno      != [5000,5999]
+trigger1 = p2stateno      != 11
+trigger1 = p2stateTYPE    != C
+trigger2 = ENEMY, ANIM    = [5020,5029]
+trigger3 = P2STATETYPE    = C
+trigger3 = ENEMY, STATENO = [5000,5030]
+triggerALL = ctrl || stateno = 100 || stateno = 101 || stateno = 0
+
+;==============================================================================:
+
+[State -1, GOLPES 2]
+type = ChangeState
+value = ifelse(random<500,401,410)
+triggerall = var(59) = 1 && RoundState = 2
+triggerAll = stateno     != [200,409]
+triggerAll = stateno     != [411,599]
+triggerAll = stateno     != [700,999999]
+triggerAll = statetype   != A
+triggerAll = p2statetype != L
+TriggerALL = p2bodydist X = [0,6]
+trigger1 = p2stateno     != 11
+trigger1 = p2stateTYPE   != C
+trigger1 = p2stateno     != [5000,5999]
+trigger2 = stateno        = 410 && MOVECONTACT
+trigger3 = (ENEMY, ANIM   = [5020,5029])
+trigger4 = P2STATETYPE    = C
+trigger4 = ENEMY, STATENO = [5000,5030]
+triggerALL = ctrl || stateno = 100 || stateno = 101 || stateno = 0
+
+;==============================================================================:
+
+[State -1, GOLPES 3]
+type = ChangeState
+value = 220;ifelse(random<500,220,230)
+triggerall = var(59) = 1 && RoundState = 2
+triggerAll = stateno     != 100202
+triggerAll = stateno     != [200,599]
+triggerAll = stateno     != [700,999999]
+triggerAll = statetype   != A
+triggerAll = p2statetype != L
+TriggerAll = p2bodydist X = [30,40]
+trigger1 = p2stateno     != 11
+trigger1 = p2stateTYPE   != C
+trigger1 = p2stateno     != [5000,5999]
+trigger2 = ENEMY, ANIM    = [5020,5029]
+trigger3 = P2STATETYPE    = C
+trigger3 = ENEMY, STATENO = [5000,5030]
+triggerALL = ctrl || stateno = 100 || stateno = 101 || stateno = 0
+
+;==============================================================================:
+;==============================================================================:
+;==============================================================================:
+;===========================[COMBOS REJY2505 ]=================================:
+;==============================================================================:
+;==============================================================================:
+
+[State -1]
+type = ChangeState
+value = 9512002
+triggerall = VAR(20) = 0
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = POWER >= 1000
+triggerall = statetype != A
+trigger1 = STATENO = 235 && TIME = [17,25]
+trigger2 = STATENO = 225 && TIME = [12,25]
+
+[State -1]
+type = ChangeState
+value = 100202
+triggerall = VAR(20) > 0
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = STATENO = 9512002
+
+
+[State -1, COMBO 1]
+type = ChangeState
+value = 14505
+triggerall = VAR(20) > 0
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = STATENO = 235 && TIME = [17,25]
+trigger2 = STATENO = 225 && TIME = [12,25]
+
+[State -1]
+type = ChangeState
+value = 14555
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = VAR(20) > 0
+triggerall = statetype != A
+trigger1 = stateno = 14505 && AnimElem = 5, > 1
+
+[State -1]
+type = ChangeState
+value = IFELSE(VAR(25) = 1,1205,IFELSE((P2STATENO=[5000,5029]),1460,1465))
+triggerall = VAR(20) > 0
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 14555 && AnimElem = 5, > 1
+trigger2 = stateno = 14555 && MOVECONTACT
+
+[State -1, COMBO 1]
+type = ChangeState
+value = 400
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+TriggerAll = p2bodydist X != [0,8]
+trigger1 = stateno = 410 && MOVECONTACT
+
+[State -1, COMBO 1]
+type = ChangeState
+value = 1450
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 400 && MOVECONTACT
+
+[State -1]
+type = ChangeState
+value = 1455
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 1450 && AnimElem = 5, > 1
+
+[State -1]
+type = ChangeState
+value = IFELSE((P2STATENO=[5000,5029]),1460,1465)
+triggerall = VAR(20) = 0
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 1455 && AnimElem = 5, > 1
+trigger2 = stateno = 1455 && MOVECONTACT
+
+[State -1]
+type = ChangeState
+value = 2200
+triggerall = VAR(25) = 1 && POWER >= 2000 || VAR(20) > 0 && VAR(25) = 0 && POWER >= 1000
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype = A
+trigger1 = stateno = 1461 && (time = [12,20])
+
+[State -1]
+type = ChangeState
+value = 2001
+triggerall = POWER >= 1000
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 1465 && (time = [15,25]) && P2STATENO=[5000,5029]
+
+;==============================================================================:
+
+[State -1, COMBO 1]
+type = ChangeState
+value = 401
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+TriggerAll = p2bodydist X != [0,6]
+TriggerAll = p2bodydist X != [15,30]
+trigger1 = stateno = 401 && MOVECONTACT
+
+[State -1, COMBO 1]
+type = ChangeState
+value = 1200
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+TriggerAll = p2bodydist X = [20,30]
+trigger1 = stateno = 401 && MOVECONTACT
+
+[State -1, COMBO 1]
+type = ChangeState
+value = 430
+triggerall = var(59) = 1 && RoundState = 2
+triggerAll = stateno != [200,9999999]
+triggerAll = stateno != 2060776
+triggerall = statetype != A
+trigger1 = stateno = 401 && ANIMTIME = 0 && stateno != [5000,5900]
+trigger2 = P2STATETYPE != C
+trigger2 = P2STATETYPE != A
+Trigger2 = p2bodydist X = [34,50]
+
+
+[State -1]
+type = ChangeState
+value = 206077
+triggerall = POWER >= 1000
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = P2STATENO = [5000,5090]
+trigger1 = MOVECONTACT && stateno = [1200,1299]
+
+
+[State -1]
+type = ChangeState
+value = 2060776
+triggerall = POWER >= 1000
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = P2STATENO = [5000,5090]
+trigger1 = MOVECONTACT && stateno = 14556
+trigger1 = VAR(25) = 1
+trigger2 = P2STATENO = [5000,5090]
+trigger2 = MOVECONTACT && stateno = 1025
+trigger2 = VAR(25) = 0
+
+
+
+[State -1]
+type = ChangeState
+value = 200250
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = STATENO = 206077 && ANIMTIME = 0
+
+[State -1]
+type = ChangeState
+value = 1025
+triggerall = VAR(25) = 0
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = POWER >= 1000
+triggerall = statetype != A
+trigger1 = STATENO = 200250 && TIME = 30
+
+[State -1]
+type = ChangeState
+value = 900
+triggerall = VAR(25) = 1
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = POWER >= 1000
+triggerall = statetype != A
+trigger1 = STATENO = 200250 && TIME = 6
+
+[State -1]
+type = ChangeState
+value = 14506
+triggerall = VAR(25) = 1
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = STATENO = 900 && ANIMTIME = 0
+
+[State -1]
+type = ChangeState
+value = 14556
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 14506 && AnimElem = 5, > 1
+
+[State -1]
+type = ChangeState
+value = 200251
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = STATENO = 2060776 && ANIMTIME = 0
+
+[State -1]
+type = ChangeState
+value = 9002002
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = STATENO = 200251 && TIME = 2
+
+[State -1]
+type = ChangeState
+value = 40200250
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = STATENO = 9002002  && ANIMTIME = 0
+
+[State -1]
+type = ChangeState
+value = 1385
+triggerall = var(59) = 1 && RoundState = 2
+trigger1 = VAR(25) = 1
+trigger1 = VAR(20) > 0
+triggerall = statetype = A
+trigger1 = STATENO = 50200250 && TIME = 15
+
+[State -1]
+type = ChangeState
+value = 2200
+triggerall = POWER>=1000
+triggerall = var(59) = 1 && RoundState = 2
+trigger1 = VAR(25) = 0
+trigger1 = VAR(20) > 0
+triggerall = statetype = A
+trigger1 = STATENO = 50200250 && TIME = 1
+
+[State -1]
+type = ChangeState
+value = 2200
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = POWER>=2000
+trigger1 = VAR(20) > 0
+triggerall = var(59) = 1
+triggerall = statetype = A
+trigger1 = STATENO = 1381 && TIME = 18
+
+
+[State -1]
+type = ChangeState
+value = 14507
+triggerall = var(59) = 1 && RoundState = 2
+trigger1 = VAR(20) > 0
+triggerall = statetype != A
+trigger1 = STATENO = 220 && MOVECONTACT
+
+[State -1]
+type = ChangeState
+value = 14557
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 14507 && AnimElem = 5, > 1
+
+[State -1]
+type = ChangeState
+value = 1465
+triggerall = var(59) = 1 && RoundState = 2
+triggerall = statetype != A
+trigger1 = stateno = 14557 && AnimElem = 5, > 1
+trigger2 = stateno = 14557 && MOVECONTACT
+
+
+
+

@@ -1,0 +1,2265 @@
+; Definition of fight screen
+
+; Motif: MUGEN1
+; Optimal resolution: 1280x720
+; Requires: MUGEN 1.1
+
+; Notes about fonts:
+;   - up to 10 fonts can be specified in the [Files] section.
+;   - fonts indexed here do not refer to the ones in system.def
+;   - fonts are search in directories in the following order:
+;     1. system directory
+;     2. mugen program directory (not recommended to keep custom fonts here)
+;     3. data/ (not recommended to keep custom fonts here)
+;     4. font/
+;
+; See the section "How to Customize" at the end of
+; this file.
+
+;-----------------------------------------------------------
+; Ikemen feature
+[Info]
+localcoord = 1280,720 ;Local coordinate space width and height
+
+;-----------------------------------------------------------
+;Directories are checked in this order:
+;1. current directory fight.def is in
+;2. data/
+;3. your MUGEN directory
+
+[Files]
+sff = fight.sff
+snd = fight.snd
+font1 = enter48.def
+font2 = num48.def
+font3 = name14.def
+font4 = num1.def
+font5 = Power1.fnt
+font6 = Power2.fnt
+font7 = NAME.fnt
+font8 = 97Time.fnt
+font9 = hit.fnt
+fightfx.sff = fightfx.sff
+fightfx.air = fightfx.air
+common.snd = common.snd
+
+;-----------------------------------------------------------
+[FightFx]
+scale = 4.5
+
+;-----------------------------------------------------------
+[Lifebar]
+;Player 1
+p1.pos    = 590,40
+p1.bg0.spr = 10,0
+p1.bg0.offset = -6,6
+p1.bg0.layerno = 3
+p1.bg1.spr = 460,0
+p1.bg1.offset = 0,0
+p1.bg1.scale = 1,1
+p1.bg1.layerno = -1
+p1.bg2.spr = 460,2
+p1.bg2.offset = 0,0
+p1.bg2.scale = 1,1
+p1.bg2.layerno = 0
+p1.mid.anim = 12
+p1.mid.offset = -6,6
+p1.mid.layerno = 3
+p1.front.anim = 15
+p1.front.offset = -6,6
+p1.front.layerno = 3
+p1.shift.spr = 13,1        ;Ikemen feature
+p1.shift.offset = -6,6       ;Ikemen feature
+p1.shift.layerno = 4
+p1.range.x  = -6,-437
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 10
+p2.bg0.offset = 6,6
+p2.bg0.facing = 1
+p2.bg0.layerno = 3
+p2.bg1.spr = 460,1
+p2.bg1.offset = 0,0
+p2.bg1.scale = 1,1
+p2.bg1.layerno = -1
+p2.bg1.facing = 1
+p2.bg2.spr = 460,3
+p2.bg2.offset = 0,0
+p2.bg2.scale = 1,1
+p2.bg2.layerno = 0
+p2.bg1.facing = 1
+p2.mid.anim = 12
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.layerno = 3
+p2.front.anim = 15
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.layerno = 3
+p2.shift.spr = 13,1         ;Ikemen feature
+p2.shift.offset = 6,6        ;Ikemen feature
+p2.shift.facing = -1
+p2.shift.layerno = 4
+p2.range.x = 6,437
+
+[Begin Action 10] ;Darkened lifebar background 
+10,1, 0,0, 1, , AS224D32
+
+[Begin Action 11] ;Shift
+13,1, 0,0, 8
+-1,-1,0,0, 8
+
+[Begin Action 12] ;Blinking lifebar midground
+12,0, 0,0, 4
+12,1, 0,0, 4
+12,2, 0,0, 4
+12,3, 0,0, 4
+12,4, 0,0, 4
+12,5, 0,0, 4
+12,4, 0,0, 4
+12,3, 0,0, 4
+12,2, 0,0, 4
+12,1, 0,0, 4
+
+
+[Begin Action 15] ;Green Life bar animation p1
+15,0, 0,0, 120
+15,1, 0,0, 1
+15,2, 0,0, 1
+15,3, 0,0, 1
+15,4, 0,0, 1
+15,5, 0,0, 1
+15,6, 0,0, 1
+15,7, 0,0, 1
+15,8, 0,0, 1
+
+[Begin Action 16] ;Green Life bar animation p2
+15,0, 0,0, 240
+15,1, 0,0, 1
+15,2, 0,0, 1
+15,3, 0,0, 1
+15,4, 0,0, 1
+15,5, 0,0, 1
+15,6, 0,0, 1
+15,7, 0,0, 1
+15,8, 0,0, 1
+
+
+
+[Simul Lifebar]
+;Player 1
+p1.pos    = 590,40
+p1.bg0.anim = 20
+p1.bg0.offset = -6,6
+p1.bg1.spr = 11,0
+p1.mid.anim = 12
+p1.mid.offset = -6,6
+p1.mid.scale = 1,0.5
+p1.front.spr = 13,0
+p1.front.offset = -6,6
+p1.front.scale = 1,0.5
+p1.shift.spr = 13,0          ;Ikemen feature
+p1.shift.offset = -6,6       ;Ikemen feature
+p1.shift.scale = 1,0.5       ;Ikemen feature
+p1.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p1.range.x  = -6,-433
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 20
+p2.bg0.offset = 6,6
+p2.bg0.facing = -1
+p2.bg1.spr = 11,0
+p2.bg1.facing = -1
+p2.mid.anim = 12
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.scale = 1,0.5
+p2.front.spr = 13,0
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.scale = 1,0.5
+p2.shift.spr = 13,0          ;Ikemen feature
+p2.shift.offset = 6,6        ;Ikemen feature
+p2.shift.facing = -1         ;Ikemen feature
+p2.shift.scale = 1,0.5       ;Ikemen feature
+p2.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p2.range.x = 6,433
+;Player 3
+p3.pos    = 590,49
+p3.mid.anim = 12
+p3.mid.offset = -6,6
+p3.mid.scale = 1,0.5
+p3.front.spr = 13,0
+p3.front.offset = -6,6
+p3.front.scale = 1,0.5
+p3.shift.spr = 13,0          ;Ikemen feature
+p3.shift.offset = -6,6       ;Ikemen feature
+p3.shift.scale = 1,0.5       ;Ikemen feature
+p3.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p3.range.x  = -6,-433
+;Player 4
+p4.pos    = 690,49
+p4.mid.anim = 12
+p4.mid.offset = 6,6
+p4.mid.facing = -1
+p4.mid.scale = 1,0.5
+p4.front.spr = 13,0
+p4.front.offset = 6,6
+p4.front.facing = -1
+p4.front.scale = 1,0.5
+p4.shift.spr = 13,0          ;Ikemen feature
+p4.shift.offset = 6,6        ;Ikemen feature
+p4.shift.facing = -1         ;Ikemen feature
+p4.shift.scale = 1,0.5       ;Ikemen feature
+p4.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p4.range.x = 6,433
+
+[Begin Action 20] ;Darkened lifebar background (simul)
+20,0, 0,0, 1, , AS224D32
+
+; Ikemen feature
+[Simul_3P Lifebar]
+;Player 1
+p1.pos    = 590,40
+p1.bg0.anim = 30
+p1.bg0.offset = -6,6
+p1.bg1.spr = 11,0
+p1.mid.anim = 12
+p1.mid.offset = -6,6
+p1.mid.scale = 1,0.33
+p1.front.spr = 13,0
+p1.front.offset = -6,6
+p1.front.scale = 1,0.33
+p1.shift.spr = 13,0          ;Ikemen feature
+p1.shift.offset = -6,6       ;Ikemen feature
+p1.shift.scale = 1,0.33      ;Ikemen feature
+p1.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p1.range.x  = -6,-433
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 30
+p2.bg0.offset = 6,6
+p2.bg0.facing = -1
+p2.bg1.spr = 11,0
+p2.bg1.facing = -1
+p2.mid.anim = 12
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.scale = 1,0.33
+p2.front.spr = 13,0
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.scale = 1,0.33
+p2.shift.spr = 13,0          ;Ikemen feature
+p2.shift.offset = 6,6        ;Ikemen feature
+p2.shift.facing = -1         ;Ikemen feature
+p2.shift.scale = 1,0.33      ;Ikemen feature
+p2.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p2.range.x = 6,433
+;Player 3
+p3.pos    = 590,46
+p3.mid.anim = 12
+p3.mid.offset = -6,6
+p3.mid.scale = 1,0.33
+p3.front.spr = 13,0
+p3.front.offset = -6,6
+p3.front.scale = 1,0.33
+p3.shift.spr = 13,0          ;Ikemen feature
+p3.shift.offset = -6,6       ;Ikemen feature
+p3.shift.scale = 1,0.33      ;Ikemen feature
+p3.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p3.range.x  = -6,-433
+;Player 4
+p4.pos    = 690,46
+p4.mid.anim = 12
+p4.mid.offset = 6,6
+p4.mid.facing = -1
+p4.mid.scale = 1,0.33
+p4.front.spr = 13,0
+p4.front.offset = 6,6
+p4.front.facing = -1
+p4.front.scale = 1,0.33
+p4.shift.spr = 13,0          ;Ikemen feature
+p4.shift.offset = 6,6        ;Ikemen feature
+p4.shift.facing = -1         ;Ikemen feature
+p4.shift.scale = 1,0.33      ;Ikemen feature
+p4.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p4.range.x = 6,433
+;Player 5
+p5.pos    = 590,52
+p5.mid.anim = 12
+p5.mid.offset = -6,6
+p5.mid.scale = 1,0.33
+p5.front.spr = 13,0
+p5.front.offset = -6,6
+p5.front.scale = 1,0.33
+p5.shift.spr = 13,0          ;Ikemen feature
+p5.shift.offset = -6,6       ;Ikemen feature
+p5.shift.scale = 1,0.33      ;Ikemen feature
+p5.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p5.range.x  = -6,-433
+;Player 6
+p6.pos    = 690,52
+p6.mid.anim = 12
+p6.mid.offset = 6,6
+p6.mid.facing = -1
+p6.mid.scale = 1,0.33
+p6.front.spr = 13,0
+p6.front.offset = 6,6
+p6.front.facing = -1
+p6.front.scale = 1,0.33
+p6.shift.spr = 13,0          ;Ikemen feature
+p6.shift.offset = 6,6        ;Ikemen feature
+p6.shift.facing = -1         ;Ikemen feature
+p6.shift.scale = 1,0.33      ;Ikemen feature
+p6.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p6.range.x = 6,433
+
+[Begin Action 30] ;Darkened lifebar background (team size 3)
+30,0, 0,0, 1, , AS224D32
+
+; Ikemen feature
+[Simul_4P Lifebar]
+;Player 1
+p1.pos    = 590,40
+p1.bg0.anim = 34
+p1.bg0.offset = -6,6
+p1.bg1.spr = 35,0
+p1.mid.anim = 12
+p1.mid.offset = -6,6
+p1.mid.scale = 1,0.25
+p1.front.spr = 13,0
+p1.front.offset = -6,6
+p1.front.scale = 1,0.25
+p1.shift.spr = 13,0          ;Ikemen feature
+p1.shift.offset = -6,6       ;Ikemen feature
+p1.shift.scale = 1,0.25      ;Ikemen feature
+p1.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p1.range.x  = -6,-433
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 34
+p2.bg0.offset = 6,6
+p2.bg0.facing = -1
+p2.bg1.spr = 35,0
+p2.bg1.facing = -1
+p2.mid.anim = 12
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.scale = 1,0.25
+p2.front.spr = 13,0
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.scale = 1,0.25
+p2.shift.spr = 13,0          ;Ikemen feature
+p2.shift.offset = 6,6        ;Ikemen feature
+p2.shift.facing = -1         ;Ikemen feature
+p2.shift.scale = 1,0.25      ;Ikemen feature
+p2.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p2.range.x = 6,433
+;Player 3
+p3.pos    = 590,45
+p3.mid.anim = 12
+p3.mid.offset = -6,6
+p3.mid.scale = 1,0.25
+p3.front.spr = 13,0
+p3.front.offset = -6,6
+p3.front.scale = 1,0.25
+p3.shift.spr = 13,0          ;Ikemen feature
+p3.shift.offset = -6,6       ;Ikemen feature
+p3.shift.scale = 1,0.25      ;Ikemen feature
+p3.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p3.range.x  = -6,-433
+;Player 4
+p4.pos    = 690,45
+p4.mid.anim = 12
+p4.mid.offset = 6,6
+p4.mid.facing = -1
+p4.mid.scale = 1,0.25
+p4.front.spr = 13,0
+p4.front.offset = 6,6
+p4.front.facing = -1
+p4.front.scale = 1,0.25
+p4.shift.spr = 13,0          ;Ikemen feature
+p4.shift.offset = 6,6        ;Ikemen feature
+p4.shift.facing = -1         ;Ikemen feature
+p4.shift.scale = 1,0.25      ;Ikemen feature
+p4.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p4.range.x = 6,433
+;Player 5
+p5.pos    = 590,50
+p5.mid.anim = 12
+p5.mid.offset = -6,6
+p5.mid.scale = 1,0.25
+p5.front.spr = 13,0
+p5.front.offset = -6,6
+p5.front.scale = 1,0.25
+p5.shift.spr = 13,0          ;Ikemen feature
+p5.shift.offset = -6,6       ;Ikemen feature
+p5.shift.scale = 1,0.25      ;Ikemen feature
+p5.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p5.range.x  = -6,-433
+;Player 6
+p6.pos    = 690,50
+p6.mid.anim = 12
+p6.mid.offset = 6,6
+p6.mid.facing = -1
+p6.mid.scale = 1,0.25
+p6.front.spr = 13,0
+p6.front.offset = 6,6
+p6.front.facing = -1
+p6.front.scale = 1,0.25
+p6.shift.spr = 13,0          ;Ikemen feature
+p6.shift.offset = 6,6        ;Ikemen feature
+p6.shift.facing = -1         ;Ikemen feature
+p6.shift.scale = 1,0.25      ;Ikemen feature
+p6.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p6.range.x = 6,433
+;Player 7
+p7.pos    = 590,55
+p7.mid.anim = 12
+p7.mid.offset = -6,6
+p7.mid.scale = 1,0.25
+p7.front.spr = 13,0
+p7.front.offset = -6,6
+p7.front.scale = 1,0.25
+p7.shift.spr = 13,0          ;Ikemen feature
+p7.shift.offset = -6,6       ;Ikemen feature
+p7.shift.scale = 1,0.25      ;Ikemen feature
+p7.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p7.range.x  = -6,-433
+;Player 8
+p8.pos    = 690,55
+p8.mid.anim = 12
+p8.mid.offset = 6,6
+p8.mid.facing = -1
+p8.mid.scale = 1,0.25
+p8.front.spr = 13,0
+p8.front.offset = 6,6
+p8.front.facing = -1
+p8.front.scale = 1,0.25
+p8.shift.spr = 13,0          ;Ikemen feature
+p8.shift.offset = 6,6        ;Ikemen feature
+p8.shift.facing = -1         ;Ikemen feature
+p8.shift.scale = 1,0.25      ;Ikemen feature
+p8.shift.palfx.add = 0,-50,0 ;Ikemen feature
+p8.range.x = 6,433
+
+[Begin Action 34] ;Darkened lifebar background (team size 4)
+34,0, 0,0, 1, , AS224D32
+
+
+; Ikemen feature
+[Tag Lifebar]
+mid.shift = 0                ;Ikemen feature: makes the shift element also affect mid element (default: 0)
+mid.freeze = 0               ;Ikemen feature: controls mid element freezing during gethit/combo (default: 1)
+mid.delay = 0                ;Ikemen feature: frames before mid element starts decreasing (default: 30)
+mid.mult = 1.0               ;Ikemen feature: moving relation between mid value and life (default: 1.0)
+mid.steps = 16               ;Ikemen feature: mid value decreasing steps (default: 8)
+;Player 1
+p1.pos    = 590,40
+p1.bg0.anim = 20
+p1.bg0.offset = -6,6
+p1.bg1.spr = 11,0
+p1.red.spr = 12,0            ;Ikemen feature
+p1.red.offset = -6,6         ;Ikemen feature
+p1.red.scale = 1,0.5         ;Ikemen feature
+;p1.mid.anim = 12
+p1.mid.spr = 13,0
+p1.mid.offset = -6,6
+p1.mid.scale = 1,0.5
+p1.front.spr = 14,0 ;13,0
+p1.front.offset = -6,6
+p1.front.scale = 1,0.5
+p1.range.x  = -6,-433
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 20
+p2.bg0.offset = 6,6
+p2.bg0.facing = -1
+p2.bg1.spr = 11,0
+p2.bg1.facing = -1
+p2.red.spr = 12,0            ;Ikemen feature
+p2.red.offset = 6,6          ;Ikemen feature
+p2.red.scale = 1,0.5         ;Ikemen feature
+p2.red.facing = -1           ;Ikemen feature
+;p2.mid.anim = 12
+p2.mid.spr = 13,0
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.scale = 1,0.5
+p2.front.spr = 14,0 ;13,0
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.scale = 1,0.5
+p2.range.x = 6,433
+;Player 3
+p3.pos    = 590,49
+p3.red.spr = 12,0            ;Ikemen feature
+p3.red.offset = -6,6         ;Ikemen feature
+p3.red.scale = 1,0.5         ;Ikemen feature
+;p3.mid.anim = 12
+p3.mid.spr = 13,0
+p3.mid.offset = -6,6
+p3.mid.scale = 1,0.5
+p3.front.spr = 14,0 ;13,0
+p3.front.offset = -6,6
+p3.front.scale = 1,0.5
+p3.range.x  = -6,-433
+;Player 4
+p4.pos    = 690,49
+p4.red.spr = 12,0            ;Ikemen feature
+p4.red.offset = 6,6          ;Ikemen feature
+p4.red.scale = 1,0.5         ;Ikemen feature
+p4.red.facing = -1           ;Ikemen feature
+;p4.mid.anim = 12
+p4.mid.spr = 13,0
+p4.mid.offset = 6,6
+p4.mid.facing = -1
+p4.mid.scale = 1,0.5
+p4.front.spr = 14,0 ;13,0
+p4.front.offset = 6,6
+p4.front.facing = -1
+p4.front.scale = 1,0.5
+p4.range.x = 6,433
+
+; Ikemen feature
+[Tag_3P Lifebar]
+mid.shift = 0                ;Ikemen feature: makes the shift element also affect mid element (default: 0)
+mid.freeze = 0               ;Ikemen feature: controls mid element freezing during gethit/combo (default: 1)
+mid.delay = 0                ;Ikemen feature: frames before mid element starts decreasing (default: 30)
+mid.mult = 1.0               ;Ikemen feature: moving relation between mid value and life (default: 1.0)
+mid.steps = 16               ;Ikemen feature: mid value decreasing steps (default: 8)
+;Player 1
+p1.pos    = 590,40
+p1.bg0.anim = 30
+p1.bg0.offset = -6,6
+p1.bg1.spr = 11,0
+p1.red.spr = 12,0            ;Ikemen feature
+p1.red.offset = -6,6         ;Ikemen feature
+p1.red.scale = 1,0.33        ;Ikemen feature
+;p1.mid.anim = 12
+p1.mid.spr = 13,0
+p1.mid.offset = -6,6
+p1.mid.scale = 1,0.33
+p1.front.spr = 14,0 ;13,0
+p1.front.offset = -6,6
+p1.front.scale = 1,0.33
+p1.range.x  = -6,-433
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 30
+p2.bg0.offset = 6,6
+p2.bg0.facing = -1
+p2.bg1.spr = 11,0
+p2.bg1.facing = -1
+p2.red.spr = 12,0            ;Ikemen feature
+p2.red.offset = 6,6          ;Ikemen feature
+p2.red.scale = 1,0.33        ;Ikemen feature
+p2.red.facing = -1           ;Ikemen feature
+;p2.mid.anim = 12
+p2.mid.spr = 13,0
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.scale = 1,0.33
+p2.front.spr = 14,0 ;13,0
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.scale = 1,0.33
+p2.range.x = 6,433
+;Player 3
+p3.pos    = 590,46
+p3.red.spr = 12,0            ;Ikemen feature
+p3.red.offset = -6,6         ;Ikemen feature
+p3.red.scale = 1,0.33        ;Ikemen feature
+;p3.mid.anim = 12
+p3.mid.spr = 13,0
+p3.mid.offset = -6,6
+p3.mid.scale = 1,0.33
+p3.front.spr = 14,0 ;13,0
+p3.front.offset = -6,6
+p3.front.scale = 1,0.33
+p3.range.x  = -6,-433
+;Player 4
+p4.pos    = 690,46
+p4.red.spr = 12,0            ;Ikemen feature
+p4.red.offset = 6,6          ;Ikemen feature
+p4.red.scale = 1,0.33        ;Ikemen feature
+p4.red.facing = -1           ;Ikemen feature
+;p4.mid.anim = 12
+p4.mid.spr = 13,0
+p4.mid.offset = 6,6
+p4.mid.facing = -1
+p4.mid.scale = 1,0.33
+p4.front.spr = 14,0 ;13,0
+p4.front.offset = 6,6
+p4.front.facing = -1
+p4.front.scale = 1,0.33
+p4.range.x = 6,433
+;Player 5
+p5.pos    = 590,52
+p5.red.spr = 12,0            ;Ikemen feature
+p5.red.offset = -6,6         ;Ikemen feature
+p5.red.scale = 1,0.33        ;Ikemen feature
+;p5.mid.anim = 12
+p5.mid.spr = 13,0
+p5.mid.offset = -6,6
+p5.mid.scale = 1,0.33
+p5.front.spr = 14,0 ;13,0
+p5.front.offset = -6,6
+p5.front.scale = 1,0.33
+p5.range.x  = -6,-433
+;Player 6
+p6.pos    = 690,52
+p6.red.spr = 12,0            ;Ikemen feature
+p6.red.offset = 6,6          ;Ikemen feature
+p6.red.scale = 1,0.33        ;Ikemen feature
+p6.red.facing = -1           ;Ikemen feature
+;p6.mid.anim = 12
+p6.mid.spr = 13,0
+p6.mid.offset = 6,6
+p6.mid.facing = -1
+p6.mid.scale = 1,0.33
+p6.front.spr = 14,0 ;13,0
+p6.front.offset = 6,6
+p6.front.facing = -1
+p6.front.scale = 1,0.33
+p6.range.x = 6,433
+
+; Ikemen feature
+[Tag_4P Lifebar]
+mid.shift = 0                ;Ikemen feature: makes the shift element also affect mid element (default: 0)
+mid.freeze = 0               ;Ikemen feature: controls mid element freezing during gethit/combo (default: 1)
+mid.delay = 0                ;Ikemen feature: frames before mid element starts decreasing (default: 30)
+mid.mult = 1.0               ;Ikemen feature: moving relation between mid value and life (default: 1.0)
+mid.steps = 16               ;Ikemen feature: mid value decreasing steps (default: 8)
+;Player 1
+p1.pos    = 590,40
+p1.bg0.anim = 34
+p1.bg0.offset = -6,6
+p1.bg1.spr = 35,0
+p1.red.spr = 12,0            ;Ikemen feature
+p1.red.offset = -6,6         ;Ikemen feature
+p1.red.scale = 1,0.25        ;Ikemen feature
+;p1.mid.anim = 12
+p1.mid.spr = 13,0
+p1.mid.offset = -6,6
+p1.mid.scale = 1,0.25
+p1.front.spr = 14,0 ;13,0
+p1.front.offset = -6,6
+p1.front.scale = 1,0.25
+p1.range.x  = -6,-433
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 34
+p2.bg0.offset = 6,6
+p2.bg0.facing = -1
+p2.bg1.spr = 35,0
+p2.bg1.facing = -1
+p2.red.spr = 12,0            ;Ikemen feature
+p2.red.offset = 6,6          ;Ikemen feature
+p2.red.scale = 1,0.25        ;Ikemen feature
+p2.red.facing = -1           ;Ikemen feature
+;p2.mid.anim = 12
+p2.mid.spr = 13,0
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.scale = 1,0.25
+p2.front.spr = 14,0 ;13,0
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.scale = 1,0.25
+p2.range.x = 6,433
+;Player 3
+p3.pos    = 590,45
+p3.red.spr = 12,0            ;Ikemen feature
+p3.red.offset = -6,6         ;Ikemen feature
+p3.red.scale = 1,0.25        ;Ikemen feature
+;p3.mid.anim = 12
+p3.mid.spr = 13,0
+p3.mid.offset = -6,6
+p3.mid.scale = 1,0.25
+p3.front.spr = 14,0 ;13,0
+p3.front.offset = -6,6
+p3.front.scale = 1,0.25
+p3.range.x  = -6,-433
+;Player 4
+p4.pos    = 690,45
+p4.red.spr = 12,0            ;Ikemen feature
+p4.red.offset = 6,6          ;Ikemen feature
+p4.red.scale = 1,0.25        ;Ikemen feature
+p4.red.facing = -1           ;Ikemen feature
+;p4.mid.anim = 12
+p4.mid.spr = 13,0
+p4.mid.offset = 6,6
+p4.mid.facing = -1
+p4.mid.scale = 1,0.25
+p4.front.spr = 14,0 ;13,0
+p4.front.offset = 6,6
+p4.front.facing = -1
+p4.front.scale = 1,0.25
+p4.range.x = 6,433
+;Player 5
+p5.pos    = 590,50
+p5.red.spr = 12,0            ;Ikemen feature
+p5.red.offset = -6,6         ;Ikemen feature
+p5.red.scale = 1,0.25        ;Ikemen feature
+;p5.mid.anim = 12
+p5.mid.spr = 13,0
+p5.mid.offset = -6,6
+p5.mid.scale = 1,0.25
+p5.front.spr = 14,0 ;13,0
+p5.front.offset = -6,6
+p5.front.scale = 1,0.25
+p5.range.x  = -6,-433
+;Player 6
+p6.pos    = 690,50
+p6.red.spr = 12,0            ;Ikemen feature
+p6.red.offset = 6,6          ;Ikemen feature
+p6.red.scale = 1,0.25        ;Ikemen feature
+p6.red.facing = -1           ;Ikemen feature
+;p6.mid.anim = 12
+p6.mid.spr = 13,0
+p6.mid.offset = 6,6
+p6.mid.facing = -1
+p6.mid.scale = 1,0.25
+p6.front.spr = 14,0 ;13,0
+p6.front.offset = 6,6
+p6.front.facing = -1
+p6.front.scale = 1,0.25
+p6.range.x = 6,433
+;Player 7
+p7.pos    = 590,55
+p7.red.spr = 12,0            ;Ikemen feature
+p7.red.offset = -6,6         ;Ikemen feature
+p7.red.scale = 1,0.25        ;Ikemen feature
+;p7.mid.anim = 12
+p7.mid.spr = 13,0
+p7.mid.offset = -6,6
+p7.mid.scale = 1,0.25
+p7.front.spr = 14,0 ;13,0
+p7.front.offset = -6,6
+p7.front.scale = 1,0.25
+p7.range.x  = -6,-433
+;Player 8
+p8.pos    = 690,55
+p8.red.spr = 12,0            ;Ikemen feature
+p8.red.offset = 6,6          ;Ikemen feature
+p8.red.scale = 1,0.25        ;Ikemen feature
+p8.red.facing = -1           ;Ikemen feature
+;p8.mid.anim = 12
+p8.mid.spr = 13,0
+p8.mid.offset = 6,6
+p8.mid.facing = -1
+p8.mid.scale = 1,0.25
+p8.front.spr = 14,0 ;13,0
+p8.front.offset = 6,6
+p8.front.facing = -1
+p8.front.scale = 1,0.25
+p8.range.x = 6,433
+
+[Turns Lifebar]
+;Player 1
+p1.pos    = 590,40
+p1.bg0.spr = 10,0
+p1.bg0.offset = -6,6
+p1.bg0.layerno = 3
+p1.bg1.spr = 460,0
+p1.bg1.offset = 0,0
+p1.bg1.scale = 1,1
+p1.bg1.layerno = -1
+p1.bg2.spr = 460,2
+p1.bg2.offset = 0,0
+p1.bg2.scale = 1,1
+p1.bg2.layerno = 0
+p1.mid.anim = 12
+p1.mid.offset = -6,6
+p1.mid.layerno = 3
+p1.front.anim = 15
+p1.front.offset = -6,6
+p1.front.layerno = 3
+p1.shift.spr = 13,1        ;Ikemen feature
+p1.shift.offset = -6,6       ;Ikemen feature
+p1.shift.layerno = 4
+p1.range.x  = -6,-437
+;Player 2
+p2.pos    = 690,40
+p2.bg0.anim = 10
+p2.bg0.offset = 6,6
+p2.bg0.facing = 1
+p2.bg0.layerno = 3
+p2.bg1.spr = 460,1
+p2.bg1.offset = 0,0
+p2.bg1.scale = 1,1
+p2.bg1.layerno = -1
+p2.bg1.facing = 1
+p2.bg2.spr = 460,3
+p2.bg2.offset = 0,0
+p2.bg2.scale = 1,1
+p2.bg2.layerno = 0
+p2.bg1.facing = 1
+p2.mid.anim = 12
+p2.mid.offset = 6,6
+p2.mid.facing = -1
+p2.mid.layerno = 3
+p2.front.anim = 16
+p2.front.offset = 6,6
+p2.front.facing = -1
+p2.front.layerno = 3
+p2.shift.spr = 13,1         ;Ikemen feature
+p2.shift.offset = 6,6        ;Ikemen feature
+p2.shift.facing = -1
+p2.shift.layerno = 4
+p2.range.x = 6,437
+
+;-----------------------------------------------------------
+[Powerbar]
+;Player 1
+p1.pos    = 230,677
+p1.bg0.spr = 40,0
+p1.bg0.layerno = 1
+p1.bg0.scale = 0.5,0.5
+p1.bg0.offset = -6,4
+p1.bg1.spr = -1,0
+p1.bg1.offset = -6,4
+p1.bg1.layerno = 2
+p1.bg1.scale = 0.5,0.5
+p1.bg2.spr = 43,2
+p1.bg2.offset = -6,4
+p1.bg2.layerno = 1
+p1.bg2.scale = 1,1
+p1.front.spr = 42,0
+p1.front.scale = 0.5,0.5
+p1.front.offset = -6,4
+p1.front.layerno = 1
+p1.range.x = -220,-6
+p1.counter.offset = 45,34
+p1.counter.font = 5,0, 0, ;242,242,255
+p1.counter.scale = .5,.5
+p1.counter.layerno = 1
+p1.levelbars = 3             ;Ikemen feature
+;Player 2
+p2.pos    = 1065,677
+p2.bg0.spr = 40,1
+p2.bg0.layerno = 1
+p2.bg0.scale = 0.5,0.5
+p2.bg0.facing = 1
+p2.bg0.offset = -6,4
+p2.bg1.spr = -1,0
+p2.bg1.offset = -6,4
+p2.bg1.layerno = 1
+p2.bg1.scale = 0.5,0.5
+p2.bg1.facing = -1
+p2.bg2.spr = 43,3
+p2.bg2.offset = -6,4
+p2.bg2.layerno = 1
+p2.bg2.scale = 1,1
+p2.bg2.facing = -1
+p2.front.spr = 42,0
+p2.front.scale = 0.5,0.5
+p2.front.offset = -8,4
+p2.front.layerno = 1
+p2.front.facing = -1
+p2.range.x =  220,-2
+p2.counter.offset = -59,35
+p2.counter.font = 6,0, 0, 242,242,255
+p2.counter.scale = .5,.5
+p2.counter.layerno = 1
+p2.levelbars = 3             ;Ikemen feature
+
+; --level sounds---
+level1.snd = 21,0
+level2.snd = 21,0
+level3.snd = 21,0
+
+[Begin Action 40] ;Darkened powerbar background 
+40,0, 0,0, 1, , AS224D32
+
+[Begin Action 43] ;Flashing powerbar
+43,0, 0,0, 15
+43,1, 0,0, 1
+43,2, 0,0, 1
+43,3, 0,0, 1
+43,4, 0,0, 1
+43,5, 0,0, 1
+43,6, 0,0, 1
+43,7, 0,0, 1
+43,8, 0,0, 1
+43,9, 0,0, 1
+43,10, 0,0, 1
+43,11, 0,0, 1
+43,12, 0,0, 1
+43,13, 0,0, 1
+43,14, 0,0, 1
+43,15, 0,0, 1
+43,16, 0,0, 1
+43,17, 0,0, 1
+
+;-----------------------------------------------------------
+;Ikemen feature
+[Guardbar]
+p1.pos    = 544,67
+p1.bg0.spr = 450,0
+p1.bg0.scale = .5,.5
+p1.bg0.offset = -6,4
+p1.bg0.layerno = 1
+p1.bg1.spr = 450,2
+p1.bg1.scale = .5,.5
+p1.bg1.offset = 40,4
+p1.bg1.layerno = 1
+;p1.mid.spr = 450,3
+;p1.mid.scale = .5,.5
+;p1.mid.offset = 0,9
+;p1.mid.layerno = 0
+p1.front.spr = 450,1
+p1.front.scale = .5,.5
+p1.front.offset = -6,4
+p1.front.layerno = 1
+p1.range.x = -6,-245
+
+p2.pos    = 747,67
+p2.bg0.spr = 450,0
+p2.bg0.scale = .5,.5
+p2.bg0.offset = -6,4
+p2.bg0.layerno = 1
+p2.bg0.facing = -1
+p2.bg1.spr = 450,4
+p2.bg1.scale = .5,.5
+p2.bg1.offset = -51,4
+p2.bg1.layerno = 1
+p2.bg1.facing = -1
+p2.front.spr = 450,1
+p2.front.scale = .5,.5
+p2.front.offset = -6,4
+p2.front.layerno = 1
+p2.front.facing = -1
+p2.range.x = -1,245
+
+[Begin Action 450] ;Darkened lifebar background 
+450,3, 0,0, 1, , AS200D150
+;-----------------------------------------------------------
+;Ikemen feature
+;[Stunbar]
+
+;-----------------------------------------------------------
+[Face]
+;Player 1
+p1.pos    = 20,12
+p1.bg0.spr = 50,0
+p1.bg1.anim = 51
+p1.face.spr = 9000,10
+p1.face.scale = 0.1,0.1
+p1.face.offset = -10,-20
+p1.face.palshare = 1
+p1.face.palfxshare = 0
+p1.face.facing = 1
+p1.face.layerno = 1
+;Player 2
+p2.pos    = 1262,12
+p2.bg0.spr = 50,0
+p2.bg0.facing = -1
+p2.bg1.anim = 51
+p2.bg1.facing = -1
+p2.face.spr = 9000,10
+p2.face.scale = .1,.1
+p2.face.offset = 10,-24
+p2.face.palshare = 1
+p2.face.palfxshare = 0
+p2.face.facing = -1
+p2.face.layerno = 1
+
+[Begin Action 51] ;Darkened face background 
+51,0, 0,0, 1, , AS208D48
+
+[Simul Face]
+;Player 1
+p1.pos    = 20,20
+p1.bg0.spr = 50,0
+p1.bg1.anim = 51
+p1.face.spr = 9000,3
+p1.face.facing = 1
+;Player 2
+p2.pos    = 1260,20
+p2.bg0.spr = 50,0
+p2.bg0.facing = -1
+p2.bg1.anim = 51
+p2.bg1.facing = -1
+p2.face.spr = 9000,3
+p2.face.facing = -1
+;Player 3
+p3.pos    = 144,80
+p3.bg0.spr = 70,0
+p3.bg1.anim = 71
+p3.face.spr = 9000,3
+p3.face.scale = 0.4,0.4
+p3.face.facing = 1
+;Player 4
+p4.pos    = 1136,80
+p4.bg0.spr = 70,0
+p4.bg0.facing = -1
+p4.bg1.anim = 71
+p4.bg1.facing = -1
+p4.face.spr = 9000,3
+p4.face.scale = 0.4,0.4
+p4.face.facing = -1
+; Ikemen feature
+;Player 5
+p5.pos    = 194,80
+p5.bg0.spr = 70,0
+p5.bg1.anim = 71
+p5.face.spr = 9000,3
+p5.face.scale = 0.4,0.4
+p5.face.facing = 1
+;Player 6
+p6.pos    = 1086,80
+p6.bg0.spr = 70,0
+p6.bg0.facing = -1
+p6.bg1.anim = 71
+p6.bg1.facing = -1
+p6.face.spr = 9000,3
+p6.face.scale = 0.4,0.4
+p6.face.facing = -1
+;Player 7
+p7.pos    = 244,80
+p7.bg0.spr = 70,0
+p7.bg1.anim = 71
+p7.face.spr = 9000,3
+p7.face.scale = 0.4,0.4
+p7.face.facing = 1
+;Player 8
+p8.pos    = 1036,80
+p8.bg0.spr = 70,0
+p8.bg0.facing = -1
+p8.bg1.anim = 71
+p8.bg1.facing = -1
+p8.face.spr = 9000,3
+p8.face.scale = 0.4,0.4
+p8.face.facing = -1
+
+; Ikemen feature
+[Tag Face]
+;Player 1
+p1.pos    = 20,20
+p1.bg0.spr = 50,0
+p1.bg1.anim = 51
+p1.face.spr = 9000,3
+p1.face.facing = 1
+;Player 2
+p2.pos    = 1260,20
+p2.bg0.spr = 50,0
+p2.bg0.facing = -1
+p2.bg1.anim = 51
+p2.bg1.facing = -1
+p2.face.spr = 9000,3
+p2.face.facing = -1
+;Player 3
+p3.pos    = 144,80
+p3.bg0.spr = 70,0
+p3.bg1.anim = 71
+p3.ko.anim = 72
+p3.face.spr = 9000,3
+p3.face.scale = 0.4,0.4
+p3.face.facing = 1
+;Player 4
+p4.pos    = 1136,80
+p4.bg0.spr = 70,0
+p4.bg0.facing = -1
+p4.bg1.anim = 71
+p4.bg1.facing = -1
+p4.ko.anim = 72
+p4.ko.facing = -1
+p4.face.spr = 9000,3
+p4.face.scale = 0.4,0.4
+p4.face.facing = -1
+;Player 5
+p5.pos    = 194,80
+p5.bg0.spr = 70,0
+p5.bg1.anim = 71
+p5.ko.anim = 72
+p5.face.spr = 9000,3
+p5.face.scale = 0.4,0.4
+p5.face.facing = 1
+;Player 6
+p6.pos    = 1086,80
+p6.bg0.spr = 70,0
+p6.bg0.facing = -1
+p6.bg1.anim = 71
+p6.bg1.facing = -1
+p6.ko.anim = 72
+p6.ko.facing = -1
+p6.face.spr = 9000,3
+p6.face.scale = 0.4,0.4
+p6.face.facing = -1
+;Player 7
+p7.pos    = 244,80
+p7.bg0.spr = 70,0
+p7.bg1.anim = 71
+p7.ko.anim = 72
+p7.face.spr = 9000,3
+p7.face.scale = 0.4,0.4
+p7.face.facing = 1
+;Player 8
+p8.pos    = 1036,80
+p8.bg0.spr = 70,0
+p8.bg0.facing = -1
+p8.bg1.anim = 71
+p8.bg1.facing = -1
+p8.ko.anim = 72
+p8.ko.facing = -1
+p8.face.spr = 9000,3
+p8.face.scale = 0.4,0.4
+p8.face.facing = -1
+
+[Turns Face]
+;Player 1
+p1.pos    = 20,12
+p1.bg0.spr = 50,0
+p1.bg1.anim = 51
+p1.face.spr = 9000,10
+p1.face.scale = 0.1,0.1
+p1.face.offset =  -10,-20
+p1.face.palshare = 1
+p1.face.palfxshare = 0
+p1.face.facing = 1
+p1.face.layerno = 1
+;Player 2
+p2.pos    = 1262,12
+p2.bg0.spr = 50,0
+p2.bg0.facing = -1
+p2.bg1.anim = 51
+p2.bg1.facing = -1
+p2.face.spr = 9000,10
+p2.face.scale = .1,.1
+p2.face.offset = 10,-24
+p2.face.palshare = 1
+p2.face.palfxshare = 0
+p2.face.facing = -1
+p2.face.layerno = 1
+
+
+
+
+
+;Player 1's teammates
+p1.teammate.pos = 7,155
+p1.teammate.spacing = 70,0
+p1.teammate.bg0.spr = 70,0
+p1.teammate.bg1.anim = -71
+p1.teammate.ko.anim = 71
+p1.teammate.face.spr = 9000,3
+p1.teammate.face.scale = 0.3696999,0.3696999
+p1.teammate.face.facing = 1
+p1.teammate.face.palshare = 1
+
+;Player 2
+;Player 2's teammates
+p2.teammate.pos = 1273, 155
+p2.teammate.spacing = -70,0
+p2.teammate.bg0.spr = 70,0
+p2.teammate.bg0.facing = -1
+p2.teammate.bg1.anim = -71
+p2.teammate.bg1.facing = -1
+p2.teammate.ko.anim = 72
+p2.teammate.ko.facing = -1
+p2.teammate.face.spr = 9000,3
+p2.teammate.face.scale = 0.3696999,0.3696999
+p2.teammate.face.facing = -1
+p1.teammate.face.palshare = 1
+
+[Begin Action 71] ;Darkened small face background 
+71,0, 0,0, 1
+
+[Begin Action 72] ;KO overlay for small face
+72,1, 0,0, 1
+
+;-----------------------------------------------------------
+[Name]
+;Player 1
+p1.pos = 352,28
+p1.bg.spr = -410,5
+p1.bg.offset = -70,-8
+p1.bg.scale = 1,.7
+p1.name.font = 3,5, 1
+p1.name.offset = -138,0
+p1.name.layerno = 2
+p1.bg.layerno = 2
+;Player 2
+p2.pos = 924,28
+p2.bg.spr = -560,6
+p2.bg.offset = 74,-8
+p2.bg.scale = 1,.7
+p2.bg1. = 9000,4
+p2.name.font = 3,5, -1
+p2.name.offset = 137,0
+p2.name.layerno = 2
+
+[Simul Name]
+;Player 1
+p1.pos = 142,35
+;p1.bg. =
+p1.name.font = 3,3, 1
+;Player 2
+p2.pos = 1138,35
+;p2.bg. =
+p2.name.font = 3,1, -1
+;Player 3
+p3.pos = 200,85
+;p3.bg. =
+p3.name.font = 3,3, 1
+p3.name.scale = 0.5,1
+;Player 4
+p4.pos = 1080,85
+;p4.bg. =
+p4.name.font = 3,1, -1
+p4.name.scale = 0.5,1
+
+; Ikemen feature
+[Simul_3P Name]
+;Player 1
+p1.pos = 142,35
+;p1.bg. =
+p1.name.font = 3,3, 1
+;Player 2
+p2.pos = 1138,35
+;p2.bg. =
+p2.name.font = 3,1, -1
+
+; Ikemen feature
+[Simul_4P Name]
+;Player 1
+p1.pos = 142,35
+;p1.bg. =
+p1.name.font = 3,3, 1
+;Player 2
+p2.pos = 1138,35
+;p2.bg. =
+p2.name.font = 3,1, -1
+
+; Ikemen feature
+[Tag Name]
+;Player 1
+p1.pos = 142,35
+;p1.bg. =
+p1.name.font = 3,3, 1
+;Player 2
+p2.pos = 1138,35
+;p2.bg. =
+p2.name.font = 3,1, -1
+
+[Turns Name]
+;Player 1
+p1.pos = 352,28
+p1.bg.spr = -410,5
+p1.bg.offset = -70,-8
+p1.bg.scale = 1,.7
+p1.name.font = 3,5, 1
+p1.name.offset = -138,0
+p1.name.layerno = 2
+p1.bg.layerno = 2
+;Player 2
+p2.pos = 924,28
+p2.bg.spr = -560,6
+p2.bg.offset = 74,-8
+p2.bg.scale = 1,.7
+p2.bg1. = 9000,4
+p2.name.font = 3,5, -1
+p2.name.offset = 137,0
+p2.name.layerno = 2
+
+;-----------------------------------------------------------
+[Time]
+pos = 642,84
+; Uncomment the following line to use a bg component
+bg.anim = 500
+; Time count display
+counter.offset = 0,0
+counter.font = 8,0, 0, 255,255,242
+; Ticks for each count
+framespercount = 67
+
+[begin action 500] ; time bg
+500,0,0,0,30
+500,1,0,0,30
+
+;-----------------------------------------------------------
+[Combo]
+team1.pos = 30,280        ;Coords to show
+team1.start.x = -240      ;Starting x-coords
+team1.counter.layerno = 2
+team1.counter.font = 9,0,1
+team1.counter.shake = 1   ;Set to 1 to shake count on hit
+team1.counter.time = 7    ;Ikemen feature: length of the counter shake
+team1.counter.mult = 0.05 ;Ikemen feature: counter shake intensity multiplier
+team1.text.layerno = 2
+; Ikemen feature (text format %i = combo count, %d = combo damage, %p = combo damage percentage)
+team1.text.text = Rush! ;You can use %i to show count in the text, eg "%i Hit!"
+team1.text.font = 9,2,1
+team1.text.offset = 12,0  ;Offset of text
+team1.displaytime = 90    ;Time to show text
+team1.showspeed = 8       ;Ikemen feature: text showing up speed (1 = instant)
+team1.hidespeed = 4       ;Ikemen feature: text hiding speed (the larger value, the faster speed)
+
+team2.pos = 1200,280      ;Coords to show
+team2.start.x = 1520      ;Starting x-coords
+team2.counter.layerno = 2
+team2.counter.font = 9,1,1
+team2.counter.shake = 1   ;Set to 1 to shake count on hit
+team2.counter.time = 7    ;Ikemen feature: length of the counter shake
+team2.counter.mult = 0.05 ;Ikemen feature: counter shake intensity multiplier
+team2.text.layerno = 2
+; Ikemen feature (text format %i = combo count, %d = combo damage, %p = combo damage percentage)
+team2.text.text = "Rush!" ;You can use %i to show count in the text, eg "%i Hit!"
+team2.text.font = 9,2,1
+team2.text.offset = -45,0  ;Offset of text
+team2.displaytime = 90    ;Time to show text
+team2.showspeed = 8       ;Ikemen feature: text showing up speed (1 = instant)
+team2.hidespeed = 4       ;Ikemen feature: text hiding speed (the larger value, the faster speed)
+
+; Ikemen feature (format combo damage percentage presentation)
+format.decimal.places = 0
+format.decimal.separator = .
+
+;-----------------------------------------------------------
+; Ikemen feature
+[Action]
+team1.pos = 30,305        ;Coords to show
+team1.spacing = 0,9       ;Spacing
+team1.start.x = -240      ;Starting x-coords
+team1.bg.layerno = 2
+team1.bg.offset = 75,0
+team1.bg.anim = 400
+team1.bg.scale = 1,1
+team1.bg.spr = 
+team1.front.layerno = 2
+team1.front.offset = 75,0
+team1.front.scale = .8,.8
+team1.text.layerno = 2
+team1.text.font = 1,0,1
+team1.text.offset = 9,0   ;Offset of text
+team1.text.scale = 1,1
+team1.displaytime = 60    ;Time to show message
+team1.showspeed = 2       ;Message showing up speed (1 = instant)
+team1.hidespeed = 8       ;Message hiding speed (the larger value, the faster speed)
+
+team2.pos = 1250,305       ;Coords to show
+team2.spacing = 0,9       ;Spacing
+team2.start.x = 1520      ;Starting x-coords
+team2.bg.layerno = 2
+team2.bg.offset = -75,0
+team2.bg.anim = 400
+team2.bg.scale = 1.5,1.5
+team2.bg.spr = 
+team2.front.layerno = 2
+team2.front.offset = -75,0
+team2.front.scale = 0.8,0.8
+team2.text.layerno = 2
+team2.text.font = 1,0,-1
+team2.text.offset = 9,0   ;Offset of text
+team2.text.scale = 1,1
+team2.displaytime = 60    ;Time to show message
+team2.showspeed = 2       ;Message showing up speed (1 = instant)
+team2.hidespeed = 8       ;Message hiding speed (the larger value, the faster speed)
+
+[Begin Action 400]
+400,0, 0,0, -1, ,AS80D128
+
+;-----------------------------------------------------------
+[Round]
+match.wins = 2
+match.maxdrawgames = 1
+start.waittime = 140
+round.time = 0
+round.default.displaytime = 60
+pos = 0,0
+round.default.offset = 640, 300
+round.default.anim = 7
+round.default.layerno = 1
+
+;round1.time = 100
+round1.offset  = 640, 300       ;Component for KO display
+round1.anim    = ;1000
+round1.scale = ;3,3
+round1.snd     = ;0,1            ;Sound to play for KO announcement
+
+
+;round2.time = 100
+round2.offset  = 640, 300       ;Component for KO display
+round2.anim    = ;1001
+round2.scale = ;3,3
+round2.snd     = ;0,2            ;Sound to play for KO announcement
+
+
+;round3.time = 100
+round3.offset  = 640, 300       ;Component for KO display
+round3.anim    = ;1002
+round3.scale = ;3,3
+round3.snd     = ;0,3            ;Sound to play for KO announcement
+
+
+;round1.time = 100
+round4.offset  = 640, 300       ;Component for KO display
+round4.anim    = ;1003
+round4.scale = ;3,3
+round4.snd     = ;0,4            ;Sound to play for KO announcement
+
+
+;round1.time = 100
+round5.offset  = 640, 300       ;Component for KO display
+round5.anim    = ;1004
+round5.scale = ;3,3
+round5.snd     = ;0,5            ;Sound to play for KO announcement
+
+;round1.time = 100
+round6.offset  = 640, 300       ;Component for KO display
+round6.anim    = ;1005
+round6.scale = ;3,3
+round6.snd     = ;0,6            ;Sound to play for KO announcement
+
+;round1.time = 100
+round7.offset  = 640, 300       ;Component for KO display
+round7.anim    = 1007
+round7.scale = 3,3
+round7.snd     = 0,8            ;Sound to play for KO announcement
+
+;round1.time = 100
+round8.offset  = 640, 300       ;Component for KO display
+round8.anim    = ;1008
+round8.scale = ;3,3
+round8.snd     = ;0,9            ;Sound to play for KO announcement
+
+
+round.sndtime = 0
+
+; FIGHT  /READY GO
+fight.time = 110              ;Time to show FIGHT component
+fight.offset = 20, -86     ;Component for FIGHT display
+fight.anim = 601             ;.
+fight.snd = 1,0             ;Sound to play
+fight.sndtime = 115          ;Time to play sound
+fight.scale = 1.3,1.3
+
+callfight.time = 30         ;Ikemen feature: Time to wait before starting fight
+ctrl.time = 200            ;Time players get control after starting fight
+
+; KO
+KO.time    = 0             ;Time to show KO component
+KO.offset  = 640, 300       ;Component for KO display
+KO.anim    = -1           ;.
+KO.scale = 0.8,0.8
+KO.snd     = -1,0            ;Sound to play for KO announcement
+; Double KO
+DKO.time    = 0
+DKO.offset = 640, 300
+DKO.anim    = -1      
+DKO.scale = 0.8,0.8
+DKO.snd    = -1
+; Time Over
+TO.time    = 0
+TO.offset = 640, 300
+TO.anim    = 202 
+TO.scale = 0.7,0.7
+TO.snd    = 2,2
+
+slow.time = 70             ;Total KO slowdown length (in ticks)
+slow.fadetime = 45         ;Ikemen feature: KO slowdown fade length (default: 75% of slow.time)
+slow.speed = 0.25          ;Ikemen feature: KO slowdown game speed adjustment (default: 0.25)
+
+over.waittime = 4        ;Time to wait after KO before player control is stopped
+over.hittime = 10          ;Time after KO that players can still damage each other (for double KO)
+over.wintime = 140         ;Time to wait before players change to win states
+over.time = 240    ;Time to wait before round ends
+
+; Win text
+win.time = 60              ;Time to wait before showing win/draw message
+win.offset = 640, 320
+win.font = 1,0
+win.text = ;"%s Wins"
+win.displaytime = 540
+; 2-player win text
+win2.offset = 640, 320
+win2.font = 1,0
+win2.text = ;"%s and %s Win"
+win2.displaytime = 540
+; Ikemen feature: 3-player win text
+win3.offset = 640, 320
+win3.font = 1,0
+win3.text = ;"Team %s Wins"
+win3.displaytime = 540
+; Ikemen feature: 4-player win text
+win4.offset = 640, 320
+win4.font = 1,0
+win4.text = ;"Team %s Wins"
+win4.displaytime = 540
+; Draw text
+draw.offset = 640, 320
+draw.font = 1,0
+draw.text = ;"Draw Game"
+draw.displaytime = 540
+
+; Fade
+fadein.time = 60           ;Ikemen feature: round start fade time (default: 30)
+fadein.col = 0, 0, 0       ;Ikemen feature: round start fade color (default: 0,0,0)
+fadeout.time = 100         ;Ikemen feature: round end fade time (default: 30, extends over.time if fadeout.time is longer)
+fadeout.col = 0, 0, 0      ;Ikemen feature: round end fade color (default: 0,0,0)
+shutter.time = 12          ;Ikemen feature: skip intro fade time (default: 15, whole anim is twice as long)
+shutter.col = 0, 0, 0      ;Ikemen feature: skip intro fade color (default: 0,0,0)
+
+;Round 1
+[Begin action 1000]
+1000,0,0,0,1
+1000,1,0,0,1
+1000,2,0,0,1
+1000,3,0,0,1
+1000,4,0,0,1
+1000,5,0,0,1
+1000,6,0,0,1
+1000,7,0,0,1
+1000,8,0,0,1
+1000,9,0,0,1
+1000,10,0,0,1
+1000,11,0,0,1
+1000,12,0,0,1
+1000,13,0,0,1
+1000,14,0,0,1
+1000,15,0,0,1
+1000,16,0,0,1
+1000,17,0,0,1
+1000,18,0,0,1
+1000,19,0,0,1
+1000,20,0,0,1
+1000,21,0,0,1
+1000,22,0,0,1
+1000,23,0,0,1
+1000,24,0,0,1
+1000,25,0,0,1
+1000,26,0,0,3,, A1
+1000,26,0,0,1
+1000,27,0,0,1
+1000,28,0,0,1
+1000,29,0,0,50
+
+;Round 2
+[Begin action 1001]
+1001,0,0,0,1
+1001,1,0,0,1
+1001,2,0,0,1
+1001,3,0,0,1
+1001,4,0,0,1
+1001,5,0,0,1
+1001,6,0,0,1
+1001,7,0,0,1
+1001,8,0,0,1
+1001,9,0,0,1
+1001,10,0,0,1
+1001,11,0,0,1
+1001,12,0,0,1
+1001,13,0,0,1
+1001,14,0,0,1
+1001,15,0,0,1
+1001,16,0,0,1
+1001,17,0,0,1
+1001,18,0,0,1
+1001,19,0,0,1
+1001,20,0,0,1
+1001,21,0,0,1
+1001,22,0,0,1
+1001,23,0,0,1
+1001,24,0,0,1
+1001,25,0,0,1
+1001,26,0,0,3,, A1
+1001,26,0,0,1
+1001,27,0,0,1
+1001,28,0,0,1
+1001,29,0,0,50
+
+
+;Round 3
+[Begin action 1002]
+1002,0,0,0,1
+1002,1,0,0,1
+1002,2,0,0,1
+1002,3,0,0,1
+1002,4,0,0,1
+1002,5,0,0,1
+1002,6,0,0,1
+1002,7,0,0,1
+1002,8,0,0,1
+1002,9,0,0,1
+1002,10,0,0,1
+1002,11,0,0,1
+1002,12,0,0,1
+1002,13,0,0,1
+1002,14,0,0,1
+1002,15,0,0,1
+1002,16,0,0,1
+1002,17,0,0,1
+1002,18,0,0,1
+1002,19,0,0,1
+1002,20,0,0,1
+1002,21,0,0,1
+1002,22,0,0,1
+1002,23,0,0,1
+1002,24,0,0,1
+1002,25,0,0,1
+1002,26,0,0,3,, A1
+1002,26,0,0,1
+1002,27,0,0,1
+1002,28,0,0,1
+1002,29,0,0,50
+
+
+;Round 4
+[Begin action 1003]
+1003,0,0,0,1
+1003,1,0,0,1
+1003,2,0,0,1
+1003,3,0,0,1
+1003,4,0,0,1
+1003,5,0,0,1
+1003,6,0,0,1
+1003,7,0,0,1
+1003,8,0,0,1
+1003,9,0,0,1
+1003,10,0,0,1
+1003,11,0,0,1
+1003,12,0,0,1
+1003,13,0,0,1
+1003,14,0,0,1
+1003,15,0,0,1
+1003,16,0,0,1
+1003,17,0,0,1
+1003,18,0,0,1
+1003,19,0,0,1
+1003,20,0,0,1
+1003,21,0,0,1
+1003,22,0,0,1
+1003,23,0,0,1
+1003,24,0,0,1
+1003,25,0,0,1
+1003,26,0,0,3,, A1
+1003,26,0,0,1
+1003,27,0,0,1
+1003,28,0,0,1
+1003,29,0,0,50
+
+
+;Round 5
+[Begin action 1004]
+1004,0,0,0,1
+1004,1,0,0,1
+1004,2,0,0,1
+1004,3,0,0,1
+1004,4,0,0,1
+1004,5,0,0,1
+1004,6,0,0,1
+1004,7,0,0,1
+1004,8,0,0,1
+1004,9,0,0,1
+1004,10,0,0,1
+1004,11,0,0,1
+1004,12,0,0,1
+1004,13,0,0,1
+1004,14,0,0,1
+1004,15,0,0,1
+1004,16,0,0,1
+1004,17,0,0,1
+1004,18,0,0,1
+1004,19,0,0,1
+1004,20,0,0,1
+1004,21,0,0,1
+1004,22,0,0,1
+1004,23,0,0,1
+1004,24,0,0,1
+1004,25,0,0,1
+1004,26,0,0,3,, A1
+1004,26,0,0,1
+1004,27,0,0,1
+1004,28,0,0,1
+1004,29,0,0,50
+
+;Round 6
+[Begin action 1005]
+1005,0,0,0,1
+1005,1,0,0,1
+1005,2,0,0,1
+1005,3,0,0,1
+1005,4,0,0,1
+1005,5,0,0,1
+1005,6,0,0,1
+1005,7,0,0,1
+1005,8,0,0,1
+1005,9,0,0,1
+1005,10,0,0,1
+1005,11,0,0,1
+1005,12,0,0,1
+1005,13,0,0,1
+1005,14,0,0,1
+1005,15,0,0,1
+1005,16,0,0,1
+1005,17,0,0,1
+1005,18,0,0,1
+1005,19,0,0,1
+1005,20,0,0,1
+1005,21,0,0,1
+1005,22,0,0,1
+1005,23,0,0,1
+1005,24,0,0,1
+1005,25,0,0,1
+1005,26,0,0,3,, A1
+1005,26,0,0,1
+1005,27,0,0,1
+1005,28,0,0,1
+1005,29,0,0,50
+
+;Round 7
+[Begin action 1006]
+1006,0,0,0,1
+1006,1,0,0,1
+1006,2,0,0,1
+1006,3,0,0,1
+1006,4,0,0,1
+1006,5,0,0,1
+1006,6,0,0,1
+1006,7,0,0,1
+1006,8,0,0,1
+1006,9,0,0,1
+1006,10,0,0,1
+1006,11,0,0,1
+1006,12,0,0,1
+1006,13,0,0,1
+1006,14,0,0,1
+1006,15,0,0,1
+1006,16,0,0,1
+1006,17,0,0,1
+1006,18,0,0,1
+1006,19,0,0,1
+1006,20,0,0,1
+1006,21,0,0,1
+1006,22,0,0,1
+1006,23,0,0,1
+1006,24,0,0,1
+1006,25,0,0,1
+1006,26,0,0,3,, A1
+1006,26,0,0,1
+1006,27,0,0,1
+1006,28,0,0,1
+1006,29,0,0,50
+
+;Final Round R8
+[Begin action 1007]
+1007,0,0,0,1
+1007,1,0,0,1
+1007,2,0,0,1
+1007,3,0,0,1
+1007,4,0,0,1
+1007,5,0,0,1
+1007,6,0,0,1
+1007,7,0,0,1
+1007,8,0,0,1
+1007,9,0,0,1
+1007,10,0,0,1
+1007,11,0,0,1
+1007,12,0,0,1
+1007,13,0,0,1
+1007,14,0,0,1
+1007,15,0,0,1
+1007,16,0,0,1
+1007,17,0,0,1
+1007,18,0,0,1
+1007,19,0,0,1
+1007,20,0,0,1
+1007,21,0,0,1
+1007,22,0,0,1
+1007,23,0,0,1
+1007,24,0,0,1
+1007,25,0,0,1
+1007,26,0,0,3,, A1
+1007,26,0,0,1
+1007,27,0,0,1
+1007,28,0,0,1
+1007,29,0,0,50
+
+;Extra Round r9
+[Begin action 1008]
+1008,0,0,0,1
+1008,1,0,0,1
+1008,2,0,0,1
+1008,3,0,0,1
+1008,4,0,0,1
+1008,5,0,0,1
+1008,6,0,0,1
+1008,7,0,0,1
+1008,8,0,0,1
+1008,9,0,0,1
+1008,10,0,0,1
+1008,11,0,0,1
+1008,12,0,0,1
+1008,13,0,0,1
+1008,14,0,0,1
+1008,15,0,0,1
+1008,16,0,0,1
+1008,17,0,0,1
+1008,18,0,0,1
+1008,19,0,0,1
+1008,20,0,0,1
+1008,21,0,0,1
+1008,22,0,0,1
+1008,23,0,0,1
+1008,24,0,0,1
+1008,25,0,0,1
+1008,26,0,0,3,, A1
+1008,26,0,0,1
+1008,27,0,0,1
+1008,28,0,0,1
+1008,29,0,0,50
+
+
+
+;READY GO
+[Begin Action 601]
+601,0, 0,0, 1
+601,1, 0,0, 1
+601,2, 0,0, 1
+601,3, 0,0, 1
+601,4, 0,0, 1
+601,5, 0,0, 1
+601,6, 0,0, 1
+601,7, 0,0, 1
+601,8, 0,0, 1
+601,9, 0,0, 1
+601,10, 0,0, 1
+601,11, 0,0, 1
+601,12, 0,0, 1
+601,13, 0,0, 1
+601,14, 0,0, 1
+601,15, 0,0, 1
+601,16, 0,0, 1
+601,17, 0,0, 1
+601,18, 0,0, 1
+601,19, 0,0, 1
+601,20, 0,0, 1
+601,21, 0,0, 1
+601,22, 0,0, 1
+601,23, 0,0, 22
+601,24, 0,0, 1
+601,25, 0,0, 1
+601,26, 0,0, 1
+601,27, 0,0, 1
+601,28, 0,0, 1
+601,29, 0,0, 1
+601,27, 0,0, 22
+601,30, 0,0, 1
+601,31, 0,0, 1
+601,32, 0,0, 1
+601,33, 0,0, 1
+601,34, 0,0, 1
+
+;"K.O." Animation
+[Begin Action 200]
+-1,-1, 0,0, 5
+200,0, 0,0, 1, , AS255D255
+200,0, 0,0, 1, , AS255D224
+200,0, 0,0, 1, , AS255D192
+200,0, 0,0, 1, , AS255D160
+200,0, 0,0, 1, , AS255D128
+200,0, 0,0, 120
+200,0, 0,0, 1, , AS255D64
+200,0, 0,0, 1, , AS255D128
+200,0, 0,0, 1, , AS255D192
+200,0, 0,0, 1, , AS255D255
+200,0, 0,0, 1, , AS192D255
+200,0, 0,0, 1, , AS128D255
+200,0, 0,0, 1, , AS64D255
+
+;"D.K.O." Animation
+[Begin Action 201]
+-1,-1, 0,0, 5
+200,1, 0,0, 1, , AS255D255
+200,1, 0,0, 1, , AS255D224
+200,1, 0,0, 1, , AS255D192
+200,1, 0,0, 1, , AS255D160
+200,1, 0,0, 1, , AS255D128
+200,1, 0,0, 120
+200,1, 0,0, 1, , AS255D64
+200,1, 0,0, 1, , AS255D128
+200,1, 0,0, 1, , AS255D192
+200,1, 0,0, 1, , AS255D255
+200,1, 0,0, 1, , AS192D255
+200,1, 0,0, 1, , AS128D255
+200,1, 0,0, 1, , AS64D255
+
+;"T.O." Animation
+[Begin Action 202]
+-1,-1, 0,0, 5
+200,2, 0,0, 1, , AS255D255
+200,2, 0,0, 1, , AS255D224
+200,2, 0,0, 1, , AS255D192
+200,2, 0,0, 1, , AS255D160
+200,2, 0,0, 1, , AS255D128
+200,2, 0,0, 120
+200,2, 0,0, 1, , AS255D64
+200,2, 0,0, 1, , AS255D128
+200,2, 0,0, 1, , AS255D192
+200,2, 0,0, 1, , AS255D255
+200,2, 0,0, 1, , AS192D255
+200,2, 0,0, 1, , AS128D255
+200,2, 0,0, 1, , AS64D255
+
+
+
+;-----------------------------------------------------------
+[WinIcon]
+p1.pos = 596,36
+p2.pos = 686,36
+; Background icon
+p1.bg0.spr = -120,0
+p1.bg0.scale = .7,.7
+p2.bg0.spr = -120,0
+p2.bg0.scale = .7,.7
+; Offset for next icon (x,y)
+p1.iconoffset = -20,0  
+p2.iconoffset = 20,0
+; Counter text font and offset for representing wins
+p1.counter.offset = 0,5
+p1.counter.font = 4,0,0, 230,255,242
+p2.counter.offset = 0,5
+p2.counter.font = 4,0,0, 255,242,242
+; Win by normal
+p1.n.spr = -100,0
+p1.n.scale = .7,.7
+p2.n.spr = 100,0
+p2.n.scale = .7,.7
+; Win by special
+p1.s.spr = -100,0
+p1.s.scale = .7,.7
+p2.s.spr = -100,0
+p2.s.scale = .7,.7
+; Win by hyper (super)
+p1.h.spr = -100,0
+p1.h.scale = .7,.7
+p2.h.spr = -100,0
+p2.h.scale = .7,.7
+; Win by normal throw
+p1.throw.spr = 100,0
+p1.throw.scale = .7,.7
+p2.throw.spr = 100,0
+p2.throw.scale = .7,.7
+; Win by cheese
+p1.c.spr = -100,0
+p1.c.scale = .7,.7
+p2.c.spr = -100,0
+p2.c.scale = .7,.7
+; Win by time over
+p1.t.spr = -100,0
+p1.t.scale = .7,.7
+p2.t.spr = -100,0
+p2.t.scale = .7,.7
+; Win by suicide
+p1.suicide.spr = -100,0
+p1.suicide.scale = .7,.7
+p2.suicide.spr = -100,0
+p2.suicide.scale = .7,.7
+; Opponent beaten by his own teammate
+p1.teammate.spr = -100,0
+p1.teammate.scale = .7,.7
+p2.teammate.spr = -100,0
+p2.teammate.scale = .7,.7
+; Win by perfect (overlay icon)
+p1.perfect.spr = -100,0
+p1.perfect.scale = .7,.7
+p2.perfect.spr = -100,0
+p2.perfect.scale = .7,.7
+; Use icons up until this number of wins
+useiconupto = 4
+;===========================================================
+
+
+; Ikemen feature
+[WinCount]
+p1.pos = 580,44
+;p1.bg.spr = 
+p1.text.font = 3,0, -1
+p1.text.text = BEAT BY %s
+;p1.text.scale = 0.8,0.8
+
+p2.pos = 700,44
+;p2.bg.spr = 
+p2.text.font = 3,3, 1
+p2.text.text = BEAT BY %s
+
+p1.enabled.netplayversus = 1
+p1.enabled.versus = 1
+p1.enabled.versuscoop = 1
+
+p2.enabled.netplayversus = 1
+p2.enabled.versus = 1
+p2.enabled.versuscoop = 1
+
+
+
+
+;-----------------------------------------------------------
+; Ikemen feature
+[Ratio]
+p1.pos          = 111, 111
+p1.level1.spr   = 300, 0
+p1.level1.scale = 1.0, 1.0
+p1.level2.spr   = 300, 1
+p1.level2.scale = 1.0, 1.0
+p1.level3.spr   = 300, 2
+p1.level3.scale = 1.0, 1.0
+p1.level4.spr   = 300, 3
+p1.level4.scale = 1.0, 1.0
+p2.pos          = 1169, 111
+p2.level1.spr   = 300, 0
+p2.level1.scale = 1.0, 1.0
+p2.level2.spr   = 300, 1
+p2.level2.scale = 1.0, 1.0
+p2.level3.spr   = 300, 2
+p2.level3.scale = 1.0, 1.0
+p2.level4.spr   = 300, 3
+p2.level4.scale = 1.0, 1.0
+
+;-----------------------------------------------------------
+; Ikemen feature
+[Timer]
+pos = 586,35
+;bg.spr = 
+text.font = 3,0, -1
+; Time format: %m = minutes, %s = seconds, %x = milliseconds
+text.text = TIME:%m:%s.%x
+
+;-----------------------------------------------------------
+; Ikemen feature
+[Score]
+p1.pos = 546,42
+;p1.bg.spr = 
+p1.text.font = 3,0, -1
+p1.text.text = %s
+
+p2.pos = 736,42
+;p2.bg.spr = 
+p2.text.font = 3,0, 1
+p2.text.text = %s
+
+score.min = 0
+score.max = 9999999
+format.integer.pad = 1
+format.integer.separator = 
+format.decimal.places = 0
+format.decimal.separator = .
+
+p1.enabled.arcade = 1
+p1.enabled.bossrush = 1
+p1.enabled.freebattle = 1
+p1.enabled.netplayteamcoop = 1
+p1.enabled.scorechallenge = 1
+p1.enabled.teamcoop = 1
+p1.enabled.training = 0
+
+;-----------------------------------------------------------
+; Ikemen feature
+[Match]
+pos = 586,35
+;bg.spr = 
+text.font = 3,0, -1
+text.text = STAGE %s
+
+;-----------------------------------------------------------
+; Ikemen feature
+[AILevel]
+p1.pos = 141,-100
+;p1.bg.spr = 
+p1.text.font = 7,0, -1
+; %s = integer value, %p = percentage
+p1.text.text = LEVEL-%s
+
+p2.pos = 141,-100
+;p2.bg.spr = 
+p2.text.font = 7,0, 1
+p2.text.text = LEVEL-%s
+
+format.decimal.places = 0
+format.decimal.separator = .
+
+
+p1.enabled.watch = 1
+
+p2.enabled.arcade = 1
+p2.enabled.bossrush = 1
+p2.enabled.freebattle = 1
+p2.enabled.netplaysurvivalcoop = 1
+p2.enabled.netplayteamcoop = 1
+p2.enabled.scorechallenge = 1
+p2.enabled.survival = 1
+p2.enabled.survivalcoop = 1
+p2.enabled.teamcoop = 1
+p2.enabled.timeattack = 1
+p2.enabled.timechallenge = 1
+p2.enabled.training = 1
+p2.enabled.vs100kumite = 1
+p2.enabled.watch = 1
+
+;-----------------------------------------------------------
+; Ikemen feature
+[Mode]
+demo.pos = 600,150
+;demo.bg.spr = 
+demo.text.font = 3,0, -1
+demo.text.text = DEMONSTRATION!!
+
+;-----------------------------------------------------------
+; How to customize
+;-----------------------------------------------------------
+; First of all, set filenames under [Files].
+; 
+; Next, you can customize each component of the fight screen.
+; A component can be anything from a piece of the lifebar,
+; to the text that signals a K.O.
+;
+; Each component starts with its name, followed by a period,
+; and then the names of its elements. For example, a
+; component named "bg" with an element of "anim" looks
+; like "bg.anim".
+;
+; There are several main element types:
+;   1. anim (animation)
+;   2. spr  (sprite)
+;   3. font (text)
+;   4. snd  (sound)
+; 
+; 1. anim
+;    Format: anim = actionno
+;    actionno is the number of the action to use. You must
+;    specify a valid action that is defined within this file.
+;    The sprites for the animation come from the file given
+;    for the "sff" parameter in the [Files] group below.
+;    You can define your animation actions anywhere in this
+;    file, as long as it does not come in the middle of a
+;    group (an example of a group is the block of text
+;    starting with [Files], and ending on the next group
+;    [Lifebar]).
+;    For example, to use action 5 for the p1.bg0 component:
+;      p1.bg0.anim = 5
+;
+; 2. spr
+;    Format: spr = spritegrp, spriteno
+;    This is the identifier pair for the sprite you to
+;    display.
+;    For example, to show sprite 103,0 for a component named
+;    p1.throw:
+;      p1.throw.spr = 103,0
+;
+; 3. font
+;    Format: font = fontno, fontbank, alignmnt, R, G, B
+;            text = text
+;    This lets you set the font (and optionally the content
+;    text). fontno is the number of the font defined under
+;    [Files]. For instance, for the line "font2 = font/num1.fnt",
+;    the fontno is 2.
+;    fontbank is the color bank of the font to use. Refer to
+;    the font for what color banks it has.
+;    alignmt is a number representing the text alignment.
+;    1 is left, 0 means center, and -1 is for right-alignment.
+;    R, G, B are the color adjustment values for the font.
+;    RGB values default to 256,256,256 (no color adjustment).
+;    All font values are optional.  If fontno is omitted, no
+;    text will be drawn.
+;
+;    The "text" element should accompany the "font" element
+;    wherever necessary. The following example will display
+;    "FIGHT!" using font 1, bank 1, with center-alignment.
+;      fight.font = 1,1, 0
+;      fight.text = FIGHT!
+;
+; 4. snd
+;    Format: snd = sndgrp, sndno
+;    This is the identifier pair for the sound effect to
+;    play. The .snd file that the sound is played from
+;    is given in the "snd" parameter in the [Files] group.
+;    This plays sound 21,0 for the "level1" component.
+;      level1.snd = 21,0
+; 
+; Take note that the anim, spr and font element types are
+; mutually exclusive; you can only use one of them per
+; component.
+;
+; The types of elements supported vary with the component.
+; Usually the anim, spr and font elements are interchangeable
+; for a component. However, in some cases only one element
+; type may be used. An example of this is found under [Combo]:
+;   counter.font = 2,4  ;Font for combo counter
+; You cannot use an animation or a sprite to represent a
+; numeric counter, so it only makes sense to define a font
+; for use.
+;
+; There are other element types that do nothing on their
+; own. They can be used with display element types
+; (spr, anim and font) to gain more control. These
+; have no meaning when used with the snd element.
+;   5.  offset
+;   6.  displaytime
+;   7.  facing
+;   8.  vfacing
+;   9.  layerno
+;   10. scale
+;
+; 5. offset
+;   Format: offset = x, y
+;   Displaces the display element horizontally by x pixels,
+;   and vertically by y pixels.
+;   If this element is omitted, the offset is assumed to
+;   be 0,0.
+;
+; 6. displaytime
+;   Format: displaytime = time_in_ticks
+;   This element defines the time to display the component.
+;   If omitted, the default display time varies with element
+;   type. For spr and font elements, the default displaytime
+;   is 1. For anim, it is the looptime of the animation.
+;   This example displays the text "FIGHT!" for 45 game
+;   ticks:
+;     fight.font = 1,1, 0
+;     fight.text = FIGHT!
+;     fight.displaytime = 45
+;
+; 7. facing
+;   Format: facing = dir
+;   Sets the horizontal flipping of the display element.
+;   1 means no flipping, and -1 means flip horizontally.
+;   Does not affect "font" elements. Defaults to 1 if
+;   omitted.
+;
+; 8. vfacing
+;   Format: vfacing = dir
+;   Sets the vertical flipping of the display element.
+;   1 means no flipping, and -1 means flip vertically.
+;   Does not affect "font" elements. Defaults to 1 if
+;   omitted.
+;
+; 9. layerno
+;   Format: layerno = no
+;   This element lets you set the layer to which the
+;   display element will be drawn on. 0 is in front of
+;   the background, but behind the players. 1 is in
+;   front of the players, but behind the foreground.
+;   2 is in front of the foreground. The default is 0
+;   in most cases.
+;   An example of where this might be useful is when
+;   you want to have the life or power bars appear
+;   on top. In that case, set all the components to
+;   have layerno = 2.
+;
+; 10. scale
+;   Format: scale = xscale, yscale
+;   Scales the display element by a horizontal scale
+;   factor of xscale, and vertically by a factor of
+;   yscale. Defaults to 1,1 if omitted.
+;   Currently does not affect "font" elements.
+;
+; 11. angle
+;   Format: angle = degrees
+;   Draws the element rotated by the specified angle.
+;
+; Some components have additional elements specific
+; to themselves.

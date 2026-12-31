@@ -1,0 +1,1869 @@
+;================================================================================
+;                    IRON KIM 'S CODINGS FILE - part2
+;================================================================================
+
+;---------------------Standing weak punch
+[Statedef 200]
+type = S
+movetype = A
+physics = S
+anim = 200
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = VelSet
+trigger1 = prevstateno = 101 && time = [0,2]
+x = 4
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 4,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 400,0
+channel = 0
+
+[State 200, 2]
+type = HitDef
+triggerall = AnimElem = 2
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 30
+animtype = light
+hitflag = MAF
+guardflag = MA
+sparkno = 0
+guard.sparkno = 40
+sparkxy = -20,-75
+hitsound = S5,0
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = high
+ground.slidetime = 9
+ground.velocity = -6.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------Standing weak kick
+[Statedef 210]
+type = S
+movetype = A
+physics = S
+anim = 210
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 400,0
+channel = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,1
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 40
+animtype = light
+hitflag = MAF
+guardflag = MA
+sparkxy = -15,-85
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,1
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = high
+ground.slidetime = 9
+ground.velocity = -6.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 211]
+type = S
+movetype = A
+physics = S
+anim = 211
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 400,0
+channel = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,1
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 40
+animtype = light
+hitflag = MAF
+guardflag = L
+sparkxy = -15,-5
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,1
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = low
+ground.slidetime = 9
+ground.velocity = -6.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-----------------------------STRONG Kick
+[Statedef 220]
+type = S
+movetype = A
+physics = S
+anim = 220
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 400,1
+channel = 0
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 5
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 80
+animtype = medium
+hitflag = MAF
+guardflag = MA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -15,-75
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -12.3
+givepower = 0
+getpower = 0
+air.velocity = -3,-6
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-----------------------------close STRONG PUNCH
+[Statedef 221]
+type = S
+movetype = A
+physics = S
+anim = 221
+poweradd = 0
+velset = 0
+juggle = 10
+ctrl = 0
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 400,1
+channel = 0
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 60
+animtype = medium
+hitflag = MAF
+guardflag = MA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -25,-50
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -12.3
+givepower = 0
+getpower = 0
+air.velocity = -3,-6
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-----------------------------Running strong attack
+[Statedef 222]
+type = A
+movetype = A
+physics = A
+anim = 222
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 200, 1]
+type = VelSet
+trigger1 = time = [0,10]
+x = 5
+
+[State 200, 1]
+type = posadd
+trigger1 = animelem = 4
+y = -5
+
+[State 200, 1]
+type = velset
+trigger1 = time < 2
+y = -5
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 400,1
+channel = 0
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 5
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 80
+animtype = medium
+hitflag = MAF
+guardflag = MA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -15,-50
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = -12.3
+givepower = 0
+getpower = 0
+air.velocity = -3,-6
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------Crouching weak punch
+[Statedef 400]
+type = C
+movetype = A
+physics = C
+anim = 400
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 4,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 400,0
+channel = 0
+
+[State 200, 2]
+type = HitDef
+triggerall = AnimElem = 2
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = C, NA
+damage = 30
+animtype = light
+hitflag = MAF
+guardflag = MA
+sparkno = 0
+guard.sparkno = 40
+sparkxy = -10,-45
+hitsound = S5,0
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = low
+ground.slidetime = 9
+ground.velocity = -6.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------Crouching weak kick
+[Statedef 410]
+type = C
+movetype = A
+physics = C
+anim = 410
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 400,0
+channel = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 4,1
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 2
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = C, NA
+damage = 40
+animtype = light
+hitflag = MAF
+guardflag = L
+sparkxy = -10,-10
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,1
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = low
+ground.slidetime = 9
+ground.velocity = -6.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;-----------------------------crouching STRONG kick
+[Statedef 420]
+type = C
+movetype = A
+physics = C
+anim = 420
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 400,1
+channel = 0
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = C, NA
+damage = 70
+animtype = hard
+hitflag = MAF
+guardflag = L
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -15,-30
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = trip
+ground.slidetime = 17
+ground.velocity = -3,-6
+air.velocity = -3,-6
+fall = 1
+givepower = 0
+getpower = 0
+fall.recover.time = 30
+yaccel = .5
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;-----------------------------crouching STRONG PUNCH
+[Statedef 430]
+type = C
+movetype = A
+physics = C
+anim = 430
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+channel = 0
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 4,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 400,1
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 2, = 1
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = C, NA
+damage = 60
+animtype = medium
+hitflag = MAF
+guardflag = MA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -20,-70
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -12.3
+givepower = 0
+getpower = 0
+air.velocity = -3,-6
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+[Statedef 431]
+type = S
+movetype = A
+physics = S
+anim = 431
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 200, 1]
+type = VelSet
+trigger1 = time = 0
+x = 6
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,0
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 20
+animtype = up
+hitflag = MAF
+guardflag = MA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -20,-55
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = -1.5,-11
+givepower = 0
+getpower = 0
+air.velocity = -1.5,-11
+yaccel = .45
+fall = 1
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 432]
+type = S
+movetype = A
+physics = S
+anim = 40
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 220, 3]
+type = ChangeState
+trigger1 = time = 5
+value = 433
+
+[Statedef 433]
+type = A
+movetype = A
+physics = N
+anim = 432
+poweradd = 0
+juggle = 0
+velset = 0
+ctrl = 0
+
+[State 1000, wodth]
+type = Width
+trigger1 = 1
+value = 10,10
+
+[State 1000, pos]
+type = Posadd
+trigger1 = time = 0
+x = 10
+
+[State 1002, Landing Sound]
+type = PlaySnd
+trigger1 = Time = 1
+value = 0,0
+
+;---------------------- VELOCITIES
+[State 1000, vels]
+type = Velset
+trigger1 = time >= 0
+x = 3
+
+[State 1000, vels]
+type = Velset
+trigger1 = time < 2
+y = -7.5
+
+[State 1000, vels]
+type = Veladd
+trigger1 = time > 1
+y = .5
+;---------------------- VELOCITIES
+
+[State 220, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = A, SA
+damage = 80,10
+animtype = up
+hitflag = MAF
+guardflag = HA
+sparkno = 2
+guard.sparkno = 40
+sparkxy = -15,-110
+hitsound = S5,4
+guardsound = S6,0
+pausetime = 14,15
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -5,-6
+air.velocity = -5,-6
+givepower = 0
+getpower = 0
+fall = 1
+fall.recover = 0
+yaccel = .5
+
+[State 200, 3]
+type = ChangeState
+trigger1 = vel y > 0
+trigger1 = pos Y >= 0
+value = 436
+
+[Statedef 436]
+type = S
+movetype = A
+physics = S
+anim = 47
+velset = 0,0
+ctrl = 0
+
+[State 1002, Landing Sound]
+type = PlaySnd
+trigger1 = Time = 1
+value = 0,2
+
+[State 1002, pos]
+type = posset
+trigger1 = time = 0
+y = 0
+
+[State 200, 3]
+type = ChangeState
+trigger1 = time = 10
+value = 0
+ctrl = 1
+
+;-------------------Jumping weak punch
+[Statedef 600]
+type = A
+movetype = A
+physics = A
+anim = 600
+poweradd = 0
+juggle = 10
+ctrl = 0
+
+[State 600, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 400,0
+channel = 0
+
+[State 600, 3]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = A, NA
+damage = 30
+animtype = light
+hitflag = MAF
+guardflag = HA
+sparkno = 0
+guard.sparkno = 40
+sparkxy = -10,-60
+hitsound = S5,0
+guardsound = S6,0
+pausetime = 11,13
+ground.type = low
+ground.slidetime = 9
+ground.hittime = 9
+ground.velocity = -6.1
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[state 600, ctrl]
+type = Ctrlset
+trigger1 = animelem = 4
+value = 1
+
+;-------------------Jumping weak kick
+[Statedef 610]
+type = A
+movetype = A
+physics = A
+juggle = 10
+anim = 610
+poweradd = 0
+ctrl = 0
+
+[State 600, 2]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 400,0
+channel = 0
+
+[State 600, 3]
+type = HitDef
+triggerall = AnimElem = 2
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = A, NA
+damage = 40
+animtype = light
+hitflag = MAF
+guardflag = HA
+sparkno = 0
+guard.sparkno = 40
+sparkxy = 0,-45
+hitsound = S5,1
+guardsound = S6,0
+pausetime = 11,12
+ground.type = low
+ground.slidetime = 9
+ground.hittime = 9
+ground.velocity = -6.1
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[state 600, ctrl]
+type = Ctrlset
+trigger1 = animelem = 4
+value = 1
+
+;-------------------Jumping strong punch
+[Statedef 620]
+type = A
+movetype = A
+physics = A
+anim = 620
+poweradd = 0
+juggle = 10
+ctrl = 0
+
+[State 600, 2]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 400,1
+channel = 0
+
+[State 600, 3]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = A, NA
+damage = 60
+animtype = light
+hitflag = MAF
+guardflag = HA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -15,-60
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 11,12
+ground.type = low
+ground.slidetime = 9
+ground.hittime = 9
+ground.velocity = -6.1
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+;-------------------Jumping strong kick
+[Statedef 625]
+type = A
+movetype = A
+physics = A
+anim = 625
+juggle = 10
+poweradd = 0
+ctrl = 0
+
+[State 600, 2]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 400,1
+channel = 0
+
+[State 600, 3]
+type = HitDef
+triggerall = AnimElem = 4
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = A, NA
+damage = 70
+animtype = light
+hitflag = MAF
+guardflag = HA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -10,-35
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 11,12
+ground.type = low
+ground.slidetime = 9
+ground.hittime = 9
+ground.velocity = -6.1
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[Statedef 626]
+type = A
+movetype = A
+physics = A
+anim = 626
+juggle = 10
+poweradd = 0
+ctrl = 0
+
+[State 600, 2]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 400,1
+channel = 0
+
+[State 600, 3]
+type = HitDef
+triggerall = AnimElem = 4
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = A, NA
+damage = 70
+animtype = light
+hitflag = MAF
+guardflag = HA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -10,-45
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 11,12
+ground.type = low
+ground.slidetime = 9
+ground.hittime = 9
+ground.velocity = -6.1
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+;-------------------------------COMBOS-----------------------
+
+;-------------------A B
+[Statedef 212]
+type = S
+movetype = A
+physics = S
+anim = 210
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = VelSet
+trigger1 = time = [0,2]
+x = 4
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,1
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 30
+animtype = light
+hitflag = MAF
+guardflag = MA
+sparkxy = -15,-85
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,1
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = high
+ground.slidetime = 9
+ground.velocity = -6.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-------------------A B C
+[Statedef 224]
+type = S
+movetype = A
+physics = S
+anim = 224
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = VelSet
+trigger1 = time = [0,2]
+x = 4
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 4
+value = 4,0
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 4
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 50
+animtype = hard
+hitflag = MAF
+guardflag = MA
+sparkxy = -15,-80
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = high
+ground.slidetime = 9
+ground.velocity = -4,-6
+air.velocity = -4,-6
+fall = 1
+air.juggle = 10
+yaccel = .5
+givepower = 0
+getpower = 0
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-------------------A C
+[Statedef 223]
+type = S
+movetype = A
+physics = S
+anim = 223
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = VelSet
+trigger1 = time = [0,2]
+x = 4
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,0
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 50
+animtype = medium
+hitflag = MAF
+guardflag = MA
+sparkxy = -15,-75
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -12.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------Crouching weak kick
+[Statedef 411]
+type = C
+movetype = A
+physics = C
+anim = 411
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 400,0
+channel = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 4,1
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 2
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = C, NA
+damage = 30
+animtype = light
+hitflag = MAF
+guardflag = L
+sparkxy = -10,-10
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,1
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 9
+ground.type = low
+ground.slidetime = 9
+ground.velocity = -6.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;---------------------Crouching strong punch
+[Statedef 401]
+type = C
+movetype = A
+physics = C
+anim = 401
+juggle = 10
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 400,0
+channel = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 4,0
+
+[State 210, 2]
+type = HitDef
+triggerall = AnimElem = 2
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = C, NA
+damage = 40
+animtype = medium
+hitflag = MAF
+guardflag = MA
+sparkxy = -10,-45
+sparkno = 0
+guard.sparkno = 40
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = -12.3
+air.velocity = -3,-6
+givepower = 0
+getpower = 0
+yaccel = .5
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 210, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;-----------------------------crouching STRONG kick
+[Statedef 421]
+type = C
+movetype = A
+physics = C
+anim = 421
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 400,1
+channel = 0
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = C, NA
+damage = 50
+animtype = hard
+hitflag = MAF
+guardflag = L
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -15,-25
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = trip
+ground.slidetime = 17
+ground.velocity = -3,-6
+air.velocity = -3,-6
+fall = 1
+givepower = 0
+getpower = 0
+fall.recover.time = 30
+yaccel = .5
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+[Statedef 422]
+type = S
+movetype = A
+physics = S
+anim = 422
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 200, 1]
+type = VelSet
+trigger1 = time = [0,3]
+x = 4
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,0
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 3
+trigger1 = var(16) >= 4
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 40
+animtype = up
+hitflag = MAF
+guardflag = MA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -20,-85
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -2,-10
+air.velocity = -2,-10
+fall = 1
+air.juggle = 10
+yaccel = .5
+givepower = 0
+getpower = 0
+
+[State 422, juggle]
+type = Varset
+trigger1 = movehit = 1
+var(6) = 25
+ignorehitpause = 1
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-----------------------------Fwd Weak Punch
+[Statedef 240]
+type = S
+movetype = A
+physics = S
+anim = 240
+poweradd = 20
+velset = 0
+ctrl = 0
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 241
+
+[Statedef 241]
+type = A
+movetype = A
+physics = N
+anim = 241
+velset = 0
+juggle = 10
+ctrl = 0
+
+[State 231, vel]
+type = Velset
+trigger1 = 1
+x = 4
+
+[State 231, vel]
+type = Velset
+trigger1 = time < 2
+y = -4
+
+[State 231, vel]
+type = Veladd
+trigger1 = time > 1
+y = .5
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 400,0
+channel = 0
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = A, NA
+damage = 60
+animtype = medium
+hitflag = MAF
+guardflag = HA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -20,-55
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 11,13
+ground.hittime = 20
+ground.type = low
+ground.slidetime = 20
+ground.velocity = -12.5
+air.velocity = -3,-6
+air.fall = 1
+yaccel = .5
+givepower = 0
+getpower = 0
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 242
+
+[Statedef 242]
+type = S
+movetype = A
+physics = S
+anim = 242
+juggle = 10
+velset = 0,0
+ctrl = 0
+
+[State 232, pos]
+Type = Posset
+trigger1 = time = 0
+y = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 0,2
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-----------------------------DODGE ATTACK
+[Statedef 300]
+type = S
+movetype = A
+physics = S
+anim = 300
+poweradd = 0
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 7
+value = 4,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 7
+value = 400,0
+channel = 0
+
+[State 300, nothitby]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 220, 2]
+type = HitDef
+triggerall = AnimElem = 7
+trigger1 = var(16) >= 1
+trigger2 = P2Stateno != [5020,5040]
+trigger2 = P2Stateno != [154,155]
+trigger2 = var(16) = 0
+attr = S, NA
+damage = 50
+animtype = medium
+hitflag = MAF
+guardflag = HA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -15,-75
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = -12.3
+givepower = 0
+getpower = 0
+air.velocity = -4,-6
+yaccel = .5
+air.fall = 1
+
+[State 4410, GetHitDieVel] ;Ca c'est le patch pour les coups sans vels
+; Bugs in simul mode, who cares? 
+type = TargetVelSet 
+trigger1 = NumTarget 
+trigger1 = !(Target, Alive) && !(Target, Vel X) 
+trigger1 = !(Target, StateType = L) 
+x = -7.783 
+y = -9 
+persistent = 0 
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-----------------------------PURSUT
+[Statedef 440]
+type = C
+movetype = A
+physics = C
+anim = 440
+poweradd = 20
+juggle = 5
+velset = 0
+ctrl = 0
+
+[State 220, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 4,1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 1009,0
+channel = 0
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = S, NA
+damage = 100
+animtype = medium
+hitflag = MAFDP
+guardflag = HA
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -20,-15
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 17,18
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = -12.3
+air.velocity = -3,-6
+down.velocity = -3,-2
+air.fall = 1
+down.fall = 1
+yaccel = .5
+
+[State 220, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+;--------------------Faint
+[Statedef 500]
+type = S
+movetype = A
+physics = S
+anim = 500
+poweradd = ifelse(prevstateno >= 200,-200,0)
+juggle = 10
+velset = 0
+ctrl = 0
+facep2 = 1
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 500,0
+channel = 0
+
+[State 2000, Superspark]
+type = Explod
+trigger1 = AnimElem = 1, = 1
+anim = f100
+ID = 100
+postype = p1
+pos = 7,-72
+bindtime = 1
+sprpriority = 2
+supermovetime = 30
+ownpal = 1
+removeongethit = 1
+
+[State 2000, Super Cancel]
+type = assertspecial
+trigger1 = prevstateno >= 200
+trigger1 = time = [0,30]
+flag = nobg
+flag2 = nofg
+
+[State 2000, Super Super]
+type = SuperPause
+trigger1 = prevstateno >= 200
+trigger1 = Animelem = 1
+time = 30
+anim = -1
+movetime = 30
+darken = 0
+p2defmul = 1
+
+[State 1000, dm sound]
+type = Playsnd
+trigger1 = AnimElem = 1
+value = 20,0
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1

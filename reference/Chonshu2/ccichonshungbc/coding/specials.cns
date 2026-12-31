@@ -1,0 +1,1408 @@
+;================================================================================
+;                       CHONSHU 'S CODINGS FILE - part4
+;================================================================================
+
+;-----------------------------------------TENJENKEN - garou3 weak
+[Statedef 1000]
+type = S
+movetype = A
+physics = S
+anim = 1000
+poweradd = 100
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 3000,12
+
+[State 1000, snd]
+type = playsnd
+trigger1 = animelem = 1
+value = 1000,0
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 1
+id = 1040
+anim = 1040
+postype = p1
+pos = -10,-110
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 4
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 2
+id = 1041
+anim = 1041
+postype = p1
+pos = 2,-92
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 2
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 3
+id = 1042
+anim = 1042
+postype = p1
+pos = 5,-83
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 2
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 4
+id = 1043
+anim = 1043
+postype = p1
+pos = -1,-73
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 3
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 5
+id = 1044
+anim = 1044
+postype = p1
+pos = 76,-50
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 5
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 6
+id = 1045
+anim = 1045
+postype = p1
+pos = 58,-61
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 4
+
+[State 1000, 3]
+type = Projectile
+trigger1 = AnimElem = 6
+projanim = 1051
+projhitanim = 1052
+projedgebound = 70
+projID = 1000
+projpriority = 1
+postype = p1
+offset = 65,-60
+velocity = 6
+attr = S, SP
+damage = 90,10
+animtype = hard
+hitflag = MAFP
+guardflag = MA
+sparkno = 02
+guard.sparkno = 40
+sparkxy = 0,0
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 0,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -12.3
+air.velocity = -3,-4
+air.fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 1000, state]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-------------TENJENKEN - garou3 strong
+[Statedef 1001]
+type = S
+movetype = A
+physics = S
+anim = 1001
+poweradd = 100
+juggle = 10
+velset = 0
+ctrl = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 6
+value = 3000,12
+
+[State 1000, snd]
+type = playsnd
+trigger1 = animelem = 1
+value = 1000,0
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 1
+id = 1040
+anim = 1040
+postype = p1
+pos = -10,-110
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 9
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 2
+id = 1041
+anim = 1041
+postype = p1
+pos = 2,-92
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 4
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 3
+id = 1042
+anim = 1042
+postype = p1
+pos = 5,-83
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 3
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 4
+id = 1043
+anim = 1043
+postype = p1
+pos = -1,-73
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 4
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 5
+id = 1044
+anim = 1044
+postype = p1
+pos = 76,-50
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 5
+
+[State 1000, expl]
+type = Explod
+trigger1 = animelem = 6
+id = 1045
+anim = 1045
+postype = p1
+pos = 58,-61
+bindtime = -1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+removetime = 5
+
+[State 1000, 3]
+type = Projectile
+trigger1 = AnimElem = 6
+projanim = 1051
+projhitanim = 1052
+projedgebound = 70
+projID = 1000
+projpriority = 1
+postype = p1
+offset = 65,-60
+velocity = 9
+attr = S, SP
+damage = 110,10
+animtype = hard
+hitflag = MAFP
+guardflag = MA
+sparkno = 02
+guard.sparkno = 40
+sparkxy = 0,0
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 0,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -12.3
+air.velocity = -3,-4
+air.fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 1000, state]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------FIRE BALL x
+[Statedef 1100]
+type = S
+movetype = A
+physics = S
+anim = 1100
+poweradd = 100
+velset = 0
+juggle = 10
+ctrl = 0
+
+[State 200, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1100,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 3000,22
+
+[State 1000, pos]
+type = Posadd
+trigger1 = animelem = 1
+trigger2 = animelem = 2
+trigger3 = animelem = 3
+x = 3
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, SA
+damage = 90,10
+animtype = hard
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-50
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 15,15
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -4,-9
+air.velocity = -4,-9
+fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1101
+
+[Statedef 1101]
+type = A
+movetype = A
+physics = N
+anim = 1101
+velset = 0
+juggle = 10
+ctrl = 0
+
+;---------------------- VELOCITIES
+[State 1000, vels]
+type = Posadd
+trigger1 = time = 1
+trigger2 = time = 3
+x = 4
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = 2
+x = 3
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = [4,8]
+x = 2
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = [9,11]
+trigger2 = time = [12,13]
+x = 1
+
+
+[State 1000, vels]
+type = VelSet
+trigger1 = time = 1
+y = -8
+
+[State 1000, vels]
+type = VelAdd
+trigger1 = time > 1
+y = 0.4
+;---------------------- VELOCITIES
+
+[State 220, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SA
+damage = 80,10
+animtype = hard
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-60
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 11,13
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -4,-9
+air.velocity = -4,-9
+fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1102
+
+[Statedef 1102]
+type = S
+movetype = A
+physics = S
+anim = 1102
+velset = 0,0
+ctrl = 0
+
+[State 1002, Landing Sound]
+type = PlaySnd
+trigger1 = Time = 1
+value = 0,2
+
+[State 1002, pos]
+type = posset
+trigger1 = time = 0
+y = 0
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------FIRE BALL counter
+[Statedef 1150]
+type = S
+movetype = A
+physics = S
+anim = 1100
+poweradd = 100
+velset = 0
+juggle = 10
+ctrl = 0
+
+[State 1180, var]
+type = poweradd
+trigger1 = time = 0
+value = -1000
+
+[State 9520, 51]
+type = EnvColor
+trigger1 = animelem = 1
+value = 200,200,200
+time = 3
+
+[State 3050, Super B]
+type = AfterImage
+trigger1 = AnimElem = 2
+time = 2
+
+[State 3050, Super C]
+type = AfterImageTime
+trigger1 = AnimElemTime(2) >= 0
+time = 2
+
+[State 200, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1100,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 3000,22
+
+[State 1000, pos]
+type = Posadd
+trigger1 = animelem = 1
+trigger2 = animelem = 2
+trigger3 = animelem = 3
+x = 3
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1151
+
+[Statedef 1151]
+type = A
+movetype = A
+physics = N
+anim = 1101
+velset = 0
+juggle = 0
+ctrl = 0
+
+[State 3050, Super B]
+type = AfterImage
+trigger1 = AnimElem = 1
+time = 2
+
+[State 3050, Super C]
+type = AfterImageTime
+trigger1 = AnimElemTime(1) >= 0
+time = 2
+
+[State 310, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+;---------------------- VELOCITIES
+[State 1000, vels]
+type = Posadd
+trigger1 = time = 1
+trigger2 = time = 3
+x = 4
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = 2
+x = 3
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = [4,8]
+x = 2
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = [9,11]
+trigger2 = time = [12,13]
+x = 1
+
+
+[State 1000, vels]
+type = VelSet
+trigger1 = time = 1
+y = -8
+
+[State 1000, vels]
+type = VelAdd
+trigger1 = time > 1
+y = 0.6
+;---------------------- VELOCITIES
+
+[State 220, 2]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SA
+damage = 100,10
+animtype = hard
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-60
+hitsound = S5,4
+guardsound = S6,0
+pausetime = 15,15
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -0.2,-14
+air.velocity = -0.2,-14
+fall = 1
+yaccel = .5
+
+[State 200, 3]
+type = ChangeState
+trigger1 = Pos Y >= 0
+trigger1 = Vel Y > 0
+value = 1102
+
+;---------------------FIRE BALL y
+[Statedef 1105]
+type = S
+movetype = A
+physics = S
+anim = 1105
+poweradd = 100
+velset = 0
+juggle = 10
+ctrl = 0
+
+[State 200, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 1100,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 3
+value = 3000,22
+
+[State 1000, pos]
+type = Posadd
+trigger1 = animelem = 1
+trigger2 = animelem = 2
+trigger3 = animelem = 3
+x = 3
+
+[State 220, 2]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, SA
+damage = 50,10
+animtype = hard
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-50
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 15,15
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = 0
+air.velocity = -4,-8
+air.fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1106
+
+[Statedef 1106]
+type = A
+movetype = A
+physics = N
+anim = 1106
+velset = 0
+juggle = 10
+ctrl = 0
+
+;---------------------- VELOCITIES
+[State 1000, vels]
+type = Posadd
+trigger1 = time = [1,2]
+x = 4
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = 3
+trigger2 = time = 5
+x = 3
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = 4
+trigger2 = time = 6
+trigger3 = time = [8,12]
+x = 2
+
+[State 1000, vels]
+type = Posadd
+trigger1 = time = 7
+trigger2 = time = [14,16]
+trigger3 = time = 18
+trigger4 = time = [20,21]
+trigger5 = time = 23
+x = 1
+
+
+[State 1000, vels]
+type = VelSet
+trigger1 = time = 1
+y = -9
+
+[State 1000, vels]
+type = VelAdd
+trigger1 = time > 1
+y = 0.35
+;---------------------- VELOCITIES
+
+[State 220, 2]
+type = HitDef
+trigger1 = Animelem = 1
+attr = S, SA
+damage = 50,10
+animtype = diagup
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-60
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 5,6
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -3,-11
+air.velocity = -3,-11
+fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 220, 2]
+type = HitDef
+trigger1 = Animelem = 2
+attr = S, SA
+damage = 40,10
+animtype = diagup
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-60
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 5,6
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -3,-10
+air.velocity = -3,-10
+fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 220, 2]
+type = HitDef
+trigger1 = Animelem = 3
+attr = S, SA
+damage = 30,10
+animtype = diagup
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-60
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 5,6
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -3,-9
+air.velocity = -3,-9
+fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 220, 2]
+type = HitDef
+trigger1 = Animelem = 4
+attr = S, SA
+damage = 20,10
+animtype = diagup
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-60
+hitsound = S5,2
+guardsound = S6,0
+pausetime = 5,6
+ground.hittime = 17
+ground.type = high
+ground.slidetime = 17
+ground.velocity = -3,-8
+air.velocity = -3,-8
+fall = 1
+air.juggle = 10
+yaccel = .5
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1107
+
+[Statedef 1107]
+type = S
+movetype = A
+physics = S
+anim = 1107
+velset = 0,0
+ctrl = 0
+
+[State 1002, Landing Sound]
+type = PlaySnd
+trigger1 = Time = 1
+value = 0,2
+
+[State 1002, pos]
+type = posset
+trigger1 = time = 0
+y = 0
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------ELBOW X
+[Statedef 1200]
+type = S
+movetype = A
+physics = S
+anim = 1200
+poweradd = 100
+velset = 0
+juggle = 10
+ctrl = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 1200,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3000,12
+
+[State 1000, pos]
+type = Velset
+trigger1 = 1
+x = 6
+
+[State 1000, pos]
+type = Velset
+trigger1 = animelem = 6, >= 0
+x = 0
+
+[State 220, 2]
+type = HitDef
+trigger1 = time = 0
+attr = S, SA
+damage = 50,10
+animtype = hard
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-50
+hitsound = S5,5
+guardsound = S6,0
+pausetime = 15,19
+guard.pausetime = 15,15
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = 0
+guard.velocity = -12.5
+air.velocity = 0
+air.juggle = 10
+yaccel = .5
+p1stateno = 1210
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------ELBOW Y
+[Statedef 1205]
+type = S
+movetype = A
+physics = S
+anim = 1205
+poweradd = 100
+velset = 0
+juggle = 10
+ctrl = 0
+
+[State 1000, expl]
+type = Explod
+trigger1 = time = 10
+id = 1220
+anim = 1220
+postype = p1
+pos = 0,0
+bindtime = 1
+sprpriority = 2
+removeongethit = 1
+ownpal = 1
+;removetime = 4
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 1200,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 3000,12
+
+[State 1000, pos]
+type = Velset
+trigger1 = time > 10
+x = 14
+
+[State 1000, pos]
+type = Velset
+trigger1 = animelem = 6, >= 0
+x = 0
+
+[State 220, 2]
+type = HitDef
+trigger1 = time = 0
+attr = S, SA
+damage = 50,10
+animtype = hard
+hitflag = MAF
+guardflag = MA
+sparkno = 03
+guard.sparkno = 40
+sparkxy = -10,-50
+hitsound = S5,5
+guardsound = S6,0
+pausetime = 15,19
+guard.pausetime = 15,15
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = 0
+guard.velocity = -12.5
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = 0
+air.velocity = 0
+air.juggle = 10
+yaccel = .5
+p1stateno = 1210
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1210]
+type = S
+movetype = A
+physics = S
+anim = 1210
+poweradd = 0
+velset = 0,0
+juggle = 0
+ctrl = 0
+sprpriority = 1
+
+[State 810, target]
+type = targetstate
+trigger1 = time = 0
+value = 1215
+
+[State 1210, 0]
+type = Null;ChangeState
+trigger1 = p2stateno != 1215
+trigger1 = time >= 2
+value = 0
+ctrl = 1
+
+[State 3005, width]
+type = width
+trigger1 = 1
+edge = 10,50
+
+[State 810, target]
+type = targetbind
+trigger1 = animelem = 1
+pos = 30,0
+
+[State 1510, target]
+type = targetbind
+trigger1 = animelem = 4
+pos = 0,-55
+
+[State 1510, target]
+type = targetbind
+trigger1 = animelem = 5
+pos = -3,-25
+
+[State 810, target]
+type = targetbind
+trigger1 = animelem = 6
+pos = -8,-6
+
+[State 810, snd]
+type = playsnd
+trigger1 = animelem = 4
+value = 7,3
+
+[State 810, snd]
+type = playsnd
+trigger1 = animelem = 6
+value = 7,2
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1215]
+type = A
+movetype = H
+physics = N
+poweradd = 0
+velset = 0
+ctrl = 0
+facep2 = 1
+sprpriority = 0
+
+[State 815, anim]
+type = changeanim2
+trigger1 = time = 0
+value = 1215
+
+[State 197, quake]
+type = EnvShake
+trigger1 = animelem = 5
+time = 10
+ampl = 4
+freq = 60
+
+[State 1100, 1]
+type = Explod
+trigger1 = AnimElem = 5
+anim = f917
+ID = 800
+postype = p1
+pos = 0,0
+bindtime = 1
+sprpriority = -1
+ownpal = 1
+
+[State 1100, 1]
+type = Explod
+trigger1 = AnimElem = 5
+anim = f61
+ID = 800
+postype = p1
+pos = 0,0
+bindtime = 1
+sprpriority = -1
+ownpal = 1
+
+[State 1515, life]
+type = lifeadd
+trigger1 = animelem = 5
+value = -70
+
+[State 855, 39]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1216
+
+[Statedef 1216]
+type = A
+movetype = H
+physics = N
+velset = 5,-2
+
+[State 865, 2]
+type = VelAdd
+trigger1 = 1
+y = .5
+
+[State 865, 4]
+type = ChangeAnim
+trigger1 = Time = 0
+value = 5050
+
+[State 865, 5]
+type = SelfState
+trigger1 = Pos Y >= 0
+trigger1 = Vel Y > 0
+value = 5100
+
+;---------------------SHINGAN 1
+[Statedef 1300]
+type = S
+physics = N
+anim = 1300
+poweradd = 100
+velset = 0,0
+juggle = 0
+ctrl = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 1300,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3000,23
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1301
+
+[Statedef 1301]
+type = S
+physics = S
+anim = 1301
+poweradd = 0
+velset = 0,0
+juggle = 0
+ctrl = 0
+
+[State 1301, pos]
+type = PosSet
+trigger1 = time = 0
+y = 0
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;---------------------SHINGAN 2
+[Statedef 1310]
+type = S
+physics = N
+anim = 1300
+poweradd = 100
+velset = 0,0
+juggle = 0
+ctrl = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 1300,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3000,23
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1311
+
+[Statedef 1311]
+type = A
+movetype = A
+physics = N
+anim = 1303
+poweradd = 0
+velset = 0
+juggle = 0
+ctrl = 0
+
+[State 1311, anim]
+type = Changeanim
+trigger1 = animelem = 2, > 0
+trigger1 = command = "a" || command = "b" || command = "x" || command = "y"
+trigger1 = anim != 1311
+value = 1311
+
+[State 1311, vel]
+type = VelAdd
+trigger1 = animelem = 2, >= 0
+y = .3
+
+[State 1311, vel]
+type = VelSet
+triggerall = command = "vel_forward"
+trigger1 = anim != 1311
+trigger1 = animelem = 2, > 0
+trigger2 = anim = 1311
+x = 7
+
+[State 1311, vel]
+type = VelSet
+triggerall = command = "vel_backward"
+trigger1 = anim != 1311
+trigger1 = animelem = 2, > 0
+trigger2 = anim = 1311
+x = -7
+
+[State 1305, vels]
+type = Varset
+trigger1 = time = 0
+var(13) = 0
+
+[State 1305, vels]
+type = Varadd
+triggerall = command = "holdfwd"
+trigger1 = anim != 1311
+trigger1 = animelem = 2, > 0
+trigger2 = anim = 1311
+var(13) = 1
+persistent = 3
+
+[State 1305, vels]
+type = Varadd
+triggerall = command = "holdback"
+trigger1 = anim != 1311
+trigger1 = animelem = 2, > 0
+trigger2 = anim = 1311
+var(13) = -1
+persistent = 3
+
+[State 1305, vels2]
+type = Posadd
+trigger1 = anim != 1311
+trigger1 = animelem = 2, > 0
+trigger2 = anim = 1311
+x = var(13)
+
+[State 1305, vels]
+type = Varset
+;trigger1 = animelem = 2, > 0
+trigger1 = var(13) >= 7
+var(13) = 7
+
+[State 1305, vels]
+type = Varset
+;trigger1 = animelem = 2, > 0
+trigger1 = var(13) <= -7
+var(13) = -7
+
+[State 1300, pos]
+type = PosSet
+trigger1 = time = 0
+x = enemy,pos X
+y = -130
+
+[State 200, hit]
+type = HitDef
+trigger1 = anim = 1311
+trigger1 = movecontact = 0
+attr = S, SA
+damage = 100,10
+animtype = hard
+hitflag = MAF
+guardflag = HA
+sparkno = 02
+guard.sparkno = 40
+sparkxy = -20,-30
+hitsound = S5,3
+guardsound = S6,0
+pausetime = 12,13
+ground.hittime = 17
+ground.type = low
+ground.slidetime = 17
+ground.velocity = -12.3
+air.velocity = -4,8
+air.fall = 1
+yaccel = .5
+
+[State 865, 5]
+type = Changestate
+trigger1 = movecontact
+value = 1312
+
+[State 865, 5]
+type = SelfState
+trigger1 = Pos Y >= 0
+trigger1 = Vel Y > 0
+value = 52
+
+[Statedef 1312]
+type = A
+movetype = A
+physics = N
+anim = 1311
+poweradd = 0
+velset = 0
+juggle = 0
+ctrl = 0
+
+[State 1305, vels]
+type = Velset
+trigger1 = time < 2
+y = -3
+
+[State 1305, vels]
+type = Varset
+trigger1 = time = 0
+;trigger1 = var(13) = 0
+var(13) = -3
+
+[State 1311, vel]
+type = VelAdd
+trigger1 = time > 1
+y = .3
+
+[State 1311, vel]
+type = VelSet
+triggerall = command = "vel_forward"
+trigger1 = anim != 1311
+trigger1 = animelem = 2, > 0
+trigger2 = anim = 1311
+x = 7
+
+[State 1311, vel]
+type = VelSet
+triggerall = command = "vel_backward"
+trigger1 = anim = 1311
+x = -7
+
+[State 1305, vels]
+type = Varadd
+triggerall = command = "holdfwd"
+trigger1 = anim = 1311
+var(13) = 1
+persistent = 3
+
+[State 1305, vels]
+type = Varadd
+triggerall = command = "holdback"
+trigger1 = anim = 1311
+var(13) = -1
+persistent = 3
+
+[State 1305, vels2]
+type = Posadd
+trigger1 = anim = 1311
+x = var(13)
+
+[State 1305, vels]
+type = Varset
+;trigger1 = animelem = 2, > 0
+trigger1 = var(13) >= 7
+var(13) = 7
+
+[State 1305, vels]
+type = Varset
+;trigger1 = animelem = 2, > 0
+trigger1 = var(13) <= -7
+var(13) = -7
+
+[State 865, 5]
+type = SelfState
+trigger1 = Pos Y >= 0
+trigger1 = Vel Y > 0
+value = 52
+
+;---------------------SHINGAN 3
+[Statedef 1320]
+type = S
+physics = N
+anim = 1300
+poweradd = 100
+velset = 0,0
+juggle = 0
+ctrl = 0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 2
+value = 1300,0
+
+[State 200, 1]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 3000,23
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1321
+
+[Statedef 1321]
+type = S
+physics = S
+anim = 1302
+poweradd = 0
+velset = 0,0
+juggle = 0
+ctrl = 0
+
+[State 1301, pos]
+type = PosSet
+trigger1 = time = 0
+x = enemy,pos X
+y = 0
+
+[State 1301, pos]
+type = PosAdd
+trigger1 = time = 1
+x = 40
+
+[State 200, 3]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
