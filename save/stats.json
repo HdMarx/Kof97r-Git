@@ -4,14 +4,14 @@
       "playtime": 912.09
     },
     "arcade": {
-      "playtime": 88661.4,
-      "clear": 155,
+      "playtime": 89511.51,
+      "clear": 167,
       "clearcount": {
         "robert": 7,
         "chonrei": 1,
-        "iori": 43,
-        "kyo": 18,
-        "benimaru": 17,
+        "iori": 51,
+        "kyo": 20,
+        "benimaru": 19,
         "chang": 3,
         "terry": 2,
         "mary": 4,
@@ -288,5 +288,5 @@
       ]
     }
   },
-  "playtime": 93121.86
+  "playtime": 93971.97
 }

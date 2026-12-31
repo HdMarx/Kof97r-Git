@@ -3913,38 +3913,37 @@ pos = -70,5
 
 [State 751, 5]
 type = TargetBind
-Trigger1 = Time >= 0
-Trigger1 = AnimElem = 1,0
+Trigger1 = AnimElemtime(1) = 0
 pos = 25, 0
 time = 8
 
 [State 925, 4]
 type = TargetBind
-trigger1 = AnimElem = 2,0
+trigger1 = AnimElemtime(2) = 0
 pos = 20, 0
 time = 4
 
 [State 925, 4]
 type = TargetBind
-trigger1 = AnimElem = 3,0
+trigger1 = AnimElemtime(3) = 0
 pos = 20, -5
 time = 4
 
 [State 925, 4]
 type = TargetBind
-trigger1 = AnimElem = 4,0
+trigger1 = AnimElemtime(4) = 0
 pos = 25, -110
 time = 4
 
 [State 925, 4]
 type = TargetBind
-trigger1 = AnimElem = 5,0
+trigger1 = AnimElemtime(5)=0
 pos = -10, -86
 time = 4
 
 [State 925, 4]
 type = TargetBind
-trigger1 = animElem = 6,0
+trigger1 = AnimElemtime(6)=0
 pos = -50, 0
 time = 10
 
@@ -3996,8 +3995,8 @@ edge = 52,64;ifelse(AnimElemTime(14) >= 0,152,64),ifelse(AnimElemTime(6) >= 0,10
 
 [State 1000, EnvShake]
 type = EnvShake
-trigger1 = animelem = 5,3
-time = 8
+trigger1 = animelem = 7
+time = 15
 freq = 100
 ampl = -5
 
@@ -4012,93 +4011,67 @@ bindtime = 1
 sprpriority = 3
 ownpal = 1
 
-[State 200, u]
-type = PlaySnd
-trigger1 = AnimElem = 2
-value = F20, 6
-channel =  2
-
-[State 1300, voice]
-type = PlaySnd
-trigger1 = animelem = 2
-value = s10, 7
-channel = 8
-
-[State 210, FX Catch]
+[State 210, 1]
 type = PlaySnd
 trigger1 = AnimElem = 1
-value = F1,5
+value = F1, 5
 
-[State 210, FX1]
+[State 210, 1]
 type = PlaySnd
-trigger1 = AnimElem = 2
-value = F20, 5
+trigger1 = AnimElem = 5
+value = 10, 0
 
-[State 210, FX2]
+[State 210, 1]
 type = PlaySnd
-trigger1 = AnimElem = 4,16
+trigger1 = AnimElem = 6
 value = F7, 2
 
 [State 751, 2]
 type = TargetLifeAdd
-Trigger1 = AnimElem = 4,22
-value = -60
-kill = 0
+Trigger1 = AnimElem = 7
+value = -140
 
-[State 2500, dm spark]
-type = Explod
-trigger1 = animelem = 4,10
-anim = F8023
-postype = p1
-pos = -85,-3
-bindtime = -1
-sprpriority = 10
-supermovetime = 30
-ownpal = 1
-removeongethit = 1
 
-;[State 751, 4]
-;type = gamemakeanim
-;trigger1 = animelem = 6
-;value = 60
-;pos = -50,5
+[State 751, 4]
+type = gamemakeanim
+trigger1 = animelem = 8
+value = 60
+pos = -70,5
 
 [State 751, 5]
 type = TargetBind
-Trigger1 = AnimElem = 1,0
-pos = 55, 0
-;time = 8
+Trigger1 = AnimElemtime(1) = 0
+pos = 25, 0
+time = 8
 
 [State 925, 4]
 type = TargetBind
-trigger1 = AnimElem = 2,0
-pos = 40, -60
-;time = 4
+trigger1 = AnimElemtime(2) = 0
+pos = 20, 0
+time = 4
 
 [State 925, 4]
 type = TargetBind
-trigger1 = AnimElem = 3,0
-pos = -15, -76
-time = 6
+trigger1 = AnimElemtime(3) = 0
+pos = 20, -5
+time = 4
 
 [State 925, 4]
 type = TargetBind
-trigger1 = AnimElem = 4,0
-pos = -40, -65
-time = 6
-
-
+trigger1 = AnimElemtime(4) = 0
+pos = 25, -110
+time = 4
 
 [State 925, 4]
 type = TargetBind
-trigger1 = animElem = 4,6
+trigger1 = AnimElemtime(5)=0
+pos = -10, -86
+time = 4
+
+[State 925, 4]
+type = TargetBind
+trigger1 = AnimElemtime(6)=0
 pos = -50, 0
-time = 10
-
-[State 925, 4]
-type = TargetBind
-trigger1 = animElem = 4,14
-pos = -60, 0
 time = 10
 
 [State 3500, Width]
@@ -4110,51 +4083,17 @@ edge = 50,50
 [State 902, 3]
 type = turn
 Trigger1 = AnimTime = 0
-;------------------------------------second hit
-;[State 0, Pause]
-;type = Pause
-;trigger1 = animelem = 4,16
-;time = 3
-
-[State 210, porrada]
-type = PlaySnd
-trigger1 = AnimElem = 7,1
-value = 1,3
-
-[State 751, 2]
-type = TargetLifeAdd
-Trigger1 = AnimElem = 7,5
-value = -40
 
 
 
-[State 1000, EnvShake]
-type = EnvShake
-trigger1 = animelem = 7,5
-time = 10
-freq = 100
-ampl = -5
-
-[State 2500, SparkHit]
-type = Explod
+[State 100, S]
+type = explod
 trigger1 = animelem = 7
-anim = F4020
-;ID = 20000
+anim = F8023
+pos = -80,0
+sprpriority = 3
 postype = p1
-pos = -40,-40
-;bindtime = -1
-sprpriority = 5
-;removetime = 30
 ownpal = 1
-;removeongethit = 0
-
-
-[State 0, TargetState]
-type = TargetState
-trigger1 = animelem = 7
-value = 841
-
-
 
 
 [State 902, 3]
@@ -4173,6 +4112,9 @@ movetype= H
 physics = N
 ctrl = 0
 velset = 0,0
+facep2=1
+
+
 
 
 ;-Este ctrl manda a un estado de animación de escape,
@@ -4295,6 +4237,7 @@ type    = A
 movetype= H
 physics = N
 velset = 8.6,-5
+facep2=1
 
 [State 170, G]
 type = NotHitBy
@@ -4316,13 +4259,19 @@ type = SelfState
 trigger1 = Pos Y >= 0
 trigger1 = Vel Y > 0
 value = 5100
-;===============================================================================
+;-------------------------------------------------------------------------------
 [Statedef 850]
 type    = A
 movetype= H
 physics = N
 ctrl = 0
 velset = 0,0
+facep2=1
+
+
+
+
+
 
 
 [State 904, 1]
@@ -4332,14 +4281,17 @@ value = 840
 
 [State 903, 5]
 type = Velset
-Trigger1 = time >= 30
-x = 4.5
-y = -6
+Trigger1 = time >= 40
+x = 3.5
+y = -4
 
 [State 904, 3]
 type = ChangeState
-Trigger1 = time = 40
+Trigger1 = time = 55
 value = 841
+;-------------------------------------------------------------------------------
+
+
 
 ;-------------------------------------------------------------------------------
 ;Agarre en el Aire
@@ -4385,6 +4337,7 @@ Physics = S
 Ctrl = 0
 Velset = 0,0,0
 Anim = 891
+
 
 [State 891, 1]
 Type = width
@@ -4524,6 +4477,7 @@ type = A
 movetype = H
 physics = N
 velset = 0,0
+facep2=1
 
 [State 895, 1]
 type = ChangeAnim2
